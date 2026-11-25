@@ -9,17 +9,19 @@ sys.path.insert(0,str(REPO/'src'))
 from vidar_release.config import read,sha,write_new as atomic,checked_run
 from vidar_release.evaluate import frozen_inputs,tasks
 from vidar_release.release import verify_release
+from vidar_release.benchmark import Benchmark
 ROOT=Path(os.environ.get('SPICA_WORKSPACE','.')).resolve()
 ROLES=('clean_source','native_target','feature_best')
 def utc():return datetime.now(timezone.utc).isoformat()
 def checked_file(path,digest):
     if sha(path)!=digest:raise ValueError('Artifact hash differs: '+str(path))
-def main_inputs(run):
+def main_inputs(run,benchmark):
     run,frozen=checked_run(run);receipt,selected=frozen_inputs(run);cfg=frozen['config']
-    cohort=read(REPO/'configs/benchmark-inputs.json')['cases']
-    registered=next((r for r in cohort if r['sample_id']==cfg['sample_id']),None)
-    if registered is None or registered['downstream_evaluation']!='eligible_midm_simulator':
+    registered=benchmark.vidar_record(cfg['sample_id'])
+    if registered['downstream_evaluation']!='eligible_midm_simulator':
         raise ValueError('Sample is outside the registered main IDM cohort')
+    if 'benchmark' in frozen and frozen['benchmark']['manifest_sha256']!=benchmark.manifest_sha256:
+        raise ValueError('IDM benchmark differs from the fitted run snapshot')
     for key in ('source_prompt','target_prompt','native_video_shape','camera_regions'):
         if cfg[key]!=registered[key]:raise ValueError('Main cohort condition changed: '+key)
     if frozen['input_sha256']!=registered['image_sha256']:raise ValueError('Main input identity differs')
@@ -48,7 +50,8 @@ def validate():
     if 'SPICA_WORKSPACE' not in os.environ:raise RuntimeError('Use run.py --workspace')
     verify_release();plan=read(ROOT/'IDM_BINDINGS.json')
     if plan['source_seal']!=sha(REPO/'provenance/release-files.json'):raise ValueError('Source changed')
-    frozen,registered,rows=main_inputs(plan['run'])
+    data=Benchmark(plan['benchmark']['root'],plan['benchmark']['manifest_sha256'])
+    frozen,registered,rows=main_inputs(plan['run'],data)
     if rows!=plan['raw_rows'] or frozen['config']['sample_id']!=plan['sample_id']:raise ValueError('Frozen main inputs changed')
     for key in ('recipe','idm_model','midm_checkpoint'):checked_file(plan[key],plan[key+'_sha256'])
     protocol=read(HERE/'protocol.json')

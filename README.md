@@ -14,12 +14,11 @@ and the retained **P3/P4/P1.5 robustness** experiments. Source candidate: **0.4.
 run.py                 one public entrypoint
 src/                   ViDAR method, H200 adapter and shared release utilities
 experiments/           forge/  idm/  robustness/
-configs/               main ViDAR cohort and example
+configs/               example run configuration
 requirements/          native, CPU-test and simulator environments
 docs/                  experiment guides and configuration table
 tests/                 CPU numerical and integrity checks
-tools/                 preparation, validation and source/data packaging
-dataset/               dataset card, schema and terms
+tools/                 source preparation, validation and packaging
 provenance/             source, environment and model identities
 ```
 
@@ -38,9 +37,10 @@ Use a checkout or source archive, not a wheel. Installation and CPU checks never
 start experiments. Native GPU execution and rendering need qualification on the
 execution host; this publication update does not rerun the experiments.
 
-The benchmark dataset contains 39 ViDAR and 39 Forge task definitions and inputs;
-it does not contain our experiment results. Dataset preparation is
-[separate from source](docs/dataset.md). Weights, state tensors, videos, machine
+The benchmark is an **independent Hugging Face dataset release**, containing 39
+ViDAR and 39 Forge task definitions and inputs, without experiment results.
+It is not bundled in this GitHub repository. Pass a downloaded snapshot through
+[`--benchmark`](docs/benchmark.md). Weights, state tensors, videos, machine
 credentials and private annotations are absent from the source repository.
 Baselines and the no-initializer ablation are outside this release scope.
 

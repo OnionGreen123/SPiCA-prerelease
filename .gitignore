@@ -3,6 +3,9 @@ external/
 models/
 runs/
 data/
+dataset/
+benchmark-release/
+SPiCA-benchmark*/
 dist/
 build/
 *.egg-info/

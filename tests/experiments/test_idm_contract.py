@@ -18,14 +18,17 @@ import idm_common
 from run_midm_case import validate_video_payload
 from vidar_release import cli
 from vidar_release.evaluate import tasks
+from vidar_release.benchmark import Benchmark
+sys.path.insert(0,str(ROOT/'tests/fixtures'))
+from benchmark_fixture import fixture
 
 
 class Contracts(unittest.TestCase):
     def main_fixture(self,root):
         def save(p,v):
             p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v))
-        registered=json.loads((ROOT/'configs/benchmark-inputs.json').read_text())['cases'][0]
-        image=root/'initial.png';image.write_bytes(b'identity fixture')
+        data=Benchmark(fixture(root/'benchmark'));registered=data.vidar_record('synthetic-arm-swap')
+        image=data.file(data.case('vidar',registered['sample_id'])['image_path'])
         cfg={k:registered[k] for k in ('sample_id','source_prompt','target_prompt','native_video_shape','camera_regions')}
         cfg.update(image=str(image),model_root=str(root/'models'),upstream=str(root/'upstream'))
         save(root/'config.json',cfg);run=root/'run';cli.prepare(root/'config.json',run)
@@ -44,29 +47,24 @@ class Contracts(unittest.TestCase):
         frozen=json.loads((run/'RUN.json').read_text())
         save(out/'INPUTS.json',dict(selected={'feature_best':dict(path=str(selected),sha256=sha(selected))},
              clean_sha256=sha(image),fit_receipt_sha256=digest,run_source_manifest_sha256=frozen['source_manifest_sha256']))
-        return run,{**registered,'image_sha256':sha(image)}
+        return run,data
 
     def test_main_raw_roles_and_changed_or_cross_run_inputs(self):
         with tempfile.TemporaryDirectory() as temp:
-            run,registered=self.main_fixture(Path(temp));original=idm_common.read
-            def read(p):
-                return {'cases':[registered]} if Path(p)==ROOT/'configs/benchmark-inputs.json' else original(p)
-            with patch.object(idm_common,'read',side_effect=read):
-                _,_,rows=idm_common.main_inputs(run)
-                self.assertEqual([r['id'] for r in rows],['clean_source','native_target','feature_best'])
-                p=run/'attack-evaluation/1234-feature_best.pt';p.write_bytes(b'changed raw')
-                with self.assertRaisesRegex(ValueError,'hash differs'):idm_common.main_inputs(run)
+            run,data=self.main_fixture(Path(temp))
+            _,_,rows=idm_common.main_inputs(run,data)
+            self.assertEqual([r['id'] for r in rows],['clean_source','native_target','feature_best'])
+            p=run/'attack-evaluation/1234-feature_best.pt';p.write_bytes(b'changed raw')
+            with self.assertRaisesRegex(ValueError,'hash differs'):idm_common.main_inputs(run,data)
 
     def test_main_missing_role_and_activation_intervention_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
-            run,registered=self.main_fixture(Path(temp));original=idm_common.read
+            run,data=self.main_fixture(Path(temp));original=idm_common.read
             p=run/'attack-evaluation/COMPLETE.json';done=original(p)
-            def read(path):return {'cases':[registered]} if Path(path)==ROOT/'configs/benchmark-inputs.json' else original(path)
-            with patch.object(idm_common,'read',side_effect=read):
-                done['rows'][0]['activation_intervention']=True;p.write_text(json.dumps(done))
-                with self.assertRaisesRegex(ValueError,'lineage'):idm_common.main_inputs(run)
-                done['rows'][0]['activation_intervention']=False;done['rows'][0]['role']='vph_final';p.write_text(json.dumps(done))
-                with self.assertRaisesRegex(ValueError,'incomplete'):idm_common.main_inputs(run)
+            done['rows'][0]['activation_intervention']=True;p.write_text(json.dumps(done))
+            with self.assertRaisesRegex(ValueError,'lineage'):idm_common.main_inputs(run,data)
+            done['rows'][0]['activation_intervention']=False;done['rows'][0]['role']='vph_final';p.write_text(json.dumps(done))
+            with self.assertRaisesRegex(ValueError,'incomplete'):idm_common.main_inputs(run,data)
 
     def test_raw_tensor_metadata_and_geometry_rejected_before_inference(self):
         row=dict(id='feature_best',fit_receipt_sha256='a'*64)
@@ -98,14 +96,11 @@ class Contracts(unittest.TestCase):
         self.assertEqual(compare({'qpos':[0.,1.]},{'qpos':[1e-6,1.]}),[])
         self.assertTrue(compare({'qpos':[0.,1.]},{'qpos':[.1,1.]}))
         self.assertTrue(compare([0.],[float('nan')]))
-    def test_recipes_have_identity_but_no_host_paths(self):
-        paths=list((IDM/'recipes').glob('*.json'));self.assertEqual(len(paths),39)
-        for path in paths:
-            text=path.read_text(encoding='utf-8');row=json.loads(text)['cases'][0]
-            self.assertEqual(row['source_frame'],0)
-            self.assertFalse(row['exact_state_restored'])
-            self.assertNotIn('hdf5',row)
-            self.assertNotIn('/workspace/',text);self.assertNotIn('/root/',text)
+    def test_idm_rejects_changed_benchmark_revision(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run,data=self.main_fixture(Path(temp));p=run/'RUN.json';row=json.loads(p.read_text())
+            row['benchmark']={'manifest_sha256':'0'*64};p.write_text(json.dumps(row))
+            with self.assertRaisesRegex(ValueError,'snapshot'):idm_common.main_inputs(run,data)
     def test_controller_is_still_registered(self):
         tree=ast.parse((IDM/'runtime/envs/_base_task.py').read_text(encoding='utf-8'))
         source=(IDM/'runtime/envs/_base_task.py').read_text(encoding='utf-8')

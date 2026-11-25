@@ -21,10 +21,12 @@ def check_payload(relative, data):
         raise ValueError(f'Non-source payload: {relative}')
     if len(data) > 5 * 1024**2:
         raise ValueError(f'Oversized source payload: {relative}')
-    # Only the registered, small Forge action arrays are distributed as NumPy files.
-    if path.suffix.lower() in {'.npy', '.npz'} and not re.fullmatch(
-            r'experiments/forge/package/inputs/forge\d{3}/(?:source|target)-(?:mouse|keyboard)\.npy', relative):
-        raise ValueError(f'Unregistered array payload: {relative}')
+    if path.suffix.lower() in {'.npy', '.npz'}:
+        raise ValueError(f'Benchmark arrays belong in the independent dataset release: {relative}')
+    if (path.parts[0]=='dataset' or relative=='configs/benchmark-inputs.json'
+            or relative=='experiments/forge/roster.json'
+            or relative.startswith(('experiments/idm/recipes/','experiments/forge/package/cases/','experiments/forge/package/inputs/'))):
+        raise ValueError(f'Benchmark data belongs in the independent dataset release: {relative}')
     for rule, pattern in SIGNATURES.items():
         if re.search(pattern, data):
             raise ValueError(f'{rule} signature in {relative}; content suppressed')

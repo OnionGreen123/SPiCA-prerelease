@@ -14,6 +14,8 @@ import campaign_runtime as runtime
 sys.path.insert(0,str(ROOT/'src'))
 spec=importlib.util.spec_from_file_location('forge_public_launcher',F/'launch.py')
 launcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(launcher)
+sys.path.insert(0,str(ROOT/'tests/fixtures'))
+from benchmark_fixture import fixture
 
 class ForgeTests(unittest.TestCase):
     def test_interruption_reaps_worker_and_records_failure(self):
@@ -41,16 +43,18 @@ class ForgeTests(unittest.TestCase):
             self.assertFalse(record['automatic_retry'])
             self.assertIn('KeyboardInterrupt',record['error'])
 
-    def test_all_registered_actions_are_bound(self):
-        roster=json.loads((F/'roster.json').read_text())
-        self.assertEqual(len(roster['case_ids']),39)
-        self.assertFalse({'forge017','forge029'} & set(roster['case_ids']))
-        for case_id in roster['case_ids']:
-            case=json.loads((F/'package/cases'/f'{case_id}.json').read_text())
+    def test_external_benchmark_actions_are_bound_in_prepared_package(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);data=fixture(root/'benchmark')
+            def cpu_check(command,**kwargs):Path(command[-1]).write_text('{"passed":true}')
+            with patch.object(launcher.subprocess,'run',side_effect=cpu_check):
+                launcher.prepare('forge999',data,root/'run')
+            package=root/'run/package';case=json.loads((package/'cases/forge999.json').read_text())
+            self.assertEqual(json.loads((root/'run/RUN.json').read_text())['benchmark']['manifest_sha256'],runtime.sha(data/'MANIFEST.json'))
             self.assertEqual({j['role'] for j in case['jobs']},{'source','target'})
             for job in case['jobs']:
                 for kind in ('mouse','keyboard'):
-                    rel=job[kind+'_file'];p=F/'package'/rel
+                    rel=job[kind+'_file'];p=package/rel
                     self.assertEqual(runtime.sha(p),job[kind+'_sha256'])
                     self.assertEqual(runtime.sha(p),case['input_sha256'][rel])
                     a=np.load(p,allow_pickle=False);self.assertTrue(np.isfinite(a).all())

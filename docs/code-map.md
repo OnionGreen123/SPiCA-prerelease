@@ -12,9 +12,10 @@ straightforward; they are not extra supported experiment commands.
 | Teacher/RGB objectives, optimization and stopping | `src/vidar_attack/` |
 | Production single-pass H200 gradient routing | `src/h200_runtime/` |
 | Main Forge finite-pool fitting and model pins | `experiments/forge/` |
-| Main MIDM, reset recipes and native replay | `experiments/idm/` |
+| Main MIDM and native replay | `experiments/idm/` |
 | P3/P4/P1.5 frozen-input forwards | `experiments/robustness/` |
-| Source/data integrity and publication | `tools/`, `provenance/` |
+| External Hugging Face benchmark loader | `src/vidar_release/benchmark.py` |
+| Source integrity and publication | `tools/`, `provenance/` |
 
 The standalone baseline optimizer, VPH optimizer and no-initializer experiment
 trees are absent. Shared native sampling is retained because main evaluation uses it.

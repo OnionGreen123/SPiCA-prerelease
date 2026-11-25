@@ -25,7 +25,7 @@ def environment(config):
     return env
 
 
-def prepare(config_path, output):
+def prepare(config_path, output, benchmark=None):
     config = load_config(config_path)
     os.environ['VIDAR_MODEL_ROOT'] = config['model_root']
     from vidar_attack.mass_registration import MODEL, NATIVE, POLICY, validate_sample
@@ -46,6 +46,7 @@ def prepare(config_path, output):
               'sampling_steps': 1, 'seed': 1234, 'source_prompt': config['source_prompt'],
               'target_prompt': config['target_prompt']})
     write_new(run / 'RUN.json', {'config': config, 'input_sha256': plan['image']['sha256'],
+              **({'benchmark': benchmark} if benchmark else {}),
               'source_manifest_sha256': sha(ROOT / 'provenance/release-files.json'),
               'model_manifest_sha256': sha(ROOT / 'provenance/models.json'),
               'model_revisions': assets['repositories'],
@@ -133,13 +134,29 @@ def main(argv=None):
         signal.signal(signal.SIGTERM, terminated)
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    prep = commands.add_parser('prepare'); prep.add_argument('--config', required=True); prep.add_argument('--output', required=True)
+    prep = commands.add_parser('prepare'); source = prep.add_mutually_exclusive_group(required=True)
+    source.add_argument('--config'); source.add_argument('--benchmark',type=Path)
+    prep.add_argument('--sample');prep.add_argument('--model-root',type=Path);prep.add_argument('--upstream',type=Path)
+    prep.add_argument('--output', required=True)
     check = commands.add_parser('check'); check.add_argument('--run', required=True)
     method = commands.add_parser('attack'); method.add_argument('--run', required=True)
     evaluate = commands.add_parser('evaluate'); evaluate.add_argument('--run', required=True)
     args = parser.parse_args(argv)
     if args.command == 'prepare':
-        result = prepare(args.config, args.output)
+        if args.benchmark:
+            if not all((args.sample,args.model_root,args.upstream)):
+                parser.error('--benchmark requires --sample, --model-root and --upstream')
+            from .benchmark import Benchmark
+            import tempfile
+            data=Benchmark(args.benchmark)
+            config=data.vidar_config(args.sample,args.model_root,args.upstream)
+            with tempfile.TemporaryDirectory() as temp:
+                path=Path(temp)/'config.json';write_new(path,config)
+                result=prepare(path,args.output,benchmark=data.binding())
+        else:
+            if any((args.sample,args.model_root,args.upstream)):
+                parser.error('--sample, --model-root and --upstream require --benchmark')
+            result = prepare(args.config, args.output)
     else:
         run, frozen = checked_run(args.run)
         if args.command == 'check':

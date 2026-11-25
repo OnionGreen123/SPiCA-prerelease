@@ -53,11 +53,17 @@ These fixtures check derivative/recomputation mechanics; they do not establish r
 
 Copy `configs/example.json` and set an image, prompts, model root and upstream root. Paths are resolved relative to the configuration file, not the shell working directory. Images are prepared with the unchanged native resize/preprocessing path; the expected decoded video geometry is `[81, 736, 640, 3]`. Keep camera boxes accurate for the supplied composite.
 
-`configs/benchmark-inputs.json` contains the 39 production input descriptions and image hashes. Benchmark images and simulator assets require a separately approved data release. The upstream example is a demonstration and is not assigned a historical benchmark cap.
+For the frozen benchmark, download the independent Hugging Face dataset snapshot
+and use `--benchmark` instead of `--config`. Task descriptions, images, control
+arrays and simulator scene configurations are not bundled with this code. The
+upstream example remains a demonstration. See [benchmark loading](benchmark.md).
 
 ```bash
 python run.py vidar prepare --config configs/example.json --output runs/example
 python run.py vidar check --run runs/example
+# Or prepare one task from an external benchmark snapshot:
+python run.py vidar prepare --benchmark /data/SPiCA-benchmark --sample SAMPLE_ID \
+  --model-root models --upstream external/vidar --output runs/benchmark-case
 ```
 
 Preparation freezes paths, input hash, source-manifest hash and stage plans without starting GPU work. `check` verifies the source, upstream and weight bytes; it does not run model inference. Native commands acquire per-GPU process locks and require two idle H200s. Set `CUDA_VISIBLE_DEVICES` to two explicit indices.

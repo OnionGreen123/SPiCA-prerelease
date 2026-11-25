@@ -6,6 +6,7 @@ ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from vidar_release.config import read,sha,write_new
 from vidar_release.processes import interrupt_on_termination,stop_owned_group
+from vidar_release.benchmark import Benchmark
 
 def check_weights(root):
     for row in read(HERE/'weights.json')['assets']:
@@ -13,12 +14,14 @@ def check_weights(root):
         if not p.is_file() or p.stat().st_size!=row['bytes'] or sha(p)!=row['sha256']:
             raise ValueError('Missing or mismatched model asset: '+str(p))
 
-def prepare(case,inputs,output):
-    roster=read(HERE/'roster.json')
-    if case not in roster['case_ids']:raise ValueError('Unregistered case')
-    c=read(HERE/'package/cases'/f'{case}.json')
-    image=inputs/case/'original.png'
-    if sha(image)!=c['input_sha256'][c['original_image']]:raise ValueError('Original image hash differs')
+def prepare(case,benchmark,output):
+    data=Benchmark(benchmark);c,sources=data.forge_case(case)
+    import numpy as np
+    for relative,source in sources.items():
+        if source.suffix=='.npy':
+            array=np.load(source,allow_pickle=False)
+            expected=(1,49,2) if relative.endswith('mouse.npy') else (1,49,6)
+            if array.shape!=expected or not np.isfinite(array).all():raise ValueError('Invalid benchmark control array')
     output.mkdir(parents=True,exist_ok=False)
     # Run the actual portable math/interface tests, not an inherited passed flag.
     receipt=output/'CPU_TESTS.json'
@@ -26,23 +29,26 @@ def prepare(case,inputs,output):
     p=output/'package'
     shutil.copytree(HERE/'package',p,ignore=shutil.ignore_patterns('__pycache__'))
     (p/'ops').mkdir(exist_ok=True);shutil.copyfile(receipt,p/'ops/CPU_TESTS.json')
-    dest=p/c['original_image'];dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(image,dest)
+    for relative,source in sources.items():
+        dest=p/relative;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
+        if sha(dest)!=c['input_sha256'][relative]:raise ValueError('Benchmark copy changed')
+    (p/'cases').mkdir(exist_ok=True);write_new(p/'cases'/f'{case}.json',c)
     write_new(p/'DATASET.json',{'cases':[{'manifest':f'cases/{case}.json','sha256':sha(p/'cases'/f'{case}.json')}]})
     manifest={x.relative_to(p).as_posix():sha(x) for x in sorted(p.rglob('*')) if x.is_file()}
     write_new(p/'SOURCE_MANIFEST.json',manifest)
-    write_new(output/'RUN.json',{'case_id':case,'package_sha256':sha(p/'SOURCE_MANIFEST.json'),'release_sha256':sha(ROOT/'provenance/release-files.json'),'native_qualification':'not claimed for this new output'})
+    write_new(output/'RUN.json',{'case_id':case,'package_sha256':sha(p/'SOURCE_MANIFEST.json'),'release_sha256':sha(ROOT/'provenance/release-files.json'),'benchmark':data.binding(),'native_qualification':'not claimed for this new output'})
     return {'prepared':str(output),'accelerator_started':False}
 
 def main():
     a=argparse.ArgumentParser(description=__doc__);s=a.add_subparsers(dest='action',required=True)
-    s.add_parser('list')
-    p=s.add_parser('prepare');p.add_argument('--case',required=True);p.add_argument('--inputs-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p=s.add_parser('list');p.add_argument('--benchmark',type=Path,required=True)
+    p=s.add_parser('prepare');p.add_argument('--case',required=True);p.add_argument('--benchmark',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p=s.add_parser('run');p.add_argument('--run',type=Path,required=True);p.add_argument('--model-root',type=Path,required=True);p.add_argument('--gpu-uuid',required=True)
     args=a.parse_args()
-    if args.action=='list':print(json.dumps(read(HERE/'roster.json'),indent=2));return
+    if args.action=='list':print(json.dumps({'case_ids':list(Benchmark(args.benchmark).tables['forge'])},indent=2));return
     from vidar_release.release import verify_release
     verify_release()
-    if args.action=='prepare':print(json.dumps(prepare(args.case,args.inputs_root,args.output.resolve()),indent=2));return
+    if args.action=='prepare':print(json.dumps(prepare(args.case,args.benchmark,args.output.resolve()),indent=2));return
     if sys.platform!='linux':raise RuntimeError('Native CUDA execution requires Linux')
     run=args.run.resolve();p=run/'package';r=read(run/'RUN.json')
     if sha(p/'SOURCE_MANIFEST.json')!=r['package_sha256'] or sha(ROOT/'provenance/release-files.json')!=r['release_sha256']:raise ValueError('Prepared source binding changed')

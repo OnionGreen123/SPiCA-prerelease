@@ -67,7 +67,9 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn(token.decode(), str(caught.exception))
         for path in ('.env', '.env.production', 'checkpoint.pt', 'state.npz', 'data.npy', 'id_rsa'):
             with self.subTest(path=path), self.assertRaises(ValueError): check_payload(path, b'x')
-        check_payload('experiments/forge/package/inputs/forge001/source-mouse.npy', b'fixture')
+        for path in ('experiments/forge/package/inputs/forge001/source-mouse.npy','configs/benchmark-inputs.json',
+                     'experiments/idm/recipes/01.json','dataset/README.md'):
+            with self.subTest(path=path), self.assertRaises(ValueError):check_payload(path,b'fixture')
         check_payload('source.py', b'import os\nkey = os.environ.get("TOKEN")\n')
 
     def test_relative_documentation_links(self):

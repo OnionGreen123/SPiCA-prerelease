@@ -12,7 +12,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace',type=Path,required=True)
     args=parser.parse_args();os.environ['SPICA_WORKSPACE']=str(args.workspace.resolve())
-    from idm_common import HERE,validate,read
+    from idm_common import validate,read,Benchmark
     plan,queue=validate();errors=[];versions={}
     for name in ('torch','numpy','scipy','sapien','mplib','toppra','gymnasium','open3d',
                  'transforms3d','trimesh','cv2','imageio','imageio_ffmpeg','yaml',
@@ -27,7 +27,8 @@ def main():
             if actual!=pin: errors.append(f'{name}: expected {pin}, got {actual}')
         except importlib.metadata.PackageNotFoundError: pass  # already collected above
     os.chdir(plan['sim_runtime']);sys.path.insert(0,plan['sim_runtime'])
-    families=sorted({read(path)['cases'][0]['family'] for path in (HERE/'recipes').glob('*.json')})
+    data=Benchmark(plan['benchmark']['root'],plan['benchmark']['manifest_sha256'])
+    families=sorted({read(data.file(row['idm_recipe']))['cases'][0]['family'] for row in data.tables['vidar'].values()})
     for name in families:
         try: importlib.import_module('envs.'+name)
         except Exception as exc: errors.append(f'envs.{name}: {type(exc).__name__}: {exc}')

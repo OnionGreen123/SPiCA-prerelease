@@ -18,7 +18,7 @@ Use the ViDAR Python3.11 environment for MIDM. Create a **separate Python3.10**
 environment with CPU torch2.8.0 and `requirements/idm-simulator.txt` for SAPIEN.
 
 ```bash
-python run.py idm prepare --run runs/vidar-case --output runs/idm-case \
+python run.py idm prepare --run runs/vidar-case --output runs/idm-case --benchmark /data/SPiCA-benchmark \
   --assets /data/robotwin/assets --midm-checkpoint /models/idm.pt \
   --idm-model external/vidar/server/idm.py --sim-python /envs/sim/bin/python
 /envs/sim/bin/python run.py idm preflight --workspace runs/idm-case
@@ -28,6 +28,8 @@ python run.py idm run --workspace runs/idm-case --stage simulate --gpu-uuid GPU-
 
 Each stage uses a shared physical-GPU lock and rejects occupied GPUs, changed
 inputs and existing attempts. Different completed cases may run on separate GPUs.
+Scene initialization files are loaded from the independent Hugging Face benchmark,
+bound to the fitted sample and pinned dataset manifest, not shipped in this code.
 There is no background queue, service, automatic retry or deletion. The default
 timeout is1800seconds per stage; pass `--timeout-seconds` explicitly if needed.
 The initial renderer run is qualification evidence: inspect original videos,
