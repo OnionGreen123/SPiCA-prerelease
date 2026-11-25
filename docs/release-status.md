@@ -1,6 +1,6 @@
 # Release status and paper coverage
 
-`0.2.0rc2` is the publication-maintenance candidate on `main` in
+`0.3.0rc1` is the publication-maintenance candidate on `main` in
 [OnionGreen123/SPiCA-prerelease](https://github.com/OnionGreen123/SPiCA-prerelease),
 reviewed on 2026-11-25. It is a clean source import from the reviewed tree based on
 `OnionGreen123/WM_attack@6cefff08a40fa7e01b4ae911b941abf033ab1d63`.
@@ -15,12 +15,12 @@ until its maintainers choose to publish it. No experiment data or state is copie
 | SPiCA on ForgeWM | Full50 finite-pool pipeline, 40 descriptions; historical forge002 excluded by default (39 main cases) | Images, weights and labels |
 | No-Stage1 ablation | 12 cases, independent stage caps, native fitting/worker evaluation | Additional heldout/physical evidence |
 | P3/P4/P1.5 | Conditional source-success30 and 810 paired forwards | Bound clean/attack images and labels |
-| VPH–ViDAR | Configuration disclosure in [configuration.md](configuration.md) | Later VPH 39-case implementation **not included** in this checkout |
-| MIDM/physical execution | Evaluation scope in [downstream.md](downstream.md) | Complete simulator assets, reset recipes, runtime and audit data; no turnkey IDM launcher |
+| VPH–ViDAR | Actual core-v2 loss/adapter/LAB worker, 39 configs, bounded launcher and CPU contracts | Authorized ViDAR source, images/weights, fresh GPU qualification; [guide](vph.md) |
+| VPH MIDM/physical execution | Actual MIDM and replay workers, 39 reset recipes, native code subset and global competing queue | External MIDM/source/assets, distinct simulator environment and actual visual qualification; [guide](idm.md) |
 | Later VPH–Forge, adaptive preimage and loss-controlled studies | Not provided as public launchers | Additional implementation extraction, qualification and asset review needed |
 
-This is not an out-of-the-box reproduction of every paper table. The later
-VPH/IDM execution directories are not supplied by the older source extraction.
+This is not an out-of-the-box reproduction of every paper table. The VPH/IDM extraction now supplies those actual implementations with portable
+workspace bindings. Original private transport and Supervisor scripts are excluded.
 
 The maintenance adds Apache-2.0 for original contributions, citation metadata,
 configuration documentation, CPU CI, payload/link checks, deterministic archives,
@@ -43,8 +43,8 @@ Remaining prerequisites before claiming a complete, unrestricted benchmark relea
   describe missing assets but do not distribute them.
 - Qualify portable wrappers on the specified native GPU profiles. CPU tests do
   not establish real-weight numerical parity, memory suitability or ASR.
-- Supply the later VPH/IDM implementation and assets if those paper tables are
-  intended to be directly reproducible from this checkout.
+- Supply the externally licensed assets for the included VPH/IDM implementation;
+  run the documented GPU and visual qualification before claiming native reproduction.
 - Keep future branches and tags within the same reviewed distribution scope.
   The clean import avoids publishing the original repository's historical payloads;
   it does not establish permissions for third-party code in the imported tree.

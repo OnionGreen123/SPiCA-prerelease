@@ -5,8 +5,8 @@ backend-path = ["."]
 
 [project]
 name = "vidar-attack"
-version = "0.2.0rc2"
-description = "ViDAR and ForgeWM input attacks, Stage1 ablation, and frozen-input robustness protocols"
+version = "0.3.0rc1"
+description = "ViDAR and ForgeWM input attacks, Stage1 ablation, VPH, IDM replay, and frozen-input robustness protocols"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}

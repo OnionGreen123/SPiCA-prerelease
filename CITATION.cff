@@ -21,12 +21,12 @@ authors:
     given-names: Xingyi
   - family-names: Li
     given-names: Yijiang
-version: 0.2.0rc2
+version: 0.3.0rc1
 date-released: 2026-11-25
 repository-code: "https://github.com/OnionGreen123/SPiCA-prerelease"
 license: Apache-2.0
 abstract: >-
   Source reproduction of SPiCA input-image attacks against ViDAR and ForgeWM,
-  a direct-video baseline, no-initializer ablation, and paired robustness studies.
+  a direct-video baseline, VPH, IDM replay, no-initializer ablation, and paired robustness studies.
   Third-party components retain their own terms. See the release coverage table
   for experiments and assets not distributed with this source candidate.

@@ -28,3 +28,12 @@ See the [licensing inventory](docs/licensing.md) for scope and unresolved terms.
 Publication maintenance is tracked in Git. Historical extraction hashes refer
 to their dated snapshots and are not rewritten to imply byte-identical upstream
 origins for subsequently modified files.
+
+- **VPH / NVIDIA Cosmos:** the unchanged attack source is pinned to
+  `EthanRath/cosmos-predict2.5@8a924ea64c669ab73972a6e17ddeb7e17b99aa73`.
+  Preserve [Apache-2.0](licenses/VPH-Apache-2.0.txt) and
+  [ATTRIBUTIONS](licenses/VPH-ATTRIBUTIONS.txt). Our ViDAR bridge and independently
+  reconstructed LAB optimizer are explicitly distinguished from that source.
+- **Native robotics runtime:** the registered `thu-ml/vidar-robotwin` subset
+  retains its [MIT license](experiments/idm/runtime/LICENSE). External meshes,
+  textures, robot assets and model weights are not included or relicensed.

@@ -37,6 +37,11 @@ The extraction retains some imported historical helpers to preserve the producti
 | No-Stage1 ViDAR ablation | `experiments/ablation/launch.py`, isolated `source/vidar_attack/mass_pipeline.py` |
 | Independent Teacher/Pixel allowances | `experiments/ablation/stage_cap_calculator.py`, `source/vidar_attack/ablation_runtime_budget.py` |
 | Offline protocol checks | `tools/test_experiments.py`, `tests/experiments/` |
+| VPH core loss, LAB PGD, native VJP and generation | `experiments/vph/core.py`, `vph_bridge.py`, `adapter.py`, `evaluate.py` |
+| VPH cohort binding, preflight and bounded launch | `experiments/vph/prepare.py`, `preflight.py`, `run.py`, `run_case.py` |
+| Frozen MIDM and native paired replay | `experiments/idm/run_midm_case.py`, `run_sim_case.py`, `native_record.py` |
+| Atomic global IDM queue and GPU qualification | `experiments/idm/run_pool.py`, `pool_state.py`, `accept_qualification.py` |
+| Dataset build, integrity and private HF upload | `tools/prepare_dataset.py`, `check_dataset.py`, `publish_dataset.py` |
 
 The current 30-case robustness runner is separate from the archived single-case
 `src/scripts/run_vidar_forward_validation_suite.py`; see [robustness.md](robustness.md).

@@ -1,0 +1,49 @@
+{
+  "candidate": "0.3.0rc1",
+  "validated_utc": "2026-11-25T07:46:22.558308+00:00",
+  "scope": "Actual VPH core-v2 and IDM extraction; portable dispatch; separate private dataset staging",
+  "cpu": {
+    "executed": 138,
+    "passed": 137,
+    "skipped": 1,
+    "skip_reason": "Windows symlink privilege; Linux CI runs it",
+    "log_sha256": "d053b48bf0a66216d7d56ce77685495b70c7525018e89fd4ed8f7c2de0d01557"
+  },
+  "experiments": {
+    "unittest_cases": 21,
+    "passed": true,
+    "forge_math_checks": 7,
+    "historical_forward_functions": 7
+  },
+  "public_cli_help": {
+    "passed": 12
+  },
+  "science_comparison": {
+    "core.py": true,
+    "evaluate.py": true,
+    "vph_bridge.py": true,
+    "upstream/attack_crossattn_v2.py": true,
+    "adapter_all_function_AST": true,
+    "recorder_retained_function_AST": true
+  },
+  "external_source": {
+    "pin": "90117fe817765af53b73466b4052dd76a8a29094",
+    "verified_native_files": 7,
+    "only_line_endings_differ_from_experiment": true
+  },
+  "dataset": {
+    "vidar": 39,
+    "forge": 39,
+    "historical_forge": 1,
+    "images_decoded": 79,
+    "control_arrays_loaded": 160,
+    "original_mp4_sha_verified": 234,
+    "annotation_metric_rows": 246
+  },
+  "limitations": [
+    "No new native GPU training or rendering run during publication review",
+    "Upstream ViDAR-specific permission remains external; no relicensing grant invented",
+    "HF requires local authentication and remains private prerelease",
+    "IDM independent annotation gaps remain null"
+  ]
+}

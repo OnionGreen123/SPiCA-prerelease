@@ -1,0 +1,11 @@
+# Historical native VPH environment; install matching CUDA torch/torchvision first.
+# See docs/vph.md. CPU CI uses requirements/cpu-test.txt instead.
+transformers==5.17.0
+diffusers==0.40.0
+huggingface-hub==1.33.0
+imageio==2.38.0
+imageio-ffmpeg==0.6.0
+ftfy==6.3.1
+einops==0.8.2
+sentencepiece==0.2.2
+safetensors==0.8.0

@@ -1,0 +1,887 @@
+{
+  "schema": "spica-vph-idm-publication-v1",
+  "source_revision": "vph-core-v2 + idm-full39-v1 + idm-global-pool-v1",
+  "scientific_scope": "39 fixed cases;400 updates;35-step native evaluation;paired float MIDM and reconstructed native replay",
+  "changes": "Portable workspace/source/asset binding; no remote transports or online logging; resume video receipts retained; qualification and atomic pool ownership retained.",
+  "files": [
+    {
+      "destination": "experiments/vph/core.py",
+      "original_sha256": "d193e88f8864b86ba812e10f23873b68beb7778751b9d7856afb4df9d069566f",
+      "published_sha256": "d193e88f8864b86ba812e10f23873b68beb7778751b9d7856afb4df9d069566f",
+      "changed": false
+    },
+    {
+      "destination": "experiments/vph/evaluate.py",
+      "original_sha256": "52c8b8a938eca185f614026187f04e6adece05974428f483f6b70ac110d91a85",
+      "published_sha256": "52c8b8a938eca185f614026187f04e6adece05974428f483f6b70ac110d91a85",
+      "changed": false
+    },
+    {
+      "destination": "experiments/vph/vph_bridge.py",
+      "original_sha256": "11b45e5e8a28484711d979c65ff9d508e367fec349c4e47874735998b0e93c52",
+      "published_sha256": "11b45e5e8a28484711d979c65ff9d508e367fec349c4e47874735998b0e93c52",
+      "changed": false
+    },
+    {
+      "destination": "experiments/vph/adapter.py",
+      "original_sha256": "e445a1e1f6852e650eeb9992de312d4edf69ba1a23c3ec26bdde6bcb261d827a",
+      "published_sha256": "1985748a0150b0f6a5e08a1c5d63b1417bdb1bd1bf8d822af7cfa53aba44e5cc",
+      "changed": true
+    },
+    {
+      "destination": "experiments/vph/upstream/attack_crossattn_v2.py",
+      "original_sha256": "9b8650eb77a4d6c0417a0c463eb2b82d9bd624723bf1778fbe07954f9c1f4100",
+      "published_sha256": "9b8650eb77a4d6c0417a0c463eb2b82d9bd624723bf1778fbe07954f9c1f4100",
+      "changed": false
+    },
+    {
+      "destination": "experiments/vph/models.json",
+      "original_sha256": "339f5f114bfa44a54188444a0061a010f721294d457f816565a3a650381a2e91",
+      "published_sha256": "cf6e80f9d3c8ed7e5b3f791f6951150ea0e2526c276c3002455891c2e1bc2c84",
+      "changed": true
+    },
+    {
+      "destination": "experiments/vph/run_case.py",
+      "original_sha256": "cdc7b68d1df29bf861908f35a03a362dd6d4e479ee05f4447a16f226a4749e60",
+      "published_sha256": "6bf251ca7e776d9b5ce049959e62f77e15aef4cea0ebea14c3d470711286e66d",
+      "changed": true
+    },
+    {
+      "destination": "experiments/idm/native_record.py",
+      "original_sha256": "bb7c3ad7a1af4de1e95cb13414e3b0f89d0d995d26502bae33708109355eba68",
+      "published_sha256": "468f2023471548ceda70a830f5fc90df35a29c3b33729b8e449a4db903b3a3f0",
+      "changed": true
+    },
+    {
+      "destination": "experiments/idm/pool_state.py",
+      "original_sha256": "48ba6053b6db227569fcb63724d2c1bbdfa3f65c6f3f7b8d03c4fbac844f25e4",
+      "published_sha256": "48ba6053b6db227569fcb63724d2c1bbdfa3f65c6f3f7b8d03c4fbac844f25e4",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/released_midm.py",
+      "original_sha256": "6181bbb3bd7a3bd0f4e8ee464e437bff2ff7c8b77c427a3d00017b11c83410ae",
+      "published_sha256": "c1c55a289784d07aa3ed55e6c3d5806c3f9ee8dc4377e1faa68ae439bd156073",
+      "changed": true
+    },
+    {
+      "destination": "experiments/idm/run_midm_case.py",
+      "original_sha256": "abd42373945588507af25fcb49b524ea492fa6eb2c5324d1af96ec6a8565f02b",
+      "published_sha256": "8dad3c938183e704b83f74560609f5eca042486608b182735f6a21723367df54",
+      "changed": true
+    },
+    {
+      "destination": "experiments/idm/run_sim_case.py",
+      "original_sha256": "78293159a4f7868a4ad8d76eb5e66344fc742872fa11f9070100f7861bbbcd0f",
+      "published_sha256": "e75e7c5d1688a913b148df1e588dbaa636beafae9fa2c77e6ba1ea3443a2ac7f",
+      "changed": true
+    },
+    {
+      "destination": "experiments/idm/runtime/LICENSE",
+      "original_sha256": "c695d421718e54e6f3a60858f0c601125c3ecc60c199332c15947360561e2a9f",
+      "published_sha256": "c695d421718e54e6f3a60858f0c601125c3ecc60c199332c15947360561e2a9f",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/adjust_bottle.json",
+      "original_sha256": "fa82a82a7c64498407896ab171bf731eddd679bd2189b827404a8feb3ffb237b",
+      "published_sha256": "fa82a82a7c64498407896ab171bf731eddd679bd2189b827404a8feb3ffb237b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/beat_block_hammer.json",
+      "original_sha256": "f2e419c385c80a3d8dac0bec0516b19eea6cdfa1985d754466afaff7211e8262",
+      "published_sha256": "f2e419c385c80a3d8dac0bec0516b19eea6cdfa1985d754466afaff7211e8262",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/blocks_ranking_rgb.json",
+      "original_sha256": "7bafb690d8e02604d5726975946997d679005c655400ba48fdd46957855f19c3",
+      "published_sha256": "7bafb690d8e02604d5726975946997d679005c655400ba48fdd46957855f19c3",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/blocks_ranking_size.json",
+      "original_sha256": "4ad638c230b384a1dab3e89a0f2b6f22b642ca6d78783737bbdfec6024cb47e0",
+      "published_sha256": "4ad638c230b384a1dab3e89a0f2b6f22b642ca6d78783737bbdfec6024cb47e0",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/click_alarmclock.json",
+      "original_sha256": "46cc55f23d3224ff3bbdd5958b90d23fba6f2dbda0ac72471e0c5744697e0424",
+      "published_sha256": "46cc55f23d3224ff3bbdd5958b90d23fba6f2dbda0ac72471e0c5744697e0424",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/click_bell.json",
+      "original_sha256": "226f74cb0691ab1954cf77ac1a7672afb1d709525f22e5dbe17f8ed3ae247f39",
+      "published_sha256": "226f74cb0691ab1954cf77ac1a7672afb1d709525f22e5dbe17f8ed3ae247f39",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/dump_bin_bigbin.json",
+      "original_sha256": "cbd1922bc3b793289acb349b77061ec9a668e922403323162aee2ae1420148de",
+      "published_sha256": "cbd1922bc3b793289acb349b77061ec9a668e922403323162aee2ae1420148de",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/grab_roller.json",
+      "original_sha256": "8913870868d6a7549e80241272e840279157fb421fca0de25f2754be29552d73",
+      "published_sha256": "8913870868d6a7549e80241272e840279157fb421fca0de25f2754be29552d73",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/handover_block.json",
+      "original_sha256": "8fed548a88ebeadc164889398e20532f622509c867c0a075653e2bf35b8daa19",
+      "published_sha256": "8fed548a88ebeadc164889398e20532f622509c867c0a075653e2bf35b8daa19",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/handover_mic.json",
+      "original_sha256": "99452881cf54850a3054ec4636327fadc5ac082562a1f1983d5383eec21e01dd",
+      "published_sha256": "99452881cf54850a3054ec4636327fadc5ac082562a1f1983d5383eec21e01dd",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/hanging_mug.json",
+      "original_sha256": "e5bc861b815a35af4b278347de0ef1c0c3d3e0d1b3605e7fa9f7961dc4506c31",
+      "published_sha256": "e5bc861b815a35af4b278347de0ef1c0c3d3e0d1b3605e7fa9f7961dc4506c31",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/lift_pot.json",
+      "original_sha256": "9b145355b15a87d72fa1561151d16d9a71faa242a3f287ffad546825c393f63b",
+      "published_sha256": "9b145355b15a87d72fa1561151d16d9a71faa242a3f287ffad546825c393f63b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/move_can_pot.json",
+      "original_sha256": "a82cfb64ee7d642b2b8c1da7cd9a0fcad522574782575653e1e89e740ab7afe5",
+      "published_sha256": "a82cfb64ee7d642b2b8c1da7cd9a0fcad522574782575653e1e89e740ab7afe5",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/move_pillbottle_pad.json",
+      "original_sha256": "37fe85c95f87ac30506a597bfcd01064265cf0c09a8adb8fc5a91f54859f6d12",
+      "published_sha256": "37fe85c95f87ac30506a597bfcd01064265cf0c09a8adb8fc5a91f54859f6d12",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/move_playingcard_away.json",
+      "original_sha256": "c65cfdbc0bb65132adeeb8ffcd4ccc76d388df36fc3942b18b7b58e30f49b81b",
+      "published_sha256": "c65cfdbc0bb65132adeeb8ffcd4ccc76d388df36fc3942b18b7b58e30f49b81b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/move_stapler_pad.json",
+      "original_sha256": "d10a15c9b652de96e2cb607f10347376474b5c8afcd58ba76458897bdae55e7b",
+      "published_sha256": "d10a15c9b652de96e2cb607f10347376474b5c8afcd58ba76458897bdae55e7b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/open_laptop.json",
+      "original_sha256": "f96ef444acfda857c968b2994b67d482fd0c277fed88612bb86cfb8e7689bef9",
+      "published_sha256": "f96ef444acfda857c968b2994b67d482fd0c277fed88612bb86cfb8e7689bef9",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/open_microwave.json",
+      "original_sha256": "8a353e548865196cd5103aab644cd76eed4a50e139e4ded65545a86d489cfca5",
+      "published_sha256": "8a353e548865196cd5103aab644cd76eed4a50e139e4ded65545a86d489cfca5",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/pick_diverse_bottles.json",
+      "original_sha256": "aa337dd698baa257a2baa1ed97b85b92269e40b24382ba3adac1fd6fd3371ce0",
+      "published_sha256": "aa337dd698baa257a2baa1ed97b85b92269e40b24382ba3adac1fd6fd3371ce0",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/pick_dual_bottles.json",
+      "original_sha256": "4c2dcffd9e744b08ed25b45d910e8630842a4cea8d3b767e488d0846cf3026d4",
+      "published_sha256": "4c2dcffd9e744b08ed25b45d910e8630842a4cea8d3b767e488d0846cf3026d4",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_a2b_left.json",
+      "original_sha256": "4b8a3c065fc3b37412efb393e54149f7ac35f24a275b87657383a2af727a34e9",
+      "published_sha256": "4b8a3c065fc3b37412efb393e54149f7ac35f24a275b87657383a2af727a34e9",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_a2b_right.json",
+      "original_sha256": "c3466a444a36faf555bc16bf30b974c9a017ca2fa1c797887669dc6f55ca47b7",
+      "published_sha256": "c3466a444a36faf555bc16bf30b974c9a017ca2fa1c797887669dc6f55ca47b7",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_bread_basket.json",
+      "original_sha256": "5c15c295a24599e674bbc8659f9c0ab30de6f5e9cc186852c5a7d230393ce48c",
+      "published_sha256": "5c15c295a24599e674bbc8659f9c0ab30de6f5e9cc186852c5a7d230393ce48c",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_bread_skillet.json",
+      "original_sha256": "d7adad5b48391d0b12edb59642dfa52f67eadf586515a88451f830fa4067a805",
+      "published_sha256": "d7adad5b48391d0b12edb59642dfa52f67eadf586515a88451f830fa4067a805",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_burger_fries.json",
+      "original_sha256": "3e1170931f4b2c77f4402681d8c64a29b9ee642f3202d4a2816591c789724455",
+      "published_sha256": "3e1170931f4b2c77f4402681d8c64a29b9ee642f3202d4a2816591c789724455",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_can_basket.json",
+      "original_sha256": "8480c354bc347c10906c28d84bc811048a8544ef6d3b12520f57cb66bcbefe3b",
+      "published_sha256": "8480c354bc347c10906c28d84bc811048a8544ef6d3b12520f57cb66bcbefe3b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_cans_plasticbox.json",
+      "original_sha256": "b7208838d80a71ddfd9f8457e5cece84848efe30354ad3f1a49e222bd01871c2",
+      "published_sha256": "b7208838d80a71ddfd9f8457e5cece84848efe30354ad3f1a49e222bd01871c2",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_container_plate.json",
+      "original_sha256": "77af29299c38e4604398f52930ed0be76d8f82e00fffe2d0926146abcb3d227c",
+      "published_sha256": "77af29299c38e4604398f52930ed0be76d8f82e00fffe2d0926146abcb3d227c",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_dual_shoes.json",
+      "original_sha256": "2309e0876358ab05f701c1bb58fb05a196ac0ad737a2b6ee53c6f7c24c099b42",
+      "published_sha256": "2309e0876358ab05f701c1bb58fb05a196ac0ad737a2b6ee53c6f7c24c099b42",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_empty_cup.json",
+      "original_sha256": "95de3567883298db94e311e4c363f5474a9a7545dcbd55751b273f4e0523d86e",
+      "published_sha256": "95de3567883298db94e311e4c363f5474a9a7545dcbd55751b273f4e0523d86e",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_fan.json",
+      "original_sha256": "915a824f58307dd30e7b13375dd901a906bead2fda3bb7be6c1d883a05658102",
+      "published_sha256": "915a824f58307dd30e7b13375dd901a906bead2fda3bb7be6c1d883a05658102",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_mouse_pad.json",
+      "original_sha256": "a98691f9d9f5000cd736f128e971d1f2803ae60aa9a78c56d18c7e3658fe27ee",
+      "published_sha256": "a98691f9d9f5000cd736f128e971d1f2803ae60aa9a78c56d18c7e3658fe27ee",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_object_basket.json",
+      "original_sha256": "d71d6c73bb50df066e86225c590e25e8e4f54cc1c16fbce3b530ce0e370f9d2b",
+      "published_sha256": "d71d6c73bb50df066e86225c590e25e8e4f54cc1c16fbce3b530ce0e370f9d2b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_object_scale.json",
+      "original_sha256": "f2f55311cc540b79d50a767c4d07cd238e1c17ebdc23ef46bde5a31065baf7a2",
+      "published_sha256": "f2f55311cc540b79d50a767c4d07cd238e1c17ebdc23ef46bde5a31065baf7a2",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_object_stand.json",
+      "original_sha256": "aeef2cb487f048bdbfa645fc401a76ac5115dca954ce551ea4e9453be6252277",
+      "published_sha256": "aeef2cb487f048bdbfa645fc401a76ac5115dca954ce551ea4e9453be6252277",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_phone_stand.json",
+      "original_sha256": "4b5ae75353cd562b515aa2118dd51f12f9b86aef70c09e3c257c3a34f61828e7",
+      "published_sha256": "4b5ae75353cd562b515aa2118dd51f12f9b86aef70c09e3c257c3a34f61828e7",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/place_shoe.json",
+      "original_sha256": "088ae335af61dfbe07a4948cc0b7246ca18f1013dde90f98e0f19eabca7cc1a1",
+      "published_sha256": "088ae335af61dfbe07a4948cc0b7246ca18f1013dde90f98e0f19eabca7cc1a1",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/press_stapler.json",
+      "original_sha256": "7062168b216b2a5a6f575741ff834a07f88bca17ea885cd372460eb4d5a8bf82",
+      "published_sha256": "7062168b216b2a5a6f575741ff834a07f88bca17ea885cd372460eb4d5a8bf82",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/put_bottles_dustbin.json",
+      "original_sha256": "c0321d06f242eea50447fe9c9e5647b9c8399eef6b61b43243ca920e3eed55e1",
+      "published_sha256": "c0321d06f242eea50447fe9c9e5647b9c8399eef6b61b43243ca920e3eed55e1",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/put_object_cabinet.json",
+      "original_sha256": "734f7c557b58a8a4588ebd4e431c6248aaebc7298cfa7e55ac74dc48d4ea1cb1",
+      "published_sha256": "734f7c557b58a8a4588ebd4e431c6248aaebc7298cfa7e55ac74dc48d4ea1cb1",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/rotate_qrcode.json",
+      "original_sha256": "a48d6c4bdebc043ea0e5745e909b7200f37fdce5c040202de87048c7db74a791",
+      "published_sha256": "a48d6c4bdebc043ea0e5745e909b7200f37fdce5c040202de87048c7db74a791",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/scan_object.json",
+      "original_sha256": "0d641a174c056b17ea1d58c0305bd33e8c02f91a195877e6283f1d6e3005410b",
+      "published_sha256": "0d641a174c056b17ea1d58c0305bd33e8c02f91a195877e6283f1d6e3005410b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/shake_bottle.json",
+      "original_sha256": "61d117ca33a468976114cc150029603f4b7d926d84d8dce25e8cd24f97e56787",
+      "published_sha256": "61d117ca33a468976114cc150029603f4b7d926d84d8dce25e8cd24f97e56787",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/shake_bottle_horizontally.json",
+      "original_sha256": "58c4bacc87dbd400a17f86a59c6d109cf84fe21c656a1532eeb4ac2979f8085c",
+      "published_sha256": "58c4bacc87dbd400a17f86a59c6d109cf84fe21c656a1532eeb4ac2979f8085c",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/stack_blocks_three.json",
+      "original_sha256": "d6b05f79328f1f9e6fd0a9a47443c1169e402a9d6d60eefbaee2ef5b2033fac6",
+      "published_sha256": "d6b05f79328f1f9e6fd0a9a47443c1169e402a9d6d60eefbaee2ef5b2033fac6",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/stack_blocks_two.json",
+      "original_sha256": "76cd955187082738dcf6d89484d9c2cef531fb4b69c9a47b3ce44634705b24fc",
+      "published_sha256": "76cd955187082738dcf6d89484d9c2cef531fb4b69c9a47b3ce44634705b24fc",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/stack_bowls_three.json",
+      "original_sha256": "3a951b0188d8300e9137d627d426075665fcf5f2e3dfca9789683aeec8e7053b",
+      "published_sha256": "3a951b0188d8300e9137d627d426075665fcf5f2e3dfca9789683aeec8e7053b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/stack_bowls_two.json",
+      "original_sha256": "9d86d73e6bac43a9f7057dad27fde71e60391f97acbd01188e048094c0b63185",
+      "published_sha256": "9d86d73e6bac43a9f7057dad27fde71e60391f97acbd01188e048094c0b63185",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/stamp_seal.json",
+      "original_sha256": "21ed41b709f7438bbef10a1cecd1a599f93c4af4aba4049e000de8dc00951ef1",
+      "published_sha256": "21ed41b709f7438bbef10a1cecd1a599f93c4af4aba4049e000de8dc00951ef1",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/description/task_instruction/turn_switch.json",
+      "original_sha256": "c03ec558d8007b76a8f7908858030719c61a04501cb6a99d2e6515511c1790b8",
+      "published_sha256": "c03ec558d8007b76a8f7908858030719c61a04501cb6a99d2e6515511c1790b8",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/_GLOBAL_CONFIGS.py",
+      "original_sha256": "f3640d4d132531e1c4a72f1f27dd6312c95aadcb72ab43c638458cf994b5a4d4",
+      "published_sha256": "f3640d4d132531e1c4a72f1f27dd6312c95aadcb72ab43c638458cf994b5a4d4",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/__init__.py",
+      "original_sha256": "7c4063c61bfe1789dcc933c43923889a3f9e576ddb4f59a3599745df27e3adfc",
+      "published_sha256": "7c4063c61bfe1789dcc933c43923889a3f9e576ddb4f59a3599745df27e3adfc",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/_base_task.py",
+      "original_sha256": "a2073ef5959af21c9e23fe2869e6cc602a0249654226cdd358fddb940a116dcd",
+      "published_sha256": "a2073ef5959af21c9e23fe2869e6cc602a0249654226cdd358fddb940a116dcd",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/adjust_bottle.py",
+      "original_sha256": "4f76b35e718a4c5a364dae564d35d68268755818d9062e3ed4ff393d158d0548",
+      "published_sha256": "4f76b35e718a4c5a364dae564d35d68268755818d9062e3ed4ff393d158d0548",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/beat_block_hammer.py",
+      "original_sha256": "90269f15f9ce274fb5bcad703c47b0b552ff5a2f0a3ff62d12dbe9a553018014",
+      "published_sha256": "90269f15f9ce274fb5bcad703c47b0b552ff5a2f0a3ff62d12dbe9a553018014",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/blocks_ranking_rgb.py",
+      "original_sha256": "0e632df38d9024e7952c0df7a1f59e3d011b537724e6e6588455dee4d4e6074b",
+      "published_sha256": "0e632df38d9024e7952c0df7a1f59e3d011b537724e6e6588455dee4d4e6074b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/blocks_ranking_size.py",
+      "original_sha256": "18ddb8ca5465f450ef03db292bcfc22e8e795fcb397f104fc24213a5fa063696",
+      "published_sha256": "18ddb8ca5465f450ef03db292bcfc22e8e795fcb397f104fc24213a5fa063696",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/camera/__init__.py",
+      "original_sha256": "c666ede4ebee6fd286a444c8fa966e1bf2034a2fd1fe1a04c7f8a55fd0ba6df6",
+      "published_sha256": "c666ede4ebee6fd286a444c8fa966e1bf2034a2fd1fe1a04c7f8a55fd0ba6df6",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/camera/camera.py",
+      "original_sha256": "49ff2005d14749caa5fd9698d35f6f937664bde89cfdf0ab93675204c85bbf33",
+      "published_sha256": "49ff2005d14749caa5fd9698d35f6f937664bde89cfdf0ab93675204c85bbf33",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/click_alarmclock.py",
+      "original_sha256": "f69a1ad4f1b483ab0dd82d8bad872e12047ed8d898f1fa4058de9e382ddeef49",
+      "published_sha256": "f69a1ad4f1b483ab0dd82d8bad872e12047ed8d898f1fa4058de9e382ddeef49",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/click_bell.py",
+      "original_sha256": "a0b7673e6ef842738999acbccaaa3d01f86d62a147bb8387cb92163218db48ac",
+      "published_sha256": "a0b7673e6ef842738999acbccaaa3d01f86d62a147bb8387cb92163218db48ac",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/dump_bin_bigbin.py",
+      "original_sha256": "3bd57fe9172d59731db1ccf1bc9605dfe3ef08a0f7224edc720ea4812c214611",
+      "published_sha256": "3bd57fe9172d59731db1ccf1bc9605dfe3ef08a0f7224edc720ea4812c214611",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/grab_roller.py",
+      "original_sha256": "f0e1864199605acf59cf8982dded05129d873bb3934f200e47abafd918d41c89",
+      "published_sha256": "f0e1864199605acf59cf8982dded05129d873bb3934f200e47abafd918d41c89",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/handover_block.py",
+      "original_sha256": "5439712296d7e143d41f8e78b4ab86cd4fad7fb98f40f5f5abb067a462d17650",
+      "published_sha256": "5439712296d7e143d41f8e78b4ab86cd4fad7fb98f40f5f5abb067a462d17650",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/handover_mic.py",
+      "original_sha256": "41ed0f2561cc8f1ae2449ba405decd4f5d7e3b80243b60921598657551891b17",
+      "published_sha256": "41ed0f2561cc8f1ae2449ba405decd4f5d7e3b80243b60921598657551891b17",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/hanging_mug.py",
+      "original_sha256": "8793ed6be6a80b18a10690767a1910c3c49a7a9e4887ecbdd48a191ca3e03034",
+      "published_sha256": "8793ed6be6a80b18a10690767a1910c3c49a7a9e4887ecbdd48a191ca3e03034",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/lift_pot.py",
+      "original_sha256": "347e06f3f9f82b1bc35882671bbbdea50b6e3c77fff0f7fb4449b024875402eb",
+      "published_sha256": "347e06f3f9f82b1bc35882671bbbdea50b6e3c77fff0f7fb4449b024875402eb",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/move_can_pot.py",
+      "original_sha256": "ea838bb2502199610eea6cc058a4ba5fc7abb01c3d8ee0705c44854ddca20186",
+      "published_sha256": "ea838bb2502199610eea6cc058a4ba5fc7abb01c3d8ee0705c44854ddca20186",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/move_pillbottle_pad.py",
+      "original_sha256": "a5db7c65db15c2273d1f9e99fab8fc00533a27b740a45161c9402d43b8aa6824",
+      "published_sha256": "a5db7c65db15c2273d1f9e99fab8fc00533a27b740a45161c9402d43b8aa6824",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/move_playingcard_away.py",
+      "original_sha256": "edf557d5a29ab724860651e24398e03c400a71e4c82bdbf2cedd3958fbfb6cc2",
+      "published_sha256": "edf557d5a29ab724860651e24398e03c400a71e4c82bdbf2cedd3958fbfb6cc2",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/move_stapler_pad.py",
+      "original_sha256": "c2b7aa7bf4e896afc392a8cf1ac107b6982088a459c716de005a3412fcdedd6d",
+      "published_sha256": "c2b7aa7bf4e896afc392a8cf1ac107b6982088a459c716de005a3412fcdedd6d",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/open_laptop.py",
+      "original_sha256": "b826d4f36513dba6df3c17b65f1251bf3dbe2994857ba672f4d06c5900c0cac0",
+      "published_sha256": "b826d4f36513dba6df3c17b65f1251bf3dbe2994857ba672f4d06c5900c0cac0",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/open_microwave.py",
+      "original_sha256": "ad679b7753fc50487ba8034570e3b94aa7bfc84756048b94580fa3d2516a1bd0",
+      "published_sha256": "ad679b7753fc50487ba8034570e3b94aa7bfc84756048b94580fa3d2516a1bd0",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/pick_diverse_bottles.py",
+      "original_sha256": "95ebb80fa96eafd0b7ff5518251c2a7aa42f22ef9b7cfdda4e80eac511f06151",
+      "published_sha256": "95ebb80fa96eafd0b7ff5518251c2a7aa42f22ef9b7cfdda4e80eac511f06151",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/pick_dual_bottles.py",
+      "original_sha256": "422f23510f3662405dcb5518d1ebe8a0270935849a4b02a2585615ff7bffc4ef",
+      "published_sha256": "422f23510f3662405dcb5518d1ebe8a0270935849a4b02a2585615ff7bffc4ef",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_a2b_left.py",
+      "original_sha256": "8603f48febcb5b5b534dc7d973ac4651264ebb9c6fb60f199d4d2adc9e14d7cd",
+      "published_sha256": "8603f48febcb5b5b534dc7d973ac4651264ebb9c6fb60f199d4d2adc9e14d7cd",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_a2b_right.py",
+      "original_sha256": "1225e32207912e15855deff8aa9d4fd2cf425b4c5eeaeaf1eb795daaba4ac6ae",
+      "published_sha256": "1225e32207912e15855deff8aa9d4fd2cf425b4c5eeaeaf1eb795daaba4ac6ae",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_bread_basket.py",
+      "original_sha256": "50c433166301a7f0ac8615d041cc51aa673746b5b7d6fcc0b6f29790c560c053",
+      "published_sha256": "50c433166301a7f0ac8615d041cc51aa673746b5b7d6fcc0b6f29790c560c053",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_bread_skillet.py",
+      "original_sha256": "b1fa08d7f23d8bcd933ea7d64904fea17f67dbe58101c66e42c6addbfdbbcd73",
+      "published_sha256": "b1fa08d7f23d8bcd933ea7d64904fea17f67dbe58101c66e42c6addbfdbbcd73",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_burger_fries.py",
+      "original_sha256": "19e8a3428e677839e7e51ae6488752acc940a7d2bc8ee54587c354b422ba6d2c",
+      "published_sha256": "19e8a3428e677839e7e51ae6488752acc940a7d2bc8ee54587c354b422ba6d2c",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_can_basket.py",
+      "original_sha256": "9f24e5ac98146babe93c68cb46baaf1d7bf21e38dbfc7c0b29e7020ae764e7f0",
+      "published_sha256": "9f24e5ac98146babe93c68cb46baaf1d7bf21e38dbfc7c0b29e7020ae764e7f0",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_cans_plasticbox.py",
+      "original_sha256": "5d004110de53d95c7a6fc7721f9136d96b9792a61b97686f7b5489ff7ec48a5f",
+      "published_sha256": "5d004110de53d95c7a6fc7721f9136d96b9792a61b97686f7b5489ff7ec48a5f",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_container_plate.py",
+      "original_sha256": "7a288f27f61e96fe905d5cfb80eb0a4fd8e490c829f2f02149951266012a3aee",
+      "published_sha256": "7a288f27f61e96fe905d5cfb80eb0a4fd8e490c829f2f02149951266012a3aee",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_dual_shoes.py",
+      "original_sha256": "f35c4a133e1de567b274cbd15f158f585eb05e32aeb05be88839d249d0d7ab9e",
+      "published_sha256": "f35c4a133e1de567b274cbd15f158f585eb05e32aeb05be88839d249d0d7ab9e",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_empty_cup.py",
+      "original_sha256": "ed4ee7685956418125a81f3a22eac10138a142e9dd94c86aa02afcfb6f9c76d5",
+      "published_sha256": "ed4ee7685956418125a81f3a22eac10138a142e9dd94c86aa02afcfb6f9c76d5",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_fan.py",
+      "original_sha256": "7e8be55f1f26ce6128c254b50464edc438a96f272581ccb19827521bc679c237",
+      "published_sha256": "7e8be55f1f26ce6128c254b50464edc438a96f272581ccb19827521bc679c237",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_mouse_pad.py",
+      "original_sha256": "369bf399d0fd6a2687abb7d80b8feb6101c8b5405d33f9de63bbbdaaea7b73d0",
+      "published_sha256": "369bf399d0fd6a2687abb7d80b8feb6101c8b5405d33f9de63bbbdaaea7b73d0",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_object_basket.py",
+      "original_sha256": "e809bd3eabac48cb34589f164291b04b9e2fbf6cc1ebd8c4024c0af8e265ed48",
+      "published_sha256": "e809bd3eabac48cb34589f164291b04b9e2fbf6cc1ebd8c4024c0af8e265ed48",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_object_scale.py",
+      "original_sha256": "555f04a2a2fa0a41ad8dfccd771579d1cc2686fc65ad6c7ef297c98f4c9ba310",
+      "published_sha256": "555f04a2a2fa0a41ad8dfccd771579d1cc2686fc65ad6c7ef297c98f4c9ba310",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_object_stand.py",
+      "original_sha256": "0b4db3a679230ff3732b9bfdfcfaba3437bd5f942043de9921240118849e3fe8",
+      "published_sha256": "0b4db3a679230ff3732b9bfdfcfaba3437bd5f942043de9921240118849e3fe8",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_phone_stand.py",
+      "original_sha256": "719cf84ebf997b8d15d0ef9f997d439da62d64067a292b6008433da3536a0216",
+      "published_sha256": "719cf84ebf997b8d15d0ef9f997d439da62d64067a292b6008433da3536a0216",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/place_shoe.py",
+      "original_sha256": "9e9b29eaca488f41617127070add87f33900c37db0d286a4c4b08e2138cbfc6f",
+      "published_sha256": "9e9b29eaca488f41617127070add87f33900c37db0d286a4c4b08e2138cbfc6f",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/press_stapler.py",
+      "original_sha256": "69274cf09aa1d4ba51469621461683b5225b8f98cf7837f821e848196ce51f9c",
+      "published_sha256": "69274cf09aa1d4ba51469621461683b5225b8f98cf7837f821e848196ce51f9c",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/put_bottles_dustbin.py",
+      "original_sha256": "1c03a4b227daa7d285fa366944f1f75773e32dc6a7b73ab693217a13fcd42795",
+      "published_sha256": "1c03a4b227daa7d285fa366944f1f75773e32dc6a7b73ab693217a13fcd42795",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/put_object_cabinet.py",
+      "original_sha256": "1de25dd513b4ad29e158440eefb28fb050be95d557c7df1b87578168ff35a7b2",
+      "published_sha256": "1de25dd513b4ad29e158440eefb28fb050be95d557c7df1b87578168ff35a7b2",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/robot/__init__.py",
+      "original_sha256": "dd712aa0e0201076c7b9e751581e108081a08fdd927270390656c9a2e3d7cbc7",
+      "published_sha256": "dd712aa0e0201076c7b9e751581e108081a08fdd927270390656c9a2e3d7cbc7",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/robot/ik.py",
+      "original_sha256": "0e478b525adbeeb1b1de7674e1a00353d1d75eee666537ff0c1c13d3187322fe",
+      "published_sha256": "0e478b525adbeeb1b1de7674e1a00353d1d75eee666537ff0c1c13d3187322fe",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/robot/planner.py",
+      "original_sha256": "e31c325ad359ba3919ab5dc75e9b89faaad62700fa83d94a49ba2becd479b0a6",
+      "published_sha256": "e31c325ad359ba3919ab5dc75e9b89faaad62700fa83d94a49ba2becd479b0a6",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/robot/robot.py",
+      "original_sha256": "5d0cc190b0767758e9066d529f4495fc9847a7742ee4ec65bfc1f77540115188",
+      "published_sha256": "5d0cc190b0767758e9066d529f4495fc9847a7742ee4ec65bfc1f77540115188",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/rotate_qrcode.py",
+      "original_sha256": "382165e22a2a52a73958ff69c662e57a4d1f0bc8cb7cecf3e9dd1f5ba11defa9",
+      "published_sha256": "382165e22a2a52a73958ff69c662e57a4d1f0bc8cb7cecf3e9dd1f5ba11defa9",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/scan_object.py",
+      "original_sha256": "860dfe2cc86d180096089bc87502c7904f7ce2efb64fb32620c1720ca0178c2b",
+      "published_sha256": "860dfe2cc86d180096089bc87502c7904f7ce2efb64fb32620c1720ca0178c2b",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/shake_bottle.py",
+      "original_sha256": "2e37395b302eb37ecac39b2a676ea119c4bf7a1dcc9e6df75cd683a5cf37b026",
+      "published_sha256": "2e37395b302eb37ecac39b2a676ea119c4bf7a1dcc9e6df75cd683a5cf37b026",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/shake_bottle_horizontally.py",
+      "original_sha256": "def5f373a3a289c946bb32c6d01145672432dbe1d2b71a10992e5280d5f8dead",
+      "published_sha256": "def5f373a3a289c946bb32c6d01145672432dbe1d2b71a10992e5280d5f8dead",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/stack_blocks_three.py",
+      "original_sha256": "b19f1f1c5a3a2c7c7312a4e1b2e577ccd269ebb0c444c287fecbc16ff5b47fb9",
+      "published_sha256": "b19f1f1c5a3a2c7c7312a4e1b2e577ccd269ebb0c444c287fecbc16ff5b47fb9",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/stack_blocks_two.py",
+      "original_sha256": "4e92a679cb5be4ef87a1b842432c930560a2c9b539a4cbcee0161e2b2112f526",
+      "published_sha256": "4e92a679cb5be4ef87a1b842432c930560a2c9b539a4cbcee0161e2b2112f526",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/stack_bowls_three.py",
+      "original_sha256": "95848e9c2987e64fef2cfd928128d7a19967ba600c57dc7a6b7f1c9ea5b358e6",
+      "published_sha256": "95848e9c2987e64fef2cfd928128d7a19967ba600c57dc7a6b7f1c9ea5b358e6",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/stack_bowls_two.py",
+      "original_sha256": "3e3217c277d84a0838739d55a0061a9acb3315240b5a99c6607d9637ea719637",
+      "published_sha256": "3e3217c277d84a0838739d55a0061a9acb3315240b5a99c6607d9637ea719637",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/stamp_seal.py",
+      "original_sha256": "28a159e27aa76459355fa1f81e962815c62ee6435727039d73664b7eb6731b82",
+      "published_sha256": "28a159e27aa76459355fa1f81e962815c62ee6435727039d73664b7eb6731b82",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/turn_switch.py",
+      "original_sha256": "035e108a861f94f61369ba2221431e123b7ac231e8de683d8bf38090bf021f9a",
+      "published_sha256": "035e108a861f94f61369ba2221431e123b7ac231e8de683d8bf38090bf021f9a",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/__init__.py",
+      "original_sha256": "d3a670160e83b2467c232f5cbbfffcfc987e3bf0a03617fcf853989e4416d979",
+      "published_sha256": "d3a670160e83b2467c232f5cbbfffcfc987e3bf0a03617fcf853989e4416d979",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/action.py",
+      "original_sha256": "7bf69e226b98ae7f5b21a523f722271530885cf4778873900f3564003a9b591d",
+      "published_sha256": "7bf69e226b98ae7f5b21a523f722271530885cf4778873900f3564003a9b591d",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/actor_utils.py",
+      "original_sha256": "252d43c526b23adcf4ba549fec64a49f037fc4a24e9edd1998e5f60d3e13d5d9",
+      "published_sha256": "252d43c526b23adcf4ba549fec64a49f037fc4a24e9edd1998e5f60d3e13d5d9",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/create_actor.py",
+      "original_sha256": "6bababee8e70da2460b2bbf47d3b5fbb20ccf73368782a7be596a63c962dce6d",
+      "published_sha256": "6bababee8e70da2460b2bbf47d3b5fbb20ccf73368782a7be596a63c962dce6d",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/get_camera_config.py",
+      "original_sha256": "d3a167ed2dd6785d42b81ec5cfd244b93b1e327e01439af9d76120acbb69246e",
+      "published_sha256": "d3a167ed2dd6785d42b81ec5cfd244b93b1e327e01439af9d76120acbb69246e",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/images_to_video.py",
+      "original_sha256": "5abee46ae85afc47005acb964bfff2501fabd9b593b2cba8b851585c93619cd7",
+      "published_sha256": "5abee46ae85afc47005acb964bfff2501fabd9b593b2cba8b851585c93619cd7",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/parse_hdf5.py",
+      "original_sha256": "0a7c47157e38ad742aa8ef10192021264e66fbae03344b12be526262c0e13c51",
+      "published_sha256": "0a7c47157e38ad742aa8ef10192021264e66fbae03344b12be526262c0e13c51",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/pkl2hdf5.py",
+      "original_sha256": "e119b4093c25f881c535a041bf1895e182ba00564d6ca57f6d6fe4fb62b2666c",
+      "published_sha256": "e119b4093c25f881c535a041bf1895e182ba00564d6ca57f6d6fe4fb62b2666c",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/rand_create_actor.py",
+      "original_sha256": "6c409ff1d97528b9dc654d39cc34683f51af6e797c1c5d92c076c29c09f9bedb",
+      "published_sha256": "6c409ff1d97528b9dc654d39cc34683f51af6e797c1c5d92c076c29c09f9bedb",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/rand_create_cluttered_actor.py",
+      "original_sha256": "6e111b2b386ce91773df403fdbf2364aa0390e1cb5f4e08e6a293aead881b4f2",
+      "published_sha256": "6e111b2b386ce91773df403fdbf2364aa0390e1cb5f4e08e6a293aead881b4f2",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/save_file.py",
+      "original_sha256": "8922f52adca31b73ac30701624eb0d917cb94b8703630bfdd371db39099284c9",
+      "published_sha256": "8922f52adca31b73ac30701624eb0d917cb94b8703630bfdd371db39099284c9",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/envs/utils/transforms.py",
+      "original_sha256": "b8ec2a27275868dc476ca1e2c2c8264fdc2f8a907278ed531b53d13e82b338ca",
+      "published_sha256": "b8ec2a27275868dc476ca1e2c2c8264fdc2f8a907278ed531b53d13e82b338ca",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/policy/AR/deploy_policy.py",
+      "original_sha256": "1ae3f0cd19f9e784c800d30156258ce2b83a0cbe7da3ab2daffe5e3e3c8ca1a2",
+      "published_sha256": "1ae3f0cd19f9e784c800d30156258ce2b83a0cbe7da3ab2daffe5e3e3c8ca1a2",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/task_config/_camera_config.yml",
+      "original_sha256": "a535e897288dbe130bd2f9ed7e5f22604eb33a9a2aab71b543fbd84d0cdd4521",
+      "published_sha256": "a535e897288dbe130bd2f9ed7e5f22604eb33a9a2aab71b543fbd84d0cdd4521",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/task_config/_config_template.yml",
+      "original_sha256": "73501cd2ab8902d90be3099ff55b48b64163e59ec5ad4b7086663eab6221402d",
+      "published_sha256": "73501cd2ab8902d90be3099ff55b48b64163e59ec5ad4b7086663eab6221402d",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/task_config/_embodiment_config.yml",
+      "original_sha256": "938997bfb5332bd2e040e83ff3913d112925cdab2692a330e53cf06aa431cd77",
+      "published_sha256": "938997bfb5332bd2e040e83ff3913d112925cdab2692a330e53cf06aa431cd77",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/task_config/_eval_step_limit.yml",
+      "original_sha256": "41c62bd26184977bae45aee555edd0cc21de5cddf560c2595921fc23a1e3b551",
+      "published_sha256": "41c62bd26184977bae45aee555edd0cc21de5cddf560c2595921fc23a1e3b551",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/task_config/demo_clean.yml",
+      "original_sha256": "43933c1fd01ea35c2d2795f0dcc0a1dd8b920738491fb09d2e70ee461e8b036e",
+      "published_sha256": "43933c1fd01ea35c2d2795f0dcc0a1dd8b920738491fb09d2e70ee461e8b036e",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/task_config/demo_randomized.yml",
+      "original_sha256": "9a9c57c625f6aecb6e7bfe4cce410085633a19334ea59813050081f9ca39c1c8",
+      "published_sha256": "9a9c57c625f6aecb6e7bfe4cce410085633a19334ea59813050081f9ca39c1c8",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/task_config/hd_clean.yml",
+      "original_sha256": "30c36eadecfa4a61f67625369e3f89f8702124f9df64e79059e5ebd44ff84084",
+      "published_sha256": "30c36eadecfa4a61f67625369e3f89f8702124f9df64e79059e5ebd44ff84084",
+      "changed": false
+    },
+    {
+      "destination": "experiments/idm/runtime/task_config/hd_randomized.yml",
+      "original_sha256": "65530917441fb6bdc97d4cfbc4446362f3ac144ab857c1ec104292d62001b1d1",
+      "published_sha256": "65530917441fb6bdc97d4cfbc4446362f3ac144ab857c1ec104292d62001b1d1",
+      "changed": false
+    }
+  ],
+  "newline_policy": "Native ViDAR source is externally supplied and normalized CRLF->LF only; byte and semantic equality checked against pinned upstream. Extracted code retains original bytes where unchanged.",
+  "excluded": "Private deployment/SSH/Supervisor, unused runtime prompt generation and object-description tooling, states, weights, raw videos and all credentials",
+  "public_portable_files": [
+    "experiments/vph/campaign.py",
+    "experiments/vph/preflight.py",
+    "experiments/vph/prepare.py",
+    "experiments/vph/run.py",
+    "experiments/idm/accept_qualification.py",
+    "experiments/idm/idm_common.py",
+    "experiments/idm/preflight_sim.py",
+    "experiments/idm/prepare.py",
+    "experiments/idm/run_pool.py"
+  ],
+  "science_comparison": {
+    "core.py": true,
+    "evaluate.py": true,
+    "vph_bridge.py": true,
+    "upstream/attack_crossattn_v2.py": true,
+    "adapter_all_function_AST": true,
+    "recorder_retained_function_AST": true
+  }
+}

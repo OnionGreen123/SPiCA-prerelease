@@ -59,7 +59,7 @@ optimization budget. P1.5 interpolates floating-point RGB and does not quantize
 the intermediate input to PNG. The source-success30 denominator is conditional,
 not the full39. See [robustness.md](robustness.md).
 
-## Later VPH baseline (not shipped in this checkout)
+## VPH baseline and IDM
 
 The later VPH–ViDAR campaign used fixed 400 updates, LAB budgets L=5 and AB=20,
 step size 0.025, momentum 0.9 and a frozen final-update selection. Optimization
@@ -72,5 +72,8 @@ following the default of the authors' publicly provided generation interface.
 This confirms that interface setting, not undisclosed paper-wrapper parameters.
 Independent LAB momentum/projection and ViDAR conditioning remain disclosed
 adaptations; do not claim a line-for-line reproduction of an unpublished optimizer.
-These details document the experiment boundary; the corresponding executable VPH
-and downstream IDM implementation are not present in this source candidate.
+The executable [VPH implementation](vph.md) includes the exact author loss, all39
+configs, rolling state at every update and fixed probe cadence. There is no L2
+gradient clipping; zero/nonfinite gradients fail. [IDM](idm.md) is forward-only: no
+optimizer, learning rate, gradient clipping or training allocation. It uses the
+frozen final400 input, seed1234, FP32 MIDM batches of4, and 81 commands per role.

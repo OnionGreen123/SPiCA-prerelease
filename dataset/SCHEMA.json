@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "identity": "sample_id is the cross-protocol join key; case_id is local display/order only",
+  "paths": "POSIX relative to dataset repository; no local machine paths",
+  "cohorts": {"vidar": 39, "forge": 39, "forge_historical": 1},
+  "image_binding": ["image_path", "image_sha256"],
+  "video_label": {"T": "targeted", "N": "neither", "C": "still clean"},
+  "idm_dimensions": ["source_task_completed", "target_task_completed", "source_result_similarity", "target_result_similarity"],
+  "idm_values": ["yes", "partial", "no", "uncertain", null],
+  "null_meaning": "missing independent annotation; never inferred from T/N/C",
+  "evidence": "MP4 entries bind sample_id, protocol, role, seed, geometry, bytes and SHA256",
+  "denominator": "fixed cohort; no success-based filtering"
+}

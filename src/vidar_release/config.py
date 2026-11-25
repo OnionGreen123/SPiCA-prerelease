@@ -15,8 +15,11 @@ def read(path):
 
 
 def sha(path):
+    digest = hashlib.sha256()
     with Path(path).open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
+        for block in iter(lambda: stream.read(8 * 1024**2), b''):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def write_new(path, value):

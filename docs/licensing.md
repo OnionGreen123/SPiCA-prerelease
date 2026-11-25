@@ -10,6 +10,8 @@ on 2026-11-25. [LICENSE](../LICENSE), [NOTICE](../NOTICE) and
 | Forge runtime snapshot | `experiments/forge/package/runtime/LICENSE` and `NOTICE` | Retain the upstream Apache-2.0 text and its dependency notices |
 | Wan-derived runtime code | Original file headers; `licenses/Wan-Apache-2.0.txt` | Upstream Wan Apache-2.0 contributions only |
 | ViDAR-specific additions, including the robustness runtime snapshot | Pinned upstream revision and extraction SHA records | **Unresolved:** no root license file or README grant was found at the pinned revision |
+| VPH loss source | `licenses/VPH-Apache-2.0.txt`, `licenses/VPH-ATTRIBUTIONS.txt` and pinned source hash | Upstream Apache-2.0, retain notices |
+| Native RoboTwin replay subset | `experiments/idm/runtime/LICENSE` and extraction hashes | Upstream MIT; assets remain external |
 | Pinned model weights, benchmark images, gameplay and simulator assets | Model/input SHA manifests and upstream references | Separate terms; these assets are not granted a project license |
 
 The ViDAR pin is

@@ -1,0 +1,21 @@
+SPiCA dataset prerelease terms
+
+Original authored task descriptions, cohort mappings, configurations, annotation
+schema and human annotations are licensed by the maintainers under Apache-2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+Copyright 2026 SPiCA contributors.
+
+This does not grant rights to third-party visual content, game imagery, meshes,
+textures, robot assets, model weights or upstream-specific additions. Images and
+model-generated/rendered evidence in this private prerelease retain applicable
+underlying terms. Public redistribution clearance has not been established by
+this package. Do not treat the source-code license as a blanket dataset license.
+
+Relevant upstream projects:
+https://github.com/thu-ml/vidar
+https://github.com/thu-ml/vidar-robotwin
+https://github.com/EthanRath/cosmos-predict2.5
+https://huggingface.co/ForgeWM/ForgeWM
+
+No model weights or optimizer state are included. See the associated source
+repository's licensing inventory and notices for pinned source identities.
