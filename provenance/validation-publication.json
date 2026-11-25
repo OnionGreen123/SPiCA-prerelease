@@ -1,6 +1,6 @@
 {
   "schema": "spica_publication_validation_v1",
-  "validated_utc": "2026-11-25T07:04:41.118202+00:00",
+  "validated_utc": "2026-11-25T07:08:08.725025+00:00",
   "candidate": "0.2.0rc2",
   "source_base": {
     "repository": "https://github.com/OnionGreen123/WM_attack",
@@ -71,5 +71,22 @@
   "ci_first_clean_environment": {
     "run_url": "https://github.com/OnionGreen123/SPiCA-prerelease/actions/runs/45565028984",
     "result": "Detected missing torchvision declaration; corrected package metadata, CPU instructions and CI to install torch 2.8.0 + torchvision 0.23.0 together. Follow-up CI is the authority for the committed head."
+  },
+  "linux_clean_environment_ci": {
+    "source_commit": "4d584f15f4178888a7dfbd24133671b2dc4c292f",
+    "run_url": "https://github.com/OnionGreen123/SPiCA-prerelease/actions/runs/45565345821",
+    "conclusion": "success",
+    "python_versions": [
+      "3.11",
+      "3.12"
+    ],
+    "stages": [
+      "editable install",
+      "source/payload/links",
+      "core regression",
+      "additional protocols",
+      "extracted archive source and core regression"
+    ],
+    "followup_change": "Pin current official checkout v7.0.1 and setup-python v7.1.0 (Node 24); no scientific code change. Check the committed head CI for its result."
   }
 }

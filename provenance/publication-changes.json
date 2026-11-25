@@ -10,7 +10,7 @@
     {
       "path": ".github/workflows/cpu.yml",
       "before_sha256": null,
-      "after_sha256": "26932febe55d2699b7e4be2023c7c0279a548e11086b62648096a737592723ee"
+      "after_sha256": "875b47bf2dc735c31ae46c252e2b4735a025d352a6f1257faa264500e5a85b59"
     },
     {
       "path": "CITATION.cff",
