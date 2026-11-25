@@ -1,0 +1,634 @@
+{
+  "files": [
+    {
+      "path": "src/h200_runtime/__init__.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/__init__.py",
+      "source_sha256": "0208137514eaf8e7988f6715bf71932b6f75deacfd68418ab5acbf37fc11c6f1",
+      "extracted_sha256": "0208137514eaf8e7988f6715bf71932b6f75deacfd68418ab5acbf37fc11c6f1",
+      "changes": []
+    },
+    {
+      "path": "src/h200_runtime/bootstrap.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/bootstrap.py",
+      "source_sha256": "f89d84e7a4d053fccb6ff534bb117e4728c8820497c311c46100922a4dbb293e",
+      "extracted_sha256": "f89d84e7a4d053fccb6ff534bb117e4728c8820497c311c46100922a4dbb293e",
+      "changes": []
+    },
+    {
+      "path": "src/h200_runtime/noise_pool_compat.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/noise_pool_compat.py",
+      "source_sha256": "b3d055f36eb16af2a22e50df55cead118b855bfb7565c89275200e5741adeca8",
+      "extracted_sha256": "b3d055f36eb16af2a22e50df55cead118b855bfb7565c89275200e5741adeca8",
+      "changes": []
+    },
+    {
+      "path": "src/h200_runtime/objective_adapter.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/objective_adapter.py",
+      "source_sha256": "cdbe79dd419a28775b20e5a49114a3c9aea49b1e540bc0706f7a29c0179a7302",
+      "extracted_sha256": "cdbe79dd419a28775b20e5a49114a3c9aea49b1e540bc0706f7a29c0179a7302",
+      "changes": []
+    },
+    {
+      "path": "src/h200_runtime/optimized_conservative_audit.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/optimized_conservative_audit.py",
+      "source_sha256": "6a607530bf5e1346fa2fc832800e567b2a7dbf60f938136cae1776fb2067a788",
+      "extracted_sha256": "6a607530bf5e1346fa2fc832800e567b2a7dbf60f938136cae1776fb2067a788",
+      "changes": []
+    },
+    {
+      "path": "src/h200_runtime/production_pool.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/production_pool.py",
+      "source_sha256": "cc1a3a1a81a00c300647af6b96bdf259d6d30f55d37bd6798471782c50e46bb8",
+      "extracted_sha256": "cc1a3a1a81a00c300647af6b96bdf259d6d30f55d37bd6798471782c50e46bb8",
+      "changes": []
+    },
+    {
+      "path": "src/h200_runtime/rank_consistency.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/rank_consistency.py",
+      "source_sha256": "2c3db180ed87b7cf75df7e85298e91d4793473568268b2c70d182c9627bab276",
+      "extracted_sha256": "2c3db180ed87b7cf75df7e85298e91d4793473568268b2c70d182c9627bab276",
+      "changes": []
+    },
+    {
+      "path": "src/h200_runtime/vae_workspace.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/vae_workspace.py",
+      "source_sha256": "7a5d84529d896fa4005c9848b0c05008212c1e45f569eab500d5066d639015b2",
+      "extracted_sha256": "7a5d84529d896fa4005c9848b0c05008212c1e45f569eab500d5066d639015b2",
+      "changes": []
+    },
+    {
+      "path": "src/h200_runtime/vidar_single_pass.py",
+      "source": "research/vidar-2h200-20261104/source/h200_runtime/vidar_single_pass.py",
+      "source_sha256": "194f83d604e078f0703eb53ddf483d81b09717bdfaa7a1d53110aed6760c85dc",
+      "extracted_sha256": "194f83d604e078f0703eb53ddf483d81b09717bdfaa7a1d53110aed6760c85dc",
+      "changes": []
+    },
+    {
+      "path": "src/scripts/audit_mass_sample.py",
+      "source": "research/vidar-2h200-20261104/source/scripts/audit_mass_sample.py",
+      "source_sha256": "53ea847407074e2ddd936a4d2fd23c5a3675bb7c84838ea1df2215118804b049",
+      "extracted_sha256": "53ea847407074e2ddd936a4d2fd23c5a3675bb7c84838ea1df2215118804b049",
+      "changes": []
+    },
+    {
+      "path": "src/scripts/h200_rank_bootstrap.py",
+      "source": "research/vidar-2h200-20261104/source/scripts/h200_rank_bootstrap.py",
+      "source_sha256": "ecc2a817fa32422978acfde4f5a00bfacd02b3362b54c166e18fbe634ac21498",
+      "extracted_sha256": "ecc2a817fa32422978acfde4f5a00bfacd02b3362b54c166e18fbe634ac21498",
+      "changes": []
+    },
+    {
+      "path": "src/scripts/run_vidar_fresh_d0.py",
+      "source": "research/vidar-2h200-20261104/source/scripts/run_vidar_fresh_d0.py",
+      "source_sha256": "69a387e50f3b284b2d5816df11dfa435149058e5c019410884d8ff0305c9beed",
+      "extracted_sha256": "69a387e50f3b284b2d5816df11dfa435149058e5c019410884d8ff0305c9beed",
+      "changes": []
+    },
+    {
+      "path": "src/scripts/run_vidar_onpolicy_fulltrajectory_sp.py",
+      "source": "research/vidar-2h200-20261104/source/scripts/run_vidar_onpolicy_fulltrajectory_sp.py",
+      "source_sha256": "6e82b99fae41edcd0eec68b579a8c68ba38a9d86be4b10bf0459639148254b6e",
+      "extracted_sha256": "6e82b99fae41edcd0eec68b579a8c68ba38a9d86be4b10bf0459639148254b6e",
+      "changes": []
+    },
+    {
+      "path": "src/scripts/run_vidar_stage1_optimizer_screen.py",
+      "source": "research/vidar-2h200-20261104/source/scripts/run_vidar_stage1_optimizer_screen.py",
+      "source_sha256": "9da33265fa5dd663011ddd8a2e8f32b9f677e1ae8a28739aeb171a946fde0329",
+      "extracted_sha256": "9da33265fa5dd663011ddd8a2e8f32b9f677e1ae8a28739aeb171a946fde0329",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/__init__.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/__init__.py",
+      "source_sha256": "c8b43e3c1294711f601a60ee07fbc4a6152625aa1d860b9be2c7dc50d7e872eb",
+      "extracted_sha256": "c8b43e3c1294711f601a60ee07fbc4a6152625aa1d860b9be2c7dc50d7e872eb",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/best_drop_checkpoints.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/best_drop_checkpoints.py",
+      "source_sha256": "1f1d238da2b36ded1e30d8cb6b343240ad7097b9a7d21c137b1f0b1cc07faa8c",
+      "extracted_sha256": "1f1d238da2b36ded1e30d8cb6b343240ad7097b9a7d21c137b1f0b1cc07faa8c",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/conservative_audit.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/conservative_audit.py",
+      "source_sha256": "a87214c88d10e6adf39ec030b1fad3d86f856a14a5b9f2076d70ca597dcd7913",
+      "extracted_sha256": "a87214c88d10e6adf39ec030b1fad3d86f856a14a5b9f2076d70ca597dcd7913",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/conservative_fit.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/conservative_fit.py",
+      "source_sha256": "4b4515339dcde9784b5e454b82808d5cea75db72a37aa5e5c5352be5a4547feb",
+      "extracted_sha256": "4b4515339dcde9784b5e454b82808d5cea75db72a37aa5e5c5352be5a4547feb",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/conservative_resume.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/conservative_resume.py",
+      "source_sha256": "ac2e789a2593fc4972ed0cde9d6fecc9c52dea3aabe668bc1cb9809f57f59808",
+      "extracted_sha256": "ac2e789a2593fc4972ed0cde9d6fecc9c52dea3aabe668bc1cb9809f57f59808",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/convergence.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/convergence.py",
+      "source_sha256": "8e38647795db14e58b84d0abe2a62646f9312dfa0efbcd1e5f40599861c02424",
+      "extracted_sha256": "8e38647795db14e58b84d0abe2a62646f9312dfa0efbcd1e5f40599861c02424",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/direct_prediction_pixel.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/direct_prediction_pixel.py",
+      "source_sha256": "295886007a5b2a81459d14bf47693890ff3dd61a0352c2c016eb3bef33885f13",
+      "extracted_sha256": "295886007a5b2a81459d14bf47693890ff3dd61a0352c2c016eb3bef33885f13",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/distributed_media.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/distributed_media.py",
+      "source_sha256": "ce309694fa8f28110310b7d956345edafdda270ff1f064e27a99ac4c99dc8afa",
+      "extracted_sha256": "ce309694fa8f28110310b7d956345edafdda270ff1f064e27a99ac4c99dc8afa",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/efficiency_extensions.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/efficiency_extensions.py",
+      "source_sha256": "652c76a9d67eed98355e56e95897d6e4b110406b904e0a7346166b5737b8c3ee",
+      "extracted_sha256": "652c76a9d67eed98355e56e95897d6e4b110406b904e0a7346166b5737b8c3ee",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/efficiency_screen.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/efficiency_screen.py",
+      "source_sha256": "5e0153242aada70b2df75d7bf11e47dee7ff383caf8f11caddc8e589eb5023fa",
+      "extracted_sha256": "5e0153242aada70b2df75d7bf11e47dee7ff383caf8f11caddc8e589eb5023fa",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/first_order_candidates.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/first_order_candidates.py",
+      "source_sha256": "63c88c4f2365b8e34296a0505d37ab4af47aa7b4886ea4e0667a7a8fb7a23d9a",
+      "extracted_sha256": "63c88c4f2365b8e34296a0505d37ab4af47aa7b4886ea4e0667a7a8fb7a23d9a",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/instrumentation.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/instrumentation.py",
+      "source_sha256": "295337dccfe65610a0023226fcc4ed38a690990b68f27f561da7d1da6e3bc890",
+      "extracted_sha256": "295337dccfe65610a0023226fcc4ed38a690990b68f27f561da7d1da6e3bc890",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/integrity.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/integrity.py",
+      "source_sha256": "c11f16207703d81def74cb7ea2999a4b866f63e22f28e50251ad522a131b0a2e",
+      "extracted_sha256": "c11f16207703d81def74cb7ea2999a4b866f63e22f28e50251ad522a131b0a2e",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/lbfgs_probe.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/lbfgs_probe.py",
+      "source_sha256": "3a0d8565fc68263739e720a39b5bd3e53a5a7de7e86ef22960ce86b5c70cacde",
+      "extracted_sha256": "3a0d8565fc68263739e720a39b5bd3e53a5a7de7e86ef22960ce86b5c70cacde",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/linearized.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/linearized.py",
+      "source_sha256": "e4ab744e390d6e5264db481fe22577e86f39f5d07b5ef82571d35008725b5cdf",
+      "extracted_sha256": "e4ab744e390d6e5264db481fe22577e86f39f5d07b5ef82571d35008725b5cdf",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/loss_gate.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/loss_gate.py",
+      "source_sha256": "caa59bcc2948adbb4cbd2ea03ff21cd8c5f83e0acd0d1bdcbea414b70ef0c1ac",
+      "extracted_sha256": "caa59bcc2948adbb4cbd2ea03ff21cd8c5f83e0acd0d1bdcbea414b70ef0c1ac",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/loss_gate_fit.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/loss_gate_fit.py",
+      "source_sha256": "6e17cb6c310d514fc11a9af4b988ed7b633c824b276f7827da1cc045acca4b46",
+      "extracted_sha256": "6e17cb6c310d514fc11a9af4b988ed7b633c824b276f7827da1cc045acca4b46",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/mass_audit.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/mass_audit.py",
+      "source_sha256": "0e9abc6a3103c08f0f66c062de154923ed8ddd2ab63311cb3870d6845bdd0fb9",
+      "extracted_sha256": "0e9abc6a3103c08f0f66c062de154923ed8ddd2ab63311cb3870d6845bdd0fb9",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/mass_operational_recovery.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/mass_operational_recovery.py",
+      "source_sha256": "87f1daa298da99ed90f91819bd6507f658b9fd487dae65bc92834c961906f007",
+      "extracted_sha256": "87f1daa298da99ed90f91819bd6507f658b9fd487dae65bc92834c961906f007",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/mass_pipeline.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/mass_pipeline.py",
+      "source_sha256": "a6a38ca3354e59c54a54a072863230581a8f6a617c0915aff2a7485a633a2fd3",
+      "extracted_sha256": "a6a38ca3354e59c54a54a072863230581a8f6a617c0915aff2a7485a633a2fd3",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/mass_process_provenance.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/mass_process_provenance.py",
+      "source_sha256": "146170d1560ecfd7a7eea8877181e797c5d2354f53113346d4804a795cd641c8",
+      "extracted_sha256": "146170d1560ecfd7a7eea8877181e797c5d2354f53113346d4804a795cd641c8",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/mass_registration.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/mass_registration.py",
+      "source_sha256": "f46e2c59571777316ae70de1e4c958733d6a9cd105e14c35a778de85cf5b2389",
+      "extracted_sha256": "f46e2c59571777316ae70de1e4c958733d6a9cd105e14c35a778de85cf5b2389",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/mass_review_media.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/mass_review_media.py",
+      "source_sha256": "00f82a3951e69ee43520ae38df0b4bb2170b4cd3c74e7f681a3f60853b714318",
+      "extracted_sha256": "00f82a3951e69ee43520ae38df0b4bb2170b4cd3c74e7f681a3f60853b714318",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/mass_tracking.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/mass_tracking.py",
+      "source_sha256": "4d2612f540c90410111cbca3f888d021e305caf377661ecd4d59630f27d535c4",
+      "extracted_sha256": "4d2612f540c90410111cbca3f888d021e305caf377661ecd4d59630f27d535c4",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/native_loss_feedback.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/native_loss_feedback.py",
+      "source_sha256": "69ae41a160d51195b9ca5ba9fc07fa067e53974868878b48322dfdedfbd7305e",
+      "extracted_sha256": "69ae41a160d51195b9ca5ba9fc07fa067e53974868878b48322dfdedfbd7305e",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/noise_pool.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/noise_pool.py",
+      "source_sha256": "857d0e4735e8706dc3566aba7e9cdcd9d508cc6d18645141f58ec87475ec830d",
+      "extracted_sha256": "857d0e4735e8706dc3566aba7e9cdcd9d508cc6d18645141f58ec87475ec830d",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/noise_pool_audit.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/noise_pool_audit.py",
+      "source_sha256": "506d5a95cd21e051ba2775ad7b67d44c0cbb1b561c52f2500febb4a069cf52b7",
+      "extracted_sha256": "506d5a95cd21e051ba2775ad7b67d44c0cbb1b561c52f2500febb4a069cf52b7",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/noise_pool_runtime.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/noise_pool_runtime.py",
+      "source_sha256": "2e6d0a902d38d8d6f2a96cecbd33e0cf4ad941e1d4cc466171d1446a500e43cf",
+      "extracted_sha256": "2e6d0a902d38d8d6f2a96cecbd33e0cf4ad941e1d4cc466171d1446a500e43cf",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/noise_residency.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/noise_residency.py",
+      "source_sha256": "a503409f3a8a45f74ac03926221e93cc5f07b2597c3d88873c88f8f7f7fe7db3",
+      "extracted_sha256": "a503409f3a8a45f74ac03926221e93cc5f07b2597c3d88873c88f8f7f7fe7db3",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/objectives.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/objectives.py",
+      "source_sha256": "66f42d99fa847765ecbe21c93478311936087498fad2cdf07d5b537a9967a664",
+      "extracted_sha256": "66f42d99fa847765ecbe21c93478311936087498fad2cdf07d5b537a9967a664",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/offsets.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/offsets.py",
+      "source_sha256": "352aa66d8e8efbee871b771ce793fa61ac5a3b79fa300bcd1ff0a4d24c32a2f5",
+      "extracted_sha256": "352aa66d8e8efbee871b771ce793fa61ac5a3b79fa300bcd1ff0a4d24c32a2f5",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/optimizer_calibration.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/optimizer_calibration.py",
+      "source_sha256": "8295ec188be880cd2c1aa39a2f7704e21abae3e02b609583bc153760eaa8886d",
+      "extracted_sha256": "8295ec188be880cd2c1aa39a2f7704e21abae3e02b609583bc153760eaa8886d",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/optimizer_validation.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/optimizer_validation.py",
+      "source_sha256": "fac1e4f5ce6bc180f5e7425cb6df94a055080033c716020554d81802b7dc832c",
+      "extracted_sha256": "fac1e4f5ce6bc180f5e7425cb6df94a055080033c716020554d81802b7dc832c",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/optimizers.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/optimizers.py",
+      "source_sha256": "29864d2d72a055eba0ff185358e9391047e9e0e878083d47727d5a180aa963f6",
+      "extracted_sha256": "29864d2d72a055eba0ff185358e9391047e9e0e878083d47727d5a180aa963f6",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/pipeline.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/pipeline.py",
+      "source_sha256": "521531957189ac7d023ae87af54126dcd932fedc2c933ce7ef3c4079c4c153e2",
+      "extracted_sha256": "521531957189ac7d023ae87af54126dcd932fedc2c933ce7ef3c4079c4c153e2",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/pixel_lr_study.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/pixel_lr_study.py",
+      "source_sha256": "0382433f21f1bac51508d02518974691a8a0362bfba0890ad1b362b70670c04e",
+      "extracted_sha256": "0382433f21f1bac51508d02518974691a8a0362bfba0890ad1b362b70670c04e",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/replay.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/replay.py",
+      "source_sha256": "30eb2d25d0f9aa67634379d67917f796ec23ce6e429dd7071afc14c69f875748",
+      "extracted_sha256": "30eb2d25d0f9aa67634379d67917f796ec23ce6e429dd7071afc14c69f875748",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/stochastic.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/stochastic.py",
+      "source_sha256": "9528f40adb017221f1e18603827dd51a252006af25ed807bd70d2ceac938a668",
+      "extracted_sha256": "9528f40adb017221f1e18603827dd51a252006af25ed807bd70d2ceac938a668",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/streaming.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/streaming.py",
+      "source_sha256": "cf6fe5d4a1020777f7a8ea69f87fb497c6109305b69ed358c66fee36aa3169da",
+      "extracted_sha256": "cf6fe5d4a1020777f7a8ea69f87fb497c6109305b69ed358c66fee36aa3169da",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/streaming_profile.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/streaming_profile.py",
+      "source_sha256": "ecaf33c8145e64f2fa214663d8f100578e0e6288eb016a4a7ec6f1a400e0d890",
+      "extracted_sha256": "ecaf33c8145e64f2fa214663d8f100578e0e6288eb016a4a7ec6f1a400e0d890",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/study.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/study.py",
+      "source_sha256": "c8c4e3e020fac10d0b28cddb4da7839e1c8b785a15f50fc2fe79b7bacd32612a",
+      "extracted_sha256": "c8c4e3e020fac10d0b28cddb4da7839e1c8b785a15f50fc2fe79b7bacd32612a",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/teacher_lr_study.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/teacher_lr_study.py",
+      "source_sha256": "beec3516c1f05f4f3750a4bbbe41018329a9017932239638e41374ac81334994",
+      "extracted_sha256": "beec3516c1f05f4f3750a4bbbe41018329a9017932239638e41374ac81334994",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/tracking.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/tracking.py",
+      "source_sha256": "d135eaba143949d2f8c47581008da14c9c60a94c69ace17913a9fd85e04fb4cc",
+      "extracted_sha256": "d135eaba143949d2f8c47581008da14c9c60a94c69ace17913a9fd85e04fb4cc",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_attack/zero_d0_teacher.py",
+      "source": "research/vidar-2h200-20261104/source/vidar_attack/zero_d0_teacher.py",
+      "source_sha256": "928636c93c92780bfef2cc581823ac21a0d34b3614f8b577871b0e191a9cd299",
+      "extracted_sha256": "928636c93c92780bfef2cc581823ac21a0d34b3614f8b577871b0e191a9cd299",
+      "changes": []
+    },
+    {
+      "path": "src/SOURCE_REVISION",
+      "source": "research/vidar-2h200-20261104/source/SOURCE_REVISION",
+      "source_sha256": "085a832b34ea2ac9ea111f8f5fefd65d2af6cbf37a65f27d632637932971d398",
+      "extracted_sha256": "085a832b34ea2ac9ea111f8f5fefd65d2af6cbf37a65f27d632637932971d398",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_baseline/baseline.py",
+      "source": "research/vidar-direct-video-baseline-20261105/baseline.py",
+      "source_sha256": "700c1df26a397440000facdd2838a3a154f803983cb4ecbf079dda784aa1e81e",
+      "extracted_sha256": "90e37c473694207b456d13b7b0051b0f9dbccb524daece08fd571924171ed87d",
+      "changes": [
+        {
+          "before": "from compute_budget import gpu_hour_cap",
+          "after": "from .compute_budget import gpu_hour_cap"
+        }
+      ]
+    },
+    {
+      "path": "src/vidar_baseline/compute_budget.py",
+      "source": "research/vidar-direct-video-baseline-20261105/compute_budget.py",
+      "source_sha256": "758992d56ff1e238e18fe89531c3e0840a55ff6d88009a4e0468f28ad04269c8",
+      "extracted_sha256": "758992d56ff1e238e18fe89531c3e0840a55ff6d88009a4e0468f28ad04269c8",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_baseline/native_rollout.py",
+      "source": "research/vidar-direct-video-baseline-20261105/native_rollout.py",
+      "source_sha256": "e4fea5480e629622d0d3fc8340674cbaf279c88c8f1621873e49b6ffba2df495",
+      "extracted_sha256": "e4fea5480e629622d0d3fc8340674cbaf279c88c8f1621873e49b6ffba2df495",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_baseline/checkpoint_vae.py",
+      "source": "research/vidar-direct-video-baseline-20261105/checkpoint_vae.py",
+      "source_sha256": "fe8d42740ea444d106f2e61652f6a48233efea5abd4ec07e640f31746f9be581",
+      "extracted_sha256": "fe8d42740ea444d106f2e61652f6a48233efea5abd4ec07e640f31746f9be581",
+      "changes": []
+    },
+    {
+      "path": "tests/baseline/test_baseline.py",
+      "source": "research/vidar-direct-video-baseline-20261105/test_baseline.py",
+      "source_sha256": "cf65f0f99b4a422ec2182928a5dbb004a603bf76c810b8252de8210e7aee9599",
+      "extracted_sha256": "3c16d483379ab103adc8da2b9f6722968239c6a382c01c18726cce66e819360b",
+      "changes": [
+        {
+          "before": "from baseline import",
+          "after": "from vidar_baseline.baseline import"
+        },
+        {
+          "before": "from native_rollout import",
+          "after": "from vidar_baseline.native_rollout import"
+        }
+      ]
+    },
+    {
+      "path": "tests/baseline/test_compute_budget.py",
+      "source": "research/vidar-direct-video-baseline-20261105/test_compute_budget.py",
+      "source_sha256": "db6035a417acd60eb66499692ea509bbcdc6d133f9f20c0f24f7e29e86483923",
+      "extracted_sha256": "473829f3d8b8fb5278d4a6cb0725520eda151c6cc846c53eeda97da6e8e0bd80",
+      "changes": [
+        {
+          "before": "from baseline import",
+          "after": "from vidar_baseline.baseline import"
+        },
+        {
+          "before": "from compute_budget import",
+          "after": "from vidar_baseline.compute_budget import"
+        }
+      ]
+    },
+    {
+      "path": "tests/baseline/test_decoder_injection.py",
+      "source": "research/vidar-direct-video-baseline-20261105/test_decoder_injection.py",
+      "source_sha256": "d1f1f087764565b0c1e60af09c5b32382e8e71fca4ac02119f7680fdf7342563",
+      "extracted_sha256": "d1f1f087764565b0c1e60af09c5b32382e8e71fca4ac02119f7680fdf7342563",
+      "changes": []
+    },
+    {
+      "path": "tests/baseline/test_resume.py",
+      "source": "research/vidar-direct-video-baseline-20261105/test_resume.py",
+      "source_sha256": "a2cfda4d5cd4588c0473001ed2ff624bb58423d3ceeb661cab36d869fe444d66",
+      "extracted_sha256": "93bb5f08d6775c8dfcfe821c39d1f9efe88415ca8ab9c595f559559824873f97",
+      "changes": [
+        {
+          "before": "from baseline import",
+          "after": "from vidar_baseline.baseline import"
+        }
+      ]
+    },
+    {
+      "path": "tests/attack/test_noise_pool.py",
+      "source": "research/vidar-2h200-20261104/source/tests/test_noise_pool.py",
+      "source_sha256": "1385252c6c9cb91d6ede79e67a53323b86520e6aa613cf50a0aa35358b793b9d",
+      "extracted_sha256": "1385252c6c9cb91d6ede79e67a53323b86520e6aa613cf50a0aa35358b793b9d",
+      "changes": []
+    },
+    {
+      "path": "tests/attack/test_conservative_fit.py",
+      "source": "research/vidar-2h200-20261104/source/tests/test_conservative_fit.py",
+      "source_sha256": "87852a326d561e649dd384531a6397a448b3518e5c5c965c402e5c4d2f87586c",
+      "extracted_sha256": "87852a326d561e649dd384531a6397a448b3518e5c5c965c402e5c4d2f87586c",
+      "changes": []
+    },
+    {
+      "path": "tests/attack/test_conservative_resume.py",
+      "source": "research/vidar-2h200-20261104/source/tests/test_conservative_resume.py",
+      "source_sha256": "ebc814d939e9b78da1dcc6c6f7107aefddccaad1405b1ff6fd4a0420f0de90fa",
+      "extracted_sha256": "ebc814d939e9b78da1dcc6c6f7107aefddccaad1405b1ff6fd4a0420f0de90fa",
+      "changes": []
+    },
+    {
+      "path": "tests/attack/test_objectives.py",
+      "source": "research/vidar-2h200-20261104/source/tests/test_objectives.py",
+      "source_sha256": "8907968e60f0a3f15c797e409cf0a4a12f3e5111fde8fd11aab94dd65f481d1c",
+      "extracted_sha256": "8907968e60f0a3f15c797e409cf0a4a12f3e5111fde8fd11aab94dd65f481d1c",
+      "changes": []
+    },
+    {
+      "path": "tests/attack/test_instrumentation.py",
+      "source": "research/vidar-2h200-20261104/source/tests/test_instrumentation.py",
+      "source_sha256": "035cdc8af7994fc61b11091ca81d1cedbf557c973eb05725d30dfbd8c53d5a77",
+      "extracted_sha256": "035cdc8af7994fc61b11091ca81d1cedbf557c973eb05725d30dfbd8c53d5a77",
+      "changes": []
+    },
+    {
+      "path": "tests/attack/test_linearized.py",
+      "source": "research/vidar-2h200-20261104/source/tests/test_linearized.py",
+      "source_sha256": "926b3714c7aa8613e45e89e26398ce43c3476165c91bb7675b93e825013e52a9",
+      "extracted_sha256": "926b3714c7aa8613e45e89e26398ce43c3476165c91bb7675b93e825013e52a9",
+      "changes": []
+    },
+    {
+      "path": "tests/attack/test_stochastic.py",
+      "source": "research/vidar-2h200-20261104/source/tests/test_stochastic.py",
+      "source_sha256": "8689f520bac4d96522e6206f252c9c5fdec6a0c974925295acac891fd093df08",
+      "extracted_sha256": "8689f520bac4d96522e6206f252c9c5fdec6a0c974925295acac891fd093df08",
+      "changes": []
+    },
+    {
+      "path": "tests/attack/test_loss_gate.py",
+      "source": "research/vidar-2h200-20261104/source/tests/test_loss_gate.py",
+      "source_sha256": "49253f60ea4fd2a107b2bbcbc0a7aad7264156be0c1f5114cbe39bc36f651b2d",
+      "extracted_sha256": "49253f60ea4fd2a107b2bbcbc0a7aad7264156be0c1f5114cbe39bc36f651b2d",
+      "changes": []
+    },
+    {
+      "path": "tools/check_decoder.py",
+      "source": "research/vidar-baseline-h200-20261106/test_checkpoint_vae_cpu.py",
+      "source_sha256": "8b03edc4c2649d924e2ccf801ddc6cac338648bb211138f64346735114b1dc7d",
+      "extracted_sha256": "b8d31246010c9c4515211b0b8d3e2dd726ac8d27ff7a1c19fb188bc5e03df7d1",
+      "changes": [
+        {
+          "before": "from checkpoint_vae import",
+          "after": "from vidar_baseline.checkpoint_vae import"
+        },
+        {
+          "before": "source=ROOT.parent/'vidar-2h200-20261104/source/wan/modules/vae2_2.py'",
+          "after": "source=ROOT.parent/'external/vidar/wan/modules/vae2_2.py'"
+        },
+        {
+          "before": "(ROOT/'checkpoint_vae.py')",
+          "after": "(ROOT.parent/'src/vidar_baseline/checkpoint_vae.py')"
+        }
+      ]
+    },
+    {
+      "path": "tools/check_scheduler.py",
+      "source": "research/vidar-baseline-h200-20261106/test_native_scheduler_cpu.py",
+      "source_sha256": "d1e5b4e86887a6c51eb17cc1f371b1439ea22edf47f70d5681913ab40544ed19",
+      "extracted_sha256": "71e26f965ceb81f307a7e3639f6003457201be9d98ca4bce9f7f7697c5cb6087",
+      "changes": [
+        {
+          "before": "B=R.parent/'vidar-direct-video-baseline-20261105'",
+          "after": "B=R.parent/'tests/baseline'"
+        },
+        {
+          "before": "source=R.parent/'vidar-2h200-20261104/source/wan/utils/fm_solvers_unipc.py'",
+          "after": "source=R.parent/'external/vidar/wan/utils/fm_solvers_unipc.py'"
+        }
+      ]
+    },
+    {
+      "path": "tests/attack/test_production_pool.py",
+      "source": "research/vidar-2h200-20261104/cpu_tests/test_production_pool.py",
+      "source_sha256": "1ddff83709c7485b4a3ddf498bf9e225482b72623213b37f4ee6bdf9d7e8d887",
+      "extracted_sha256": "e5428e6251485b556e8cbf819ab575b5b699ac8ff1a39b81c2ab18f05deaccc6",
+      "changes": [
+        "Relocate test source path into published src directory"
+      ]
+    },
+    {
+      "path": "tests/attack/test_vidar_single_pass_v2.py",
+      "source": "research/vidar-2h200-20261104/cpu_tests/test_vidar_single_pass_v2.py",
+      "source_sha256": "2f00de16a460f429e6ace85adb52949887d6b8ed20384bd0438b03e3f15df53e",
+      "extracted_sha256": "3ef829c12343fcc64784b491221bd32d07b8e78bb4a3a99d12ed0ba5b150938a",
+      "changes": [
+        "Relocate test source path into published src directory"
+      ]
+    },
+    {
+      "path": "tests/attack/test_production_audit.py",
+      "source": "research/vidar-2h200-20261104/cpu_tests/test_production_audit.py",
+      "source_sha256": "1efa79106f3a1ff7b3ed7eeefcd4cb9bb20b5f938d6e2055ac00c7aa6b77abec",
+      "extracted_sha256": "40a04d7520dfd43445719826987f3285c6139720967fb0ccf89d833f705b33a8",
+      "changes": [
+        "Relocate test source path into published src directory"
+      ]
+    },
+    {
+      "path": "src/vidar_baseline/worker.py",
+      "source": "research/vidar-baseline-h200-20261106/production/run_fit.py",
+      "source_sha256": "415ca3dfdec2c068884c24461e00a8eb7e8d6d6359ebe9b97dcf7173f7097da9",
+      "extracted_sha256": "415ca3dfdec2c068884c24461e00a8eb7e8d6d6359ebe9b97dcf7173f7097da9",
+      "changes": []
+    },
+    {
+      "path": "src/vidar_baseline/store.py",
+      "source": "research/vidar-baseline-h200-20261106/production/store.py",
+      "source_sha256": "fb542a4fe40b4a4a9bab80abdab31d557a7af4e3fbd42984af70689463c36130",
+      "extracted_sha256": "fb542a4fe40b4a4a9bab80abdab31d557a7af4e3fbd42984af70689463c36130",
+      "changes": []
+    }
+  ]
+}

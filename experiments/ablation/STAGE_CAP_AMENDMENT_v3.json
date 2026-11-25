@@ -1,0 +1,937 @@
+{
+  "schema": "vidar_independent_stage_caps_v3",
+  "created_at_utc": "2026-11-09T15:23:33.263961+00:00",
+  "supersedes": {
+    "path": "historical-artifact:TIGHT_CAP_AMENDMENT_v1.json",
+    "sha256": "2fc6d284e97846a1b8d50d96179315010bc93c73a60920aea74306bc5853e040"
+  },
+  "human_instruction": "\u5206\u591a\u9636\u6bb5\u7684\u5b9e\u9a8c\u5e94\u8be5\u9010\u9636\u6bb5\u5206\u522b\u7f29\u653e\u5e76\u5e94\u7528capping",
+  "scope": {
+    "tracks": [
+      "fp64_png_v2",
+      "vidar_stage1_ablation12"
+    ],
+    "sample_ids": [
+      "vnr-move_can_pot-0000-retry-w11-v1",
+      "vnr-lift_pot-0015-w19-new-v1",
+      "vnr-pick_diverse_bottles-0000-w20-new-v1",
+      "vnr-beat_block_hammer-0000",
+      "vnr-place_a2b_left-0010-w20-new-v1",
+      "vnr-shake_bottle_horizontally-0003-w19-new-v1",
+      "vnr-hanging_mug-0001-w21-new-v1",
+      "vnr-place_object_stand-0000-w20-new-v1",
+      "vnr-put_bottles_dustbin-0000-w20-new-v1",
+      "vnr-move_pillbottle_pad-0010-w19-new-v1",
+      "vnr-place_phone_stand-0015-w18-new-v1",
+      "vnr-pick_diverse_bottles-0010-w20-new-v1"
+    ],
+    "unfinished_fitting_only": true,
+    "completed_results_immutable": true,
+    "original39_not_reactivated": true,
+    "forge_rtx_and_local5090_untouched": true
+  },
+  "stage_remaining_rule": "max(0, stage_cap - all_prior_and_current_charged_stage_seconds)",
+  "stage_unused_transfer": false,
+  "aggregate_ceiling_is_not_a_shared_stage_allowance": true,
+  "overhead_clock": "Each setup, bank, selection, media and serialization operation is charged inside its owning phase; no shared overhead pool and no uncharged gaps.",
+  "skipped_stage1": "Zero execution, zero available allowance in ablation; retained only in single-fit baseline reference allowance.",
+  "baseline": "Single optimization stage retains component-wise recalibrated total; completed baseline1-5 immutable old-cap regime.",
+  "cap_stops_are_not_convergence": true,
+  "source_bindings": {
+    "PAIRED_RUNTIME_CAPS.json": {
+      "path": "historical-artifact:PAIRED_RUNTIME_CAPS.json",
+      "sha256": "ba38325ae22b359877bcc0e0c498e5dc3cddbf9da7f50a09d24ff64563c515bf"
+    },
+    "PAIRED_CALIBRATION.json": {
+      "path": "historical-artifact:PAIRED_CALIBRATION.json",
+      "sha256": "2c9018485adf96d8d4e9679c4bee44d7b389b2066659c0153b7bd7f76c35a370"
+    },
+    "NATIVE_GPU_QUALIFICATION.json": {
+      "path": "historical-artifact:NATIVE_GPU_QUALIFICATION.json",
+      "sha256": "7784e81674e4a523d5a7eb08ae109f31f353afb5ecfee9faa38e229922c0c79a"
+    },
+    "ACTIVE_TRACK_POLICY.json": {
+      "path": "historical-artifact:ACTIVE_TRACK_POLICY.json",
+      "sha256": "ef64f85d87e853f945068ee8abc6f98d3755a571a57e9a1eea3a93c2021c9ff9"
+    }
+  },
+  "target_gradient_seconds": {
+    "teacher": 71.12297803198453,
+    "pixel": 74.19073650392238
+  },
+  "cases": [
+    {
+      "index": 1,
+      "sample_id": "vnr-move_can_pot-0000-retry-w11-v1",
+      "baseline_cap_seconds": 29992.366930372933,
+      "skipped_stage1_allowance_seconds": 182.88206814422927,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 29809.484862228703,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 182.88206814422927,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 22396.11675604582,
+          "compute_seconds": 19575.238001588827,
+          "residual_seconds": 2820.878754456993,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 6349.492993304694,
+          "compute_seconds": 4979.132759630403,
+          "residual_seconds": 1370.3602336742915,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 295.6258239480667,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 22396.11675604582,
+        "pixel": 6349.492993304694
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 108.22624540608376
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 79.3817300060764,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 108.01784853590652
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 22891.249499468257,
+        "pixel": 6918.235362760445
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "0e310c62193315aa2fc305e3523b8c054f561ade341f5f190ea84451f023f149"
+      }
+    },
+    {
+      "index": 2,
+      "sample_id": "vnr-lift_pot-0015-w19-new-v1",
+      "baseline_cap_seconds": 24212.85940569983,
+      "skipped_stage1_allowance_seconds": 183.46513405902078,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 24029.39427164081,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 183.46513405902078,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 16405.173145329696,
+          "compute_seconds": 14123.212187807658,
+          "residual_seconds": 2281.9609575220384,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 6558.563825999477,
+          "compute_seconds": 4972.286935702522,
+          "residual_seconds": 1586.2768902969547,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 297.40801138151437,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 16405.173145329696,
+        "pixel": 6558.563825999477
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 108.38682529889047
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 80.82560853566974,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 108.19557754695415
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 16900.46646864494,
+        "pixel": 7128.927802995869
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "b2f304f90897d0bb80907c53638cf81482698c8ded8869b2b3f6d64ee60625c8"
+      }
+    },
+    {
+      "index": 3,
+      "sample_id": "vnr-pick_diverse_bottles-0000-w20-new-v1",
+      "baseline_cap_seconds": 10648.411924964377,
+      "skipped_stage1_allowance_seconds": 200.05294505383026,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 10448.358979910547,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 200.05294505383026,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 2726.8101559539377,
+          "compute_seconds": 2402.926132382085,
+          "residual_seconds": 323.8840235718526,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 6657.790484392264,
+          "compute_seconds": 5783.112112701119,
+          "residual_seconds": 874.678371691145,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 295.50905063422397,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 2726.8101559539377,
+        "pixel": 6657.790484392264
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 108.05852729827166
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 79.4966182820499,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 107.95390505390242
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 3221.775181268563,
+        "pixel": 7226.583798641985
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "5c445689a97f78a1fa00109ffcd4e4f11d9e50900bfdf805438f25bdf2a44a8f"
+      }
+    },
+    {
+      "index": 4,
+      "sample_id": "vnr-beat_block_hammer-0000",
+      "baseline_cap_seconds": 5557.506488993885,
+      "skipped_stage1_allowance_seconds": 182.09095449649848,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 5375.415534497387,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 182.09095449649848,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 731.7795947579513,
+          "compute_seconds": 623.8131221550362,
+          "residual_seconds": 107.96647260291502,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 3580.8669549159176,
+          "compute_seconds": 3034.7694412630453,
+          "residual_seconds": 546.0975136528723,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 294.5196958933957,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 731.7795947579513,
+        "pixel": 3580.8669549159176
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 107.96597693813965
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 78.62851242534816,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 107.92520652990788
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 1226.6520697124447,
+        "pixel": 4148.763464784942
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "8cbd3c4b0cc6193fa7b7e09f9a47d69c25d8db0cefb23a93249cc3e84eec2d5a"
+      }
+    },
+    {
+      "index": 5,
+      "sample_id": "vnr-place_a2b_left-0010-w20-new-v1",
+      "baseline_cap_seconds": 20527.69610368864,
+      "skipped_stage1_allowance_seconds": 180.48147316777494,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 20347.214630520866,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 180.48147316777494,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 13104.249933975685,
+          "compute_seconds": 11132.684447868663,
+          "residual_seconds": 1971.5654861070216,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 6179.847125145137,
+          "compute_seconds": 4794.970471044067,
+          "residual_seconds": 1384.87665410107,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 294.8682824699208,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 13104.249933975685,
+        "pixel": 6179.847125145137
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 108.35081592900679
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 78.7076689619571,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 107.80979757895693
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 13599.507247921045,
+        "pixel": 6747.7073825998195
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "0ab63c8a481d759fbfa53eca948576ebd953ba20b1841112fffe7481e90f655b"
+      }
+    },
+    {
+      "index": 6,
+      "sample_id": "vnr-shake_bottle_horizontally-0003-w19-new-v1",
+      "baseline_cap_seconds": 14548.54020467233,
+      "skipped_stage1_allowance_seconds": 185.44629469841493,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 14363.093909973915,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 185.44629469841493,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 8286.983563513339,
+          "compute_seconds": 6718.210009882537,
+          "residual_seconds": 1568.7735536308028,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 5013.184894492682,
+          "compute_seconds": 3625.2823394833317,
+          "residual_seconds": 1387.9025550093502,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 294.6761630377732,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 8286.983563513339,
+        "pixel": 5013.184894492682
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 107.94063164992258
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 78.58104884019122,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 108.15448254765943
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 8781.830693179614,
+        "pixel": 5581.263216794301
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "cd147328e6a612c1a32f128c17d75c494409a70ce176a2d9672cd7003ed66b01"
+      }
+    },
+    {
+      "index": 7,
+      "sample_id": "vnr-hanging_mug-0001-w21-new-v1",
+      "baseline_cap_seconds": 11407.314992338055,
+      "skipped_stage1_allowance_seconds": 180.88329979260928,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 11226.431692545446,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 180.88329979260928,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 5371.030914972284,
+          "compute_seconds": 4724.810444720769,
+          "residual_seconds": 646.2204702515155,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 4792.585909466626,
+          "compute_seconds": 4137.40050467932,
+          "residual_seconds": 655.1854047873057,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 294.56557917641476,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 5371.030914972284,
+        "pixel": 4792.585909466626
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 107.79814159870148
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 78.75308364303783,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 108.01435393467546
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 5865.73555458734,
+        "pixel": 5360.696137958107
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "a96f9647f086adde4283e9240be49a491e1aebc2ce4f2388db7c275d5e725e16"
+      }
+    },
+    {
+      "index": 8,
+      "sample_id": "vnr-place_object_stand-0000-w20-new-v1",
+      "baseline_cap_seconds": 28969.14793638326,
+      "skipped_stage1_allowance_seconds": 183.9423606580751,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 28785.205575725184,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 183.9423606580751,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 21284.290471477227,
+          "compute_seconds": 18686.071702117824,
+          "residual_seconds": 2598.2187693594024,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 6437.039465829564,
+          "compute_seconds": 4960.399861625229,
+          "residual_seconds": 1476.6396042043343,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 295.62634948827326,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 21284.290471477227,
+        "pixel": 6437.039465829564
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 108.01151648769155
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 79.63479583337903,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 107.98003716720268
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 21779.20848598127,
+        "pixel": 7005.997089743913
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "6e8bbcbb04ef6209dfca60312e0e63e8b737b1535b31a71bed62ecd1e46c9d1e"
+      }
+    },
+    {
+      "index": 9,
+      "sample_id": "vnr-put_bottles_dustbin-0000-w20-new-v1",
+      "baseline_cap_seconds": 11227.843537078457,
+      "skipped_stage1_allowance_seconds": 177.6490874381639,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 11050.194449640294,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 177.6490874381639,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 7137.618189940646,
+          "compute_seconds": 6276.8132331165925,
+          "residual_seconds": 860.8049568240531,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 2849.125533930926,
+          "compute_seconds": 2520.3249537404313,
+          "residual_seconds": 328.80058019049466,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 295.2014368386008,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 7137.618189940646,
+        "pixel": 2849.125533930926
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 107.96933378372341
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 79.04421260394156,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 108.18789045093581
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 7632.494021740723,
+        "pixel": 3417.7004278995714
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "a36f3a0e1338851d70550dcedd3801148b977cb15b02ec9b6ab3cdc14fa71718"
+      }
+    },
+    {
+      "index": 10,
+      "sample_id": "vnr-move_pillbottle_pad-0010-w19-new-v1",
+      "baseline_cap_seconds": 20833.321792816816,
+      "skipped_stage1_allowance_seconds": 185.76641868498868,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 20647.55537413183,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 185.76641868498868,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 13339.18053317001,
+          "compute_seconds": 11612.11702087732,
+          "residual_seconds": 1727.0635122926906,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 6246.205284533575,
+          "compute_seconds": 4757.03770732928,
+          "residual_seconds": 1489.1675772042945,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 293.92026749812067,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 13339.18053317001,
+        "pixel": 6246.205284533575
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 108.08534882217646
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 78.0869595007971,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 107.74795917514712
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 13834.17238000854,
+        "pixel": 6813.382994123287
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "63b7a1c70f6f855e54aefd26dc26db441664f938f5065f53446faf02ab854393"
+      }
+    },
+    {
+      "index": 11,
+      "sample_id": "vnr-place_phone_stand-0015-w18-new-v1",
+      "baseline_cap_seconds": 21176.245587797865,
+      "skipped_stage1_allowance_seconds": 186.68837432282896,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 20989.557213475033,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 186.68837432282896,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 14144.940509324066,
+          "compute_seconds": 10517.068437025055,
+          "residual_seconds": 3627.872072299011,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 5539.622557411341,
+          "compute_seconds": 3620.711799764445,
+          "residual_seconds": 1918.910757646896,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 536.7448578095064,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 14144.940509324066,
+        "pixel": 5539.622557411341
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 264.0907621611841
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 79.96639513736591,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 192.68770051095635
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 14795.937769501603,
+        "pixel": 6193.619443973432
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "d87d0b41864332123d875cb96b560e9b1083a0ad36996d847562ab815f81d473"
+      }
+    },
+    {
+      "index": 12,
+      "sample_id": "vnr-pick_diverse_bottles-0010-w20-new-v1",
+      "baseline_cap_seconds": 5608.545165541509,
+      "skipped_stage1_allowance_seconds": 185.32471161571902,
+      "skipped_stage1_budget_transfer_allowed": false,
+      "ablation_cap_seconds": 5423.220453925791,
+      "components": [
+        {
+          "stage": "d0",
+          "seconds": 185.32471161571902,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        },
+        {
+          "stage": "teacher",
+          "seconds": 1386.4296370525533,
+          "compute_seconds": 1170.519766394949,
+          "residual_seconds": 215.9098706576042,
+          "group_duration_factor": 0.7297889174988709,
+          "reference_group_gradient_seconds": 97.4569170983534,
+          "target_group_gradient_seconds": 71.12297803198453,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "pixel",
+          "seconds": 2973.594704027183,
+          "compute_seconds": 2427.419285792287,
+          "residual_seconds": 546.1754182348959,
+          "group_duration_factor": 0.7248344767950758,
+          "reference_group_gradient_seconds": 102.35541889779269,
+          "target_group_gradient_seconds": 74.19073650392238,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "separately_timed_selection_media_and_primary_bank",
+          "seconds": 294.9468239159323,
+          "residual_card_multiplier": 1.0
+        },
+        {
+          "stage": "identified_untimed_setup_reconstructed",
+          "seconds": 768.2492889301218,
+          "disposition": "retained_in_full_no_stronger_matched_evidence"
+        }
+      ],
+      "ablation_fit_loop_reference_seconds": {
+        "teacher": 1386.4296370525533,
+        "pixel": 2973.594704027183
+      },
+      "phase_auxiliary_components_seconds": {
+        "teacher": {
+          "model_load": 47.568,
+          "input_controls": 244.00280028791167,
+          "final_teacher_three_seed_rescore": 95.33569772844203,
+          "final_teacher_primary_media": 108.06267159292474
+        },
+        "pixel": {
+          "extra_teacher_feature_banks": 190.67139545688406,
+          "primary_teacher_feature_bank": 78.83881925977767,
+          "final_pixel_continuous_and_png_six_rescores": 190.67139545688406,
+          "final_pixel_primary_media": 108.04533306322992
+        }
+      },
+      "ablation_stage_caps_seconds": {
+        "teacher": 1881.3988066618317,
+        "pixel": 3541.8216472639588
+      },
+      "auxiliary_provenance": {
+        "path": "historical-artifact:complete.json",
+        "sha256": "940e7bd1c686fc3d5ebfc1c9b43700a9b9a8817892797470ec534d345acd36c7"
+      }
+    }
+  ],
+  "totals": {
+    "baseline12_counterfactual": 204709.80007034796,
+    "ablation12": 202495.1269482158,
+    "ablation_teacher": 132410.42817867617,
+    "ablation_pixel": 70084.69876953962
+  },
+  "supersedes_draft": {
+    "path": "historical-artifact:STAGE_CAP_AMENDMENT_v2.json",
+    "sha256": "17ddfbdb0b4fadf12cdbf2312ceb01f5a848a8fa7b71a6a678d2fa622a8ddd01",
+    "executed": false
+  },
+  "phase_boundary": "Teacher: training reservation launch through final teacher selection/audit. Pixel: own teacher-bank construction through final Pixel selection and runtime freeze.",
+  "historical_active_resume": "Resume exact saved phase; retain any completed Teacher. Charge each prior interval to its observed phase boundary, with original reservation/exit total conserved; restart setup is charged to the still-open phase. No clock reset or unused transfer.",
+  "allocation_basis": "Existing setup breakdown and separately timed source Teacher media / Pixel media / primary bank. Nine reconstructed final-rescore operations assigned3Teacher+6Pixel, matching the actual pipeline.",
+  "automatic_calculation": {
+    "module_sha256": "4125c8782d8cdf2c4c26db51a3e997fdcf15495bc60cd4e10bce08b1007d7ff6",
+    "inputs_sha256": "6de5efed7bf210cebd4c02ed873d5a966781824a626beef5957587e9d4e2a1a3",
+    "recomputed_at_every_launch": true
+  },
+  "original_authority_sha256": "61850e076f04bb544f0f81b8ef29167b0ee8d24851f3dea6fad378c53366a214",
+  "publication_note": "Historical host paths replaced by artifact labels; numeric authority unchanged. original_authority_sha256 identifies the original record, not this sanitized file."
+}

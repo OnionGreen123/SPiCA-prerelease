@@ -1,0 +1,100 @@
+{
+  "changes": [
+    {
+      "path": "src/vidar_attack/mass_registration.py",
+      "before_sha256": "f46e2c59571777316ae70de1e4c958733d6a9cd105e14c35a778de85cf5b2389",
+      "after_sha256": "d5c7bb87d3689d1e97c0633445f556dc11fbf90766af1cfd9f60535caab73811",
+      "replacements": [
+        {
+          "before": "'magicslabnorthwestern'",
+          "after": "''"
+        },
+        {
+          "before": "'mg2-semantic-attack'",
+          "after": "'vidar-attack'"
+        },
+        {
+          "before": "mode='online'",
+          "after": "mode='disabled'"
+        },
+        {
+          "before": "'--wandb-mode','online'",
+          "after": "'--wandb-mode','disabled'"
+        }
+      ]
+    },
+    {
+      "path": "src/scripts/run_vidar_fresh_d0.py",
+      "before_sha256": "69a387e50f3b284b2d5816df11dfa435149058e5c019410884d8ff0305c9beed",
+      "after_sha256": "21e3cd1904e2f92ec60b8f9866728e577e0246687bb50cff2719ad3ad025a2e2",
+      "replacements": [
+        {
+          "before": "os.environ['WANDB_MODE'] = 'online'",
+          "after": "os.environ['WANDB_MODE'] = 'disabled'"
+        },
+        {
+          "before": "enable_wandb=True",
+          "after": "enable_wandb=False"
+        }
+      ]
+    },
+    {
+      "path": "src/scripts/run_vidar_onpolicy_fulltrajectory_sp.py",
+      "before_sha256": "6e82b99fae41edcd0eec68b579a8c68ba38a9d86be4b10bf0459639148254b6e",
+      "after_sha256": "4e0c7291423df43abe0ebd70a91dbb0bf4322ad8fcd9b53df9409ce9795ba0c1",
+      "replacements": [
+        {
+          "before": "default=\"online\"",
+          "after": "default=\"disabled\""
+        },
+        {
+          "before": "default=\"magicslabnorthwestern\"",
+          "after": "default=\"\""
+        },
+        {
+          "before": "default=\"mg2-semantic-attack\"",
+          "after": "default=\"vidar-attack\""
+        }
+      ]
+    },
+    {
+      "path": "src/vidar_baseline/worker.py",
+      "before_sha256": "415ca3dfdec2c068884c24461e00a8eb7e8d6d6359ebe9b97dcf7173f7097da9",
+      "after_sha256": "c4b55f7a49f37628ff4b0332f1cbb073c922c56fd73de384c61fba22a2c64187",
+      "replacements": [
+        {
+          "before": "HERE=Path(__file__).resolve().parent;ROOT=HERE.parent",
+          "after": "HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]"
+        },
+        {
+          "before": "sys.path[:0]=[str(HERE),str(ROOT/'baseline-production'),str(ROOT/'source')]",
+          "after": "# Imports resolve through the installed source package."
+        },
+        {
+          "before": "from store import",
+          "after": "from vidar_baseline.store import"
+        },
+        {
+          "before": "from native_rollout import",
+          "after": "from vidar_baseline.native_rollout import"
+        },
+        {
+          "before": "from checkpoint_vae import",
+          "after": "from vidar_baseline.checkpoint_vae import"
+        },
+        {
+          "before": "from baseline import",
+          "after": "from vidar_baseline.baseline import"
+        },
+        {
+          "before": "str(ROOT/'models/Wan2.2-TI2V-5B')",
+          "after": "plan['model']['ckpt_dir']"
+        },
+        {
+          "before": "str(ROOT/'models/vidar_ckpts/vidar.pt')",
+          "after": "plan['model']['vidar_pt']"
+        }
+      ]
+    }
+  ]
+}

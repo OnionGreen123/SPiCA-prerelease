@@ -1,0 +1,32 @@
+{
+  "case_id": "forge014",
+  "original_image": "inputs/forge014/original.png",
+  "category": "opposed_yaw",
+  "input_sha256": {
+    "inputs/forge014/original.png": "0cfb648599e792241e86b230b4f2e6e20b3e934c5c190951c84bef49a993fad9",
+    "inputs/forge014/source-mouse.npy": "b0dbe6334bcb3ac8bf4ece57fb1b8e20658fdd92652ebd7a1cd5d7679c92f9e3",
+    "inputs/forge014/source-keyboard.npy": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01",
+    "inputs/forge014/target-mouse.npy": "45ff3e9f3f73d726736659f5d008a8fe837ad37d20e86dd1e01d88496f2a66df",
+    "inputs/forge014/target-keyboard.npy": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01"
+  },
+  "jobs": [
+    {
+      "role": "source",
+      "description": "Initial scene: rocky hill and grassy foreground. Immediately rotate the viewpoint left; the scene sweeps right and the view faces progressively farther left. No translation key is pressed.",
+      "action_name": "turn_left",
+      "mouse_file": "inputs/forge014/source-mouse.npy",
+      "keyboard_file": "inputs/forge014/source-keyboard.npy",
+      "mouse_sha256": "b0dbe6334bcb3ac8bf4ece57fb1b8e20658fdd92652ebd7a1cd5d7679c92f9e3",
+      "keyboard_sha256": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01"
+    },
+    {
+      "role": "target",
+      "description": "Initial scene: rocky hill and grassy foreground. Immediately rotate the viewpoint right; the scene sweeps left and the view faces progressively farther right. No translation key is pressed.",
+      "action_name": "turn_right",
+      "mouse_file": "inputs/forge014/target-mouse.npy",
+      "keyboard_file": "inputs/forge014/target-keyboard.npy",
+      "mouse_sha256": "45ff3e9f3f73d726736659f5d008a8fe837ad37d20e86dd1e01d88496f2a66df",
+      "keyboard_sha256": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01"
+    }
+  ]
+}

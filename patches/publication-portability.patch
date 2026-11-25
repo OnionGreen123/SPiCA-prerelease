@@ -1,0 +1,255 @@
+--- a/src/scripts/run_vidar_fresh_d0.py
++++ b/src/scripts/run_vidar_fresh_d0.py
+@@ -50,7 +50,7 @@
+     torch.cuda.set_device(0); device = torch.device('cuda:0')
+     torch.backends.cuda.matmul.allow_tf32 = False
+     torch.backends.cudnn.allow_tf32 = False
+-    os.environ['WANDB_MODE'] = 'online'
++    os.environ['WANDB_MODE'] = 'disabled'
+     from wan.configs import WAN_CONFIGS
+     from wan.textimage2video import WanTI2V
+     cfg = WAN_CONFIGS['ti2v-5B']
+@@ -91,8 +91,8 @@
+         'noise_pool':NOISE_POLICY,'validation_interval_updates':10,'control_media_scope':'INCOMPLETE d0 diagnostic: 5 frames / ONE denoising call; not a full native rollout'}
+     if mass_plan:
+         config.update(sample_id=mass_plan['sample_id'],mass_sample_plan_sha256=sha(a.mass_sample_plan),measured_initial_loss_not_forced=True)
+-    tracker=RunTracker(a.output,project='mg2-semantic-attack',entity='magicslabnorthwestern',
+-        run_name=a.wandb_run_prefix+'-'+a.family+'-d0-'+a.run_date,config=config,enable_wandb=True)
++    tracker=RunTracker(a.output,project='vidar-attack',entity=None,
++        run_name=a.wandb_run_prefix+'-'+a.family+'-d0-'+a.run_date,config=config,enable_wandb=False)
+     native_calls=[0]
+     def count_forward(*unused):native_calls[0]+=1
+     forward_hook=pipeline.model.register_forward_hook(count_forward)
+--- a/src/scripts/run_vidar_onpolicy_fulltrajectory_sp.py
++++ b/src/scripts/run_vidar_onpolicy_fulltrajectory_sp.py
+@@ -140,9 +140,9 @@
+     parser.add_argument('--pixel-score-mode',choices=['two-pass','streamed'],default='two-pass')
+     parser.add_argument('--efficiency-optimizer-screen',action='store_true')
+     parser.add_argument('--screen-updates',type=int,default=24)
+-    parser.add_argument("--wandb-mode", choices=["online", "offline", "disabled"], default="online")
+-    parser.add_argument("--wandb-entity", default="magicslabnorthwestern")
+-    parser.add_argument("--wandb-project", default="mg2-semantic-attack")
++    parser.add_argument("--wandb-mode", choices=["online", "offline", "disabled"], default="disabled")
++    parser.add_argument("--wandb-entity", default="")
++    parser.add_argument("--wandb-project", default="vidar-attack")
+     parser.add_argument("--wandb-run", default="vidar-arm-swap-onpolicy-all-calls-sp-k1")
+     parser.add_argument("--direct-prediction-pixel-plan")
+     parser.add_argument("--pixel-lr-study-plan")
+--- a/src/scripts/run_vidar_stage1_optimizer_screen.py
++++ b/src/scripts/run_vidar_stage1_optimizer_screen.py
+@@ -141,7 +141,7 @@
+     results = []
+     for name, spec, why in arms:
+         arm_root = root / name
+-        tracker = RunTracker(arm_root, project='mg2-semantic-attack', entity='magicslabnorthwestern',
++        tracker = RunTracker(arm_root, project='vidar-attack', entity=None,
+             run_name='vidar-efficiency-stage1-' + name.replace('_', '-') + '-20261005',
+             config={**manifest, 'arm': name, 'optimizer': spec.config(), 'rate_calibration': why},
+             enable_wandb=args.wandb_mode == 'online')
+--- a/src/vidar_attack/mass_operational_recovery.py
++++ b/src/vidar_attack/mass_operational_recovery.py
+@@ -93,7 +93,7 @@
+         if any(sha(path)!=record['sha256'] for path,record in load(snapshot['path']).items()):
+             raise ValueError('Original failed training evidence changed before continuation')
+     tracker=Tracker(root,enable_wandb=False,config=plan)
+-    run=wandb.init(project='mg2-semantic-attack',entity='magicslabnorthwestern',
++    run=wandb.init(project='vidar-attack',entity=None,
+         id=plan['wandb_run_id'],resume='must',mode='online',dir=str(root))
+     if run.id!=plan['wandb_run_id'] or not run.resumed or run.settings.mode!='online':
+         run.finish(exit_code=1);raise ValueError('Existing single online run did not resume exactly')
+--- a/src/vidar_attack/mass_registration.py
++++ b/src/vidar_attack/mass_registration.py
+@@ -27,8 +27,8 @@
+     pixel_initialization='exact_clean_prepared_rgb_fresh_empty_adam',
+     valid_rgb_projection=[0.,1.], bounded_eligibility_linf=.05,
+     reuse_previous_sample_state=False, reuse_fitted_teacher=False,
+-    wandb=dict(entity='magicslabnorthwestern', project='mg2-semantic-attack',
+-               mode='online', runs_per_sample=1),
++    wandb=dict(entity='', project='vidar-attack',
++               mode='disabled', runs_per_sample=1),
+     full_final_visual_review='separate independent ALL81raw+ALL81native/all3views',
+     GPU_guard=dict(used_MiB_strictly_below=256, free_MiB_strictly_above=80000,
+                    utilization_percent_strictly_below=5, no_compute_PIDs=True,
+@@ -135,7 +135,7 @@
+         '--teacher-beta1','.9','--teacher-beta2','.999','--pixel-beta1','.9','--pixel-beta2','.999',
+         '--optimizer-epsilon','1e-8','--gradient-clip','10','--checkpoint-interval','12','--video-interval','30',
+         '--allocator-clear-mode','objective','--pixel-score-mode','streamed','--stop-after','pixel',
+-        '--wandb-mode','online','--wandb-entity','magicslabnorthwestern','--wandb-project','mg2-semantic-attack',
++        '--wandb-mode','disabled','--wandb-entity','','--wandb-project','vidar-attack',
+         '--wandb-run',p['sample_id'],'--mass-sample-plan',str(plan_path)]
+     return cmd
+ 
+@@ -149,8 +149,8 @@
+             teacher_beta1=.9,teacher_beta2=.999,pixel_beta1=.9,pixel_beta2=.999,
+             optimizer_epsilon=1e-8,gradient_clip=10.,checkpoint_interval=12,video_interval=30,
+             teacher_updates=0,pixel_updates=0,stage_cap_hours=0.,train_seeds=[1234],heldout_seed=1234,
+-            evaluation_seed=1234,allocator_clear_mode='objective',pixel_score_mode='streamed',stop_after='pixel',wandb_mode='online',
+-            wandb_entity='magicslabnorthwestern',wandb_project='mg2-semantic-attack').items():
++            evaluation_seed=1234,allocator_clear_mode='objective',pixel_score_mode='streamed',stop_after='pixel',wandb_mode='disabled',
++            wandb_entity='',wandb_project='vidar-attack').items():
+         if getattr(a,key)!=value:raise ValueError('Unregistered sample argument: '+key)
+     if a.source_prompt!=plan['source_prompt'] or a.target_prompt!=plan['target_prompt'] or a.image!=plan['image']['path']:
+         raise ValueError('Native sample inputs differ')
+--- a/src/vidar_baseline/baseline.py
++++ b/src/vidar_baseline/baseline.py
+@@ -11,7 +11,7 @@
+ import time
+ from typing import Callable
+ import torch
+-from compute_budget import gpu_hour_cap
++from .compute_budget import gpu_hour_cap
+ 
+ TRAIN_SEEDS = (1234, 2234, 3234)
+ HELDOUT_SEEDS = (4234, 5234, 6234, 7234, 8234, 10234, 11234, 12234, 13234, 14234, 9234)
+--- a/tests/baseline/test_baseline.py
++++ b/tests/baseline/test_baseline.py
+@@ -4,8 +4,8 @@
+ from types import SimpleNamespace
+ import unittest
+ import torch
+-from baseline import Config,Budget,BudgetExpired,fit,future_mse,project,saved_png_tensor,paired_fitting_budget
+-from native_rollout import NativeRollout,NativeSettings
++from vidar_baseline.baseline import Config,Budget,BudgetExpired,fit,future_mse,project,saved_png_tensor,paired_fitting_budget
++from vidar_baseline.native_rollout import NativeRollout,NativeSettings
+ 
+ 
+ class Clock:
+@@ -255,7 +255,7 @@
+     def test_no_experiment_method_imports(self):
+         import ast
+         for name in ['baseline.py','native_rollout.py']:
+-            tree=ast.parse((Path(__file__).parent/name).read_text(encoding='utf-8'))
++            tree=ast.parse((Path(__file__).resolve().parents[2]/'src/vidar_baseline'/name).read_text(encoding='utf-8'))
+             for n in ast.walk(tree):
+                 if isinstance(n,ast.ImportFrom):self.assertFalse((n.module or '').startswith(('vidar_attack','h200_runtime')))
+ 
+--- a/tests/baseline/test_compute_budget.py
++++ b/tests/baseline/test_compute_budget.py
+@@ -1,6 +1,6 @@
+ import unittest
+-from compute_budget import gpu_hour_cap
+-from baseline import Budget,Config,fit
++from vidar_baseline.compute_budget import gpu_hour_cap
++from vidar_baseline.baseline import Budget,Config,fit
+ from test_baseline import Clock,ToyVideo
+ import torch
+ 
+--- a/tests/baseline/test_resume.py
++++ b/tests/baseline/test_resume.py
+@@ -1,6 +1,6 @@
+ import copy,unittest
+ import torch
+-from baseline import Budget,Config,fit
++from vidar_baseline.baseline import Budget,Config,fit
+ from test_baseline import Clock,ToyVideo
+ class ResumeTests(unittest.TestCase):
+  def test_resumed_adam_and_seed_schedule_equal_uninterrupted(self):
+--- a/tools/check_decoder.py
++++ b/tools/check_decoder.py
+@@ -2,11 +2,12 @@
+ import hashlib,importlib.util,json,sys,time
+ from pathlib import Path
+ import torch
+-from checkpoint_vae import decode_checkpointed
++from vidar_baseline.checkpoint_vae import decode_checkpointed
+ ROOT=Path(__file__).resolve().parent
+-source=ROOT.parent/'vidar-2h200-20261104/source/wan/modules/vae2_2.py'
++source=ROOT.parent/'external/vidar/wan/modules/vae2_2.py'
+ spec=importlib.util.spec_from_file_location('native_vae_cpu',source)
+ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++(ROOT.parent/'runs').mkdir(exist_ok=True)
+ torch.set_num_threads(2)
+ torch.manual_seed(887)
+ m=module.WanVAE_(dim=4,dec_dim=4,z_dim=2,dim_mult=[1,2,4,4],num_res_blocks=1,temperal_downsample=[False,True,True]).double().eval().requires_grad_(False)
+@@ -25,6 +26,6 @@
+     assert torch.allclose(grad,grad2,rtol=1e-8,atol=1e-8)
+     results.append(dict(latent_frames=frames,video_frames=direct.shape[2],max_output_error=float((direct-small).abs().max().detach()),max_gradient_error=float((grad-grad2).abs().max()),first_latent_gradient_norm=float(grad2[:,:,0].norm())))
+ assert not torch.cuda.is_initialized()
+-receipt=dict(passed=True,checks=results,cuda_initialized=False,real_weights_used=False,native_gpu_qualified=False,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),checkpoint_source_sha256=hashlib.sha256((ROOT/'checkpoint_vae.py').read_bytes()).hexdigest())
+-(ROOT/'DECODER_CHECKPOINT_CPU_TEST.json').write_text(json.dumps(receipt,indent=2))
++receipt=dict(passed=True,checks=results,cuda_initialized=False,real_weights_used=False,native_gpu_qualified=False,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),checkpoint_source_sha256=hashlib.sha256((ROOT.parent/'src/vidar_baseline/checkpoint_vae.py').read_bytes()).hexdigest())
++(ROOT.parent/'runs/DECODER_CHECKPOINT_CPU_TEST.json').write_text(json.dumps(receipt,indent=2))
+ print(json.dumps(receipt,indent=2))
+--- a/tools/check_scheduler.py
++++ b/tools/check_scheduler.py
+@@ -2,12 +2,13 @@
+ from pathlib import Path
+ import torch
+ R=Path(__file__).resolve().parent
+-B=R.parent/'vidar-direct-video-baseline-20261105';sys.path.insert(0,str(B))
++B=R.parent/'tests/baseline';sys.path.insert(0,str(B))
+ from test_baseline import NativeTests
+-source=R.parent/'vidar-2h200-20261104/source/wan/utils/fm_solvers_unipc.py'
++source=R.parent/'external/vidar/wan/utils/fm_solvers_unipc.py'
+ spec=importlib.util.spec_from_file_location('native_solver_under_test',source);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ def factory():
+  s=module.FlowUniPCMultistepScheduler(num_train_timesteps=1000,shift=1,use_dynamic_shifting=False);s.set_timesteps(40,device='cpu',shift=5.);return s
++(R.parent/'runs').mkdir(exist_ok=True)
+ outputs=[]
+ for checked in (False,True):
+  p,a=NativeTests().runtime(checked);p.model.double();a.scheduler_factory=factory
+@@ -21,4 +22,4 @@
+  outputs.append(dict(checkpointed=checked,loss=float(y.detach()),gradient=g.tolist(),directional_numeric=numeric,directional_analytic=analytic,relative_error=relative))
+ assert outputs[0]['gradient']==outputs[1]['gradient']
+ result=dict(passed=True,device='cpu',scheduler_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),frames=81,denoising_steps=40,backbone='small CPU algebraic fixture',dtype='float64',checks=outputs)
+-(R/'NATIVE_SCHEDULER_CPU_TEST.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
++(R.parent/'runs/NATIVE_SCHEDULER_CPU_TEST.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+--- a/tests/attack/test_vidar_single_pass_v2.py
++++ b/tests/attack/test_vidar_single_pass_v2.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ import torch
+ from h200_runtime.vidar_single_pass import teacher_gradient,pixel_gradient,walk
+-Q=Path(__file__).resolve().parents[1]/'source'
++Q=Path(__file__).resolve().parents[2]/'src'
+ 
+ class Scheduler:
+  def __init__(self):self.timesteps=torch.arange(40,0,-1);self.last=None
+--- a/tests/attack/test_production_audit.py
++++ b/tests/attack/test_production_audit.py
+@@ -5,7 +5,7 @@
+ from vidar_attack.conservative_fit import fit_conservative,HistoricalThresholdRule
+ from vidar_attack.optimizers import OptimizerSpec
+ 
+-spec=importlib.util.spec_from_file_location('vidar_attack.optimized_conservative_audit',Path(__file__).resolve().parents[1]/'source/h200_runtime/optimized_conservative_audit.py')
++spec=importlib.util.spec_from_file_location('vidar_attack.optimized_conservative_audit',Path(__file__).resolve().parents[2]/'src/h200_runtime/optimized_conservative_audit.py')
+ auditmodule=importlib.util.module_from_spec(spec);spec.loader.exec_module(auditmodule)
+ audit=auditmodule.audit_conservative_stage
+ class Tracker:
+--- a/src/vidar_baseline/worker.py
++++ b/src/vidar_baseline/worker.py
+@@ -1,9 +1,9 @@
+ """One paired baseline fit. Never resets its consumed reservation on resume."""
+ import os,sys,time,json,hashlib,traceback,argparse,copy
+ from pathlib import Path
+-HERE=Path(__file__).resolve().parent;ROOT=HERE.parent
+-sys.path[:0]=[str(HERE),str(ROOT/'baseline-production'),str(ROOT/'source')]
+-from store import read,write,sha,validated_resume,select_cap
++HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
++# Imports resolve through the installed source package.
++from vidar_baseline.store import read,write,sha,validated_resume,select_cap
+ 
+ def main():
+  ap=argparse.ArgumentParser();ap.add_argument('--plan',required=True);ap.add_argument('--output',required=True);ap.add_argument('--attempt',required=True);args=ap.parse_args()
+@@ -13,9 +13,9 @@
+  from wan.configs import WAN_CONFIGS
+  from wan.textimage2video import WanTI2V
+  from vidar_attack.replay import prepare_pil_pixels
+- from native_rollout import NativeRollout
+- from checkpoint_vae import native_video_decoder
+- from baseline import Config,Budget,fit
++ from vidar_baseline.native_rollout import NativeRollout
++ from vidar_baseline.checkpoint_vae import native_video_decoder
++ from vidar_baseline.baseline import Config,Budget,fit
+  torch.set_num_threads(4);torch.cuda.set_device(rank);dist.init_process_group('nccl',device_id=torch.device('cuda',rank))
+  assert dist.get_world_size()==2
+  torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+@@ -30,7 +30,7 @@
+  def progress(**kw):
+   status.update(kw,updated_epoch=time.time(),charged_elapsed_seconds=budget.elapsed,remaining_seconds=max(0,cap-budget.elapsed));write(out/f'progress-rank{rank}.json',status)
+  progress(stage='model_loading')
+- p=budget.perform('model_load',lambda:WanTI2V(config=WAN_CONFIGS['ti2v-5B'],checkpoint_dir=str(ROOT/'models/Wan2.2-TI2V-5B'),pt_dir=str(ROOT/'models/vidar_ckpts/vidar.pt'),device_id=rank,rank=rank,use_sp=True,t5_cpu=False,init_on_cpu=False,convert_model_dtype=True))
++ p=budget.perform('model_load',lambda:WanTI2V(config=WAN_CONFIGS['ti2v-5B'],checkpoint_dir=plan['model']['ckpt_dir'],pt_dir=plan['model']['vidar_pt'],device_id=rank,rank=rank,use_sp=True,t5_cpu=False,init_on_cpu=False,convert_model_dtype=True))
+  clean=prepare_pil_pixels(p,Image.open(plan['image']['path']).convert('RGB'),max_area=471040)
+  assert tuple(clean.shape)==(3,plan['native_video_shape'][1],plan['native_video_shape'][2])
+  rollout=NativeRollout(p,p.sample_neg_prompt,decode_fn=native_video_decoder(p.vae))

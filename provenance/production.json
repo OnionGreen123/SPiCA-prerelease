@@ -1,0 +1,16 @@
+{
+  "main_manifest_sha256": "15fce3366cd64e7b9997b0e44369795137fa6b88135bb8d9831e35a04c23a84c",
+  "baseline_seal_sha256": "4e9fa2972995dfc01192a7cdc23284cf53e6964f45c0d50731832427fbd36820",
+  "verified_main_files": 314,
+  "verified_baseline_files": 14,
+  "verification": "Read-only local/remote hash audit by the cooperating execution chat on 2026-11-07",
+  "baseline_learning_rate": 0.0003,
+  "diagnostic": {
+    "end_to_end_graph_and_projected_update": "PASS",
+    "strict_native_finite_difference": "PARTIAL",
+    "numerical_directional_prediction_verified": false,
+    "normalization_patch_applied": false
+  },
+  "release_native_gpu_requalification": "pending",
+  "results_status": "ongoing experiments; no final effectiveness claims"
+}

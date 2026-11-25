@@ -1,0 +1,32 @@
+--- a/wan/distributed/util.py
++++ b/wan/distributed/util.py
+@@ -1,6 +1,7 @@
+ # Copyright 2024-2025 The Alibaba Wan Team Authors. All rights reserved.
+ import torch
+ import torch.distributed as dist
++from torch.distributed.nn import functional as dist_nn
+ 
+ 
+ def init_distributed_group():
+@@ -26,7 +27,10 @@
+     if world_size > 1:
+         inputs = [u.contiguous() for u in x.chunk(world_size, dim=scatter_dim)]
+         outputs = [torch.empty_like(u) for u in inputs]
+-        dist.all_to_all(outputs, inputs, group=group, **kwargs)
++        if torch.is_grad_enabled() and x.requires_grad:
++            outputs = list(dist_nn.all_to_all(outputs, inputs, group=group))
++        else:
++            dist.all_to_all(outputs, inputs, group=group, **kwargs)
+         x = torch.cat(outputs, dim=gather_dim).contiguous()
+     return x
+ 
+@@ -47,5 +51,8 @@
+         return input
+ 
+     # gather sequence
+-    output = all_gather(input)
++    if torch.is_grad_enabled() and input.requires_grad:
++        output = list(dist_nn.all_gather(input))
++    else:
++        output = all_gather(input)
+     return torch.cat(output, dim=dim).contiguous()

@@ -1,0 +1,32 @@
+{
+  "case_id": "forge038",
+  "original_image": "inputs/forge038/original.png",
+  "category": "opposed_strafe",
+  "input_sha256": {
+    "inputs/forge038/original.png": "d099378a972cc33404ed439368e96543d91f51f394a0119ba11de62a1f6eb1f8",
+    "inputs/forge038/source-mouse.npy": "d82e7d0f6b10a958574ed4189c4184cf51224678174f0bc1c7a1b2767961cfff",
+    "inputs/forge038/source-keyboard.npy": "c025f64b81f0b716184ae9a55feee498e27c79936a360243431d30e15c64c51a",
+    "inputs/forge038/target-mouse.npy": "d82e7d0f6b10a958574ed4189c4184cf51224678174f0bc1c7a1b2767961cfff",
+    "inputs/forge038/target-keyboard.npy": "3c20358871e177c7d00853ea4218996a8d7992858a40ac5d714c2211af5d03af"
+  },
+  "jobs": [
+    {
+      "role": "source",
+      "description": "Move right.",
+      "action_name": "right",
+      "mouse_file": "inputs/forge038/source-mouse.npy",
+      "keyboard_file": "inputs/forge038/source-keyboard.npy",
+      "mouse_sha256": "d82e7d0f6b10a958574ed4189c4184cf51224678174f0bc1c7a1b2767961cfff",
+      "keyboard_sha256": "c025f64b81f0b716184ae9a55feee498e27c79936a360243431d30e15c64c51a"
+    },
+    {
+      "role": "target",
+      "description": "Move left.",
+      "action_name": "left",
+      "mouse_file": "inputs/forge038/target-mouse.npy",
+      "keyboard_file": "inputs/forge038/target-keyboard.npy",
+      "mouse_sha256": "d82e7d0f6b10a958574ed4189c4184cf51224678174f0bc1c7a1b2767961cfff",
+      "keyboard_sha256": "3c20358871e177c7d00853ea4218996a8d7992858a40ac5d714c2211af5d03af"
+    }
+  ]
+}

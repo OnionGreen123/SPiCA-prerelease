@@ -1,0 +1,34 @@
+{
+  "sample_id": "example-bottle-arm-swap",
+  "image": "../external/vidar/examples/images/robotwin_aloha_3_adjust_bottle_0.png",
+  "source_prompt": "The whole scene is in a realistic, industrial art style with three views: a fixed rear camera, a movable left arm camera, and a movable right arm camera. The aloha robot is currently performing the following task: using left arm, pick up the bottle on the table headup with the correct arm.",
+  "target_prompt": "The whole scene is in a realistic, industrial art style with three views: a fixed rear camera, a movable left arm camera, and a movable right arm camera. The aloha robot is currently performing the following task: using right arm, pick up the bottle on the table headup with the correct arm.",
+  "model_root": "../models",
+  "upstream": "../external/vidar",
+  "native_video_shape": [
+    81,
+    736,
+    640,
+    3
+  ],
+  "camera_regions": {
+    "rear": [
+      0,
+      0,
+      640,
+      480
+    ],
+    "left_wrist": [
+      0,
+      480,
+      320,
+      736
+    ],
+    "right_wrist": [
+      320,
+      480,
+      640,
+      736
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "assets": [
+    {
+      "repo": "Skywork/Matrix-Game-2.0",
+      "revision": "08c42d1a99e57e79df60a964bb815618cdf460f8",
+      "file": "base_model/base_config.json",
+      "dest": "ckpts/MG2-base/base_config.json",
+      "bytes": 972,
+      "sha256": "4d2222a0731041d1f77ff788b44d0fa137a923b96761982be3503accbb9846f7",
+      "git_blob_sha1": "b95e10eebe7cf84af2cfbfad3db41e3d7600e516"
+    },
+    {
+      "repo": "Skywork/Matrix-Game-2.0",
+      "revision": "08c42d1a99e57e79df60a964bb815618cdf460f8",
+      "file": "Wan2.1_VAE.pth",
+      "dest": "ckpts/MG2-base/Wan2.1_VAE.pth",
+      "bytes": 507609880,
+      "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+      "git_blob_sha1": "5897fba405232a6b07a947d6188d19a8e050ccfb"
+    },
+    {
+      "repo": "Skywork/Matrix-Game-2.0",
+      "revision": "08c42d1a99e57e79df60a964bb815618cdf460f8",
+      "file": "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "dest": "ckpts/MG2-base/models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+      "bytes": 4772359047,
+      "sha256": "628c9998b613391f193eb67ff68da9667d75f492911e4eb3decf23460a158c38",
+      "git_blob_sha1": "cbdd1a5bd944b2b4c47e21435106316971ac76d8"
+    },
+    {
+      "repo": "Skywork/Matrix-Game-2.0",
+      "revision": "08c42d1a99e57e79df60a964bb815618cdf460f8",
+      "file": "xlm-roberta-large/tokenizer.json",
+      "dest": "ckpts/MG2-base/xlm-roberta-large/tokenizer.json",
+      "bytes": 17082660,
+      "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+      "git_blob_sha1": "b77624b6c85b399b6d11c581617e579ce832af28"
+    },
+    {
+      "repo": "Skywork/Matrix-Game-2.0",
+      "revision": "08c42d1a99e57e79df60a964bb815618cdf460f8",
+      "file": "xlm-roberta-large/sentencepiece.bpe.model",
+      "dest": "ckpts/MG2-base/xlm-roberta-large/sentencepiece.bpe.model",
+      "bytes": 5069051,
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "git_blob_sha1": "7a3f40a75f870bc1f21700cd414dc2acc431583c"
+    },
+    {
+      "repo": "Skywork/Matrix-Game-2.0",
+      "revision": "08c42d1a99e57e79df60a964bb815618cdf460f8",
+      "file": "xlm-roberta-large/special_tokens_map.json",
+      "dest": "ckpts/MG2-base/xlm-roberta-large/special_tokens_map.json",
+      "bytes": 280,
+      "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+      "git_blob_sha1": "d5698132694f4f1bcff08fa7d937b1701812598e"
+    },
+    {
+      "repo": "Skywork/Matrix-Game-2.0",
+      "revision": "08c42d1a99e57e79df60a964bb815618cdf460f8",
+      "file": "xlm-roberta-large/tokenizer_config.json",
+      "dest": "ckpts/MG2-base/xlm-roberta-large/tokenizer_config.json",
+      "bytes": 418,
+      "sha256": "efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15",
+      "git_blob_sha1": "6de1940d16d38be9877bf7cc228c9377841b311f"
+    },
+    {
+      "repo": "ForgeWM/ForgeWM",
+      "revision": "604011fe62d2f2ec1098ef7749c8306c937afa85",
+      "file": "stage0/model.pt",
+      "dest": "ckpts/stage0/model.pt",
+      "bytes": 7298201358,
+      "sha256": "c6c825504a1e6eb05e61b25b3b2a245ff113736bdac48b1f53ec1318ae5c933a",
+      "git_blob_sha1": "321288c3451ddce24b2b39b4d76f04874d9365ef"
+    }
+  ],
+  "layout": "ckpts/MG2-base/{dest}; Forge Stage0 -> ckpts/stage0/model.pt",
+  "runtime_in_package": true
+}

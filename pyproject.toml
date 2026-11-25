@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "build_backend"
+backend-path = ["."]
+
+[project]
+name = "vidar-attack"
+version = "0.2.0rc2"
+description = "ViDAR and ForgeWM input attacks, Stage1 ablation, and frozen-input robustness protocols"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["torch>=2.4", "numpy>=1.26", "Pillow", "imageio[ffmpeg]", "einops"]
+
+[project.urls]
+Repository = "https://github.com/OnionGreen123/SPiCA-prerelease"
+Documentation = "https://github.com/OnionGreen123/SPiCA-prerelease/blob/main/README.md"
+
+[project.scripts]
+vidar-study = "vidar_release.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["vidar_release*", "vidar_attack*", "vidar_baseline*", "h200_runtime*"]

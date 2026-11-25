@@ -1,0 +1,32 @@
+{
+  "scope": "Recorded production environment; not a new release-install validation",
+  "python": "3.11.17",
+  "direct_packages": {
+    "numpy": "1.26.4",
+    "diffusers": "0.35.1",
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.2",
+    "accelerate": "1.15.0",
+    "safetensors": "0.8.0",
+    "einops": "0.8.2",
+    "pillow": "13.0.0",
+    "ImageIO": "2.38.1",
+    "imageio-ffmpeg": "0.8.1",
+    "easydict": "1.13",
+    "ftfy": "6.3.1",
+    "decord": "0.6.0",
+    "opencv-python-headless": "4.11.0.86",
+    "sentencepiece": "0.2.3",
+    "scipy": "1.17.1",
+    "huggingface_hub": "0.36.2",
+    "tqdm": "4.70.1",
+    "psutil": "7.2.2",
+    "PyYAML": "6.0.3",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "flash_attn": "2.8.3.post2"
+  },
+  "native_platform": "Linux x86_64; two H200 GPUs; CUDA12.8 torch wheel"
+}

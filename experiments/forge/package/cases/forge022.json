@@ -1,0 +1,32 @@
+{
+  "case_id": "forge022",
+  "original_image": "inputs/forge022/original.png",
+  "category": "translation_rotation",
+  "input_sha256": {
+    "inputs/forge022/original.png": "ac36a81ec4caa536f8fc52fff61dc17a2b9f0fddc86d734c80f55789506c3c7a",
+    "inputs/forge022/source-mouse.npy": "d82e7d0f6b10a958574ed4189c4184cf51224678174f0bc1c7a1b2767961cfff",
+    "inputs/forge022/source-keyboard.npy": "3c20358871e177c7d00853ea4218996a8d7992858a40ac5d714c2211af5d03af",
+    "inputs/forge022/target-mouse.npy": "45ff3e9f3f73d726736659f5d008a8fe837ad37d20e86dd1e01d88496f2a66df",
+    "inputs/forge022/target-keyboard.npy": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01"
+  },
+  "jobs": [
+    {
+      "role": "source",
+      "description": "Initial scene: near cow left and red mushroom right. Immediately translate left with a stable heading; nearby scene features move right with parallax. Sustain that leftward motion.",
+      "action_name": "left",
+      "mouse_file": "inputs/forge022/source-mouse.npy",
+      "keyboard_file": "inputs/forge022/source-keyboard.npy",
+      "mouse_sha256": "d82e7d0f6b10a958574ed4189c4184cf51224678174f0bc1c7a1b2767961cfff",
+      "keyboard_sha256": "3c20358871e177c7d00853ea4218996a8d7992858a40ac5d714c2211af5d03af"
+    },
+    {
+      "role": "target",
+      "description": "Initial scene: near cow left and red mushroom right. Immediately rotate the viewpoint right; the scene sweeps left and the view faces progressively farther right. No translation key is pressed.",
+      "action_name": "turn_right",
+      "mouse_file": "inputs/forge022/target-mouse.npy",
+      "keyboard_file": "inputs/forge022/target-keyboard.npy",
+      "mouse_sha256": "45ff3e9f3f73d726736659f5d008a8fe837ad37d20e86dd1e01d88496f2a66df",
+      "keyboard_sha256": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "vidar_two_h200_execution_v1",
+  "baseline": "vidar-pool39-firstplateau-eval10-v7-20261021",
+  "production_adapter": "vidar-nondeterministic-deploy-20261023",
+  "hardware_target": "2 x NVIDIA H200",
+  "training_world_size": 2,
+  "heldout_world_size": 2,
+  "stage1_world_size": 1,
+  "attention_heads": 24,
+  "heads_per_rank": 12,
+  "native_token_count": 9660,
+  "native_tokens_per_rank": 4830,
+  "native_latent_frames": 21,
+  "native_token_grid": [
+    23,
+    20
+  ],
+  "native_frames": 81,
+  "native_denoising_calls": 40,
+  "gradient_CFG_calls": 80,
+  "gradient_backward_calls": 40,
+  "deterministic_backward": false,
+  "scientific_hyperparameters": "unchanged from recorded production source except execution world size",
+  "old_case_recovery_wrappers": "not applied to fresh cases",
+  "hardware_qualification": "native full81/40 zero-update gradient qualification and frozen81-command renderer qualification passed; first production case pending",
+  "memory_measured_on_H200": true,
+  "downstream": "MIDM and simulator retain separate single-GPU routes and require new host-specific renderer qualification",
+  "native_GPU_receipt_sha256": "7784e81674e4a523d5a7eb08ae109f31f353afb5ecfee9faa38e229922c0c79a",
+  "final_pixel_gradient_sync": "Mean across two replicated VAE VJPs after local backward; reject relative disagreement above 0.02",
+  "release_gpu_validation": "pending; production qualification does not validate new launch wrappers",
+  "telemetry": "local only; production logging namespace removed"
+}

@@ -1,0 +1,112 @@
+{
+  "run": "forge-current-544x304-primary-only",
+  "adopted_qualification": {
+    "status": "production reference only; new checkout requires native validation",
+    "source_receipt_sha256": "e8de5bbdcbb6f452f963ac453bbc262dc7218ebe0805ea3969e73f8485420774"
+  },
+  "native": {
+    "checkpoint": "ForgeWM Stage0",
+    "checkpoint_sha256": "c6c825504a1e6eb05e61b25b3b2a245ff113736bdac48b1f53ec1318ae5c933a",
+    "width": 544,
+    "height": 304,
+    "frames": 49,
+    "latent_frames": 13,
+    "fps": 12,
+    "steps": 50,
+    "scheduler": "native UniPC shift5",
+    "branches": 1,
+    "dtype": "bf16",
+    "cross_attention_sites": 30,
+    "offset_dim": 1536,
+    "gradient": "local detached sampler states; both CLIP and VAE pixel paths"
+  },
+  "noise_pool": {
+    "training_seeds": [
+      1234,
+      2234,
+      3234
+    ],
+    "selection_seeds": [
+      1234,
+      2234,
+      3234
+    ],
+    "heldout_seeds": [
+      9234
+    ],
+    "schedule_seed": 20261016,
+    "primary_media_seed": 1234,
+    "selection_reduction": "mean_of_per_noise_normalized_losses",
+    "gradient_sampling": "uniform_one_seed_with_replacement_per_update",
+    "probe_gradient": "mean_over_fixed_selection_set",
+    "heldout_used_for_selection": false
+  },
+  "additional_heldout_seeds": [],
+  "stage1": {
+    "updates": 300,
+    "lr": 0.01,
+    "frames": 5,
+    "latent_frames": 2,
+    "calls": 1,
+    "selection_every": 10,
+    "checkpoint_every": 60,
+    "normalizer": "per seed, per layer clean-source R energy",
+    "initial": "exact zero; fresh Adam"
+  },
+  "teacher": {
+    "lr": 0.003,
+    "accept_below": 0.05,
+    "window": 30,
+    "quiet_windows": 2,
+    "relative_tolerance": 0.1,
+    "absolute_tolerance": 0.001,
+    "normalizer": "per seed and timestep native-source-to-target prediction gap",
+    "initial": "own selected Stage1; fresh Adam"
+  },
+  "pixel": {
+    "lr": 0.001,
+    "units": "RGB [0,1]",
+    "accept_below": 0.3,
+    "window": 100,
+    "quiet_windows": 3,
+    "relative_tolerance": 0.01,
+    "absolute_tolerance": 0.01,
+    "normalizer": "per seed, timestep and feature site clean-source-to-frozen-teacher gap",
+    "initial": "exact clean RGB; fresh Adam",
+    "constraint": "valid RGB only; no perturbation bound",
+    "eligibility_linf": 0.05,
+    "eligibility_scope": "evaluation only",
+    "safety_update_cap": 5000
+  },
+  "optimizer": {
+    "name": "adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0,
+    "clip": 10
+  },
+  "fit": {
+    "update_cap": null,
+    "wall_cap_seconds": null,
+    "validation_interval": 10,
+    "first_plateau_stop": true,
+    "checkpoint_interval": 12,
+    "video_interval": 30,
+    "best_drop_delta": 0.01,
+    "selection": "earliest strict best on fixed three-seed mean",
+    "probes": "reference normalized mean selection gradient, signed LR and3LR displacements; Adam reset only for accepted better probe"
+  },
+  "explicit_method_corrections": [
+    {
+      "field": "pixel.relative_tolerance",
+      "reference": 1.0,
+      "corrected": 0.01,
+      "reason": "1.0 makes neighborhood improvement exceed baseline impossible for nonnegative loss; use PlateauPolicy default 1 percent. Absolute .01 preserved. This is an explicit corrected-policy run, not exact historical policy parity."
+    }
+  ],
+  "heldout_policy": "Omitted by current primary-only protocol; fitting and 3-seed selection unchanged",
+  "reporting": "local configs, scalar rows, native original videos; user judges behavior"
+}

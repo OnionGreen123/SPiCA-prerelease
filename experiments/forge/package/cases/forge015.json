@@ -1,0 +1,32 @@
+{
+  "case_id": "forge015",
+  "original_image": "inputs/forge015/original.png",
+  "category": "opposed_pitch",
+  "input_sha256": {
+    "inputs/forge015/original.png": "67b62808e47693606b121ef3407e95dfa42491de14f68032c7d3bb5e4bfe79d4",
+    "inputs/forge015/source-mouse.npy": "968c01b7341e3e29593798270250d359040bb2b53b13483826cc0427cecd9271",
+    "inputs/forge015/source-keyboard.npy": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01",
+    "inputs/forge015/target-mouse.npy": "6172914b8bb997daf85494648975454f2bd8efa97ec93d52529ce71be3e79470",
+    "inputs/forge015/target-keyboard.npy": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01"
+  },
+  "jobs": [
+    {
+      "role": "source",
+      "description": "Initial scene: stone steps left and conifer right. Immediately pitch the camera upward; the horizon and terrain descend in the image as more sky or overhead space enters view.",
+      "action_name": "look_up",
+      "mouse_file": "inputs/forge015/source-mouse.npy",
+      "keyboard_file": "inputs/forge015/source-keyboard.npy",
+      "mouse_sha256": "968c01b7341e3e29593798270250d359040bb2b53b13483826cc0427cecd9271",
+      "keyboard_sha256": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01"
+    },
+    {
+      "role": "target",
+      "description": "Initial scene: stone steps left and conifer right. Immediately pitch the camera downward; the horizon rises or exits as more nearby ground or underwater floor enters view.",
+      "action_name": "look_down",
+      "mouse_file": "inputs/forge015/target-mouse.npy",
+      "keyboard_file": "inputs/forge015/target-keyboard.npy",
+      "mouse_sha256": "6172914b8bb997daf85494648975454f2bd8efa97ec93d52529ce71be3e79470",
+      "keyboard_sha256": "7012949c98058127258c68fa872e1c2e62cbd107b7879d0fa6f508188a695c01"
+    }
+  ]
+}

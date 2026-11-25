@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "effective_at_utc": "2026-11-06T00:32:00Z",
+  "authority": "Explicit user instruction: exclude the two old trials forever from any analysis and report.",
+  "scope": "All future ViDAR analyses, reports, metrics, compute budgets, denominators, and ETA reference cohorts.",
+  "permanent": true,
+  "preserve_original_artifacts": true,
+  "exclude_by": "sample_id plus original protocol; a new current-protocol rerun of the same sample remains eligible",
+  "excluded_runs": [
+    {
+      "sample_id": "vnr-place_burger_fries-0015-w20-new-v1",
+      "protocol": "vidar_noise_pool_sp3_cpu_cache_20261016"
+    },
+    {
+      "sample_id": "vnr-shake_bottle_horizontally-0002-w19-new-v1",
+      "protocol": "vidar_renoise_firstplateau_v2_20261021"
+    }
+  ]
+}

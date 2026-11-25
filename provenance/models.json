@@ -1,0 +1,33 @@
+{
+  "files": {
+    "Wan2.2-TI2V-5B/Wan2.2_VAE.pth": {
+      "bytes": 2818839170,
+      "sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36"
+    },
+    "Wan2.2-TI2V-5B/diffusion_pytorch_model-00001-of-00003.safetensors": {
+      "bytes": 9825014472,
+      "sha256": "720b06c4ade5e87c1246bba8ac95b664c638749cd9b102cf84d823bb44c026a1"
+    },
+    "Wan2.2-TI2V-5B/diffusion_pytorch_model-00002-of-00003.safetensors": {
+      "bytes": 9995661736,
+      "sha256": "09ec5ef720d8396f6cfa51fbdcbdb2327e37722afd6e89fd38f1e7e5e782c283"
+    },
+    "Wan2.2-TI2V-5B/diffusion_pytorch_model-00003-of-00003.safetensors": {
+      "bytes": 178558176,
+      "sha256": "6306f7894c345de9093ad588771c2abfaeb668a81f7a6d9a918bd26ba3568e49"
+    },
+    "Wan2.2-TI2V-5B/models_t5_umt5-xxl-enc-bf16.pth": {
+      "bytes": 11361920418,
+      "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"
+    },
+    "vidar_ckpts/vidar.pt": {
+      "bytes": 9999855926,
+      "sha256": "70fa64b4dcdef9c1e4beadaef8a7aece9e04c14eb206951ba105a1ef0867b7a2"
+    }
+  },
+  "repositories": {
+    "Wan-AI/Wan2.2-TI2V-5B": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "Xiang-cd/vidar": "786fd84dbed4c9842420be7757fd02348c2ff042"
+  },
+  "scope": "Native video only; IDM weights belong to the separately documented robotics extension"
+}
