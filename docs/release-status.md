@@ -2,7 +2,9 @@
 
 **0.4.0rc1** keeps the main ViDAR/Forge experiments, main ViDAR IDM replay and
 P3/P4/P1.5 robustness. Baselines, no-initializer ablation, legacy queues and VPH
-artifacts are not part of the current source archive or current dataset staging.
+artifacts are not part of the current source archive. The dataset is the
+constructed benchmark (task definitions and inputs), with no main, robustness
+or baseline experiment results.
 Earlier private Git commits retain their original scope; this update does not
 rewrite history or delete experiment evidence.
 

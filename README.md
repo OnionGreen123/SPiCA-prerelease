@@ -38,7 +38,8 @@ Use a checkout or source archive, not a wheel. Installation and CPU checks never
 start experiments. Native GPU execution and rendering need qualification on the
 execution host; this publication update does not rerun the experiments.
 
-The main benchmark contains39 ViDAR and39 Forge cases. Dataset preparation is
+The benchmark dataset contains 39 ViDAR and 39 Forge task definitions and inputs;
+it does not contain our experiment results. Dataset preparation is
 [separate from source](docs/dataset.md). Weights, state tensors, videos, machine
 credentials and private annotations are absent from the source repository.
 Baselines and the no-initializer ablation are outside this release scope.

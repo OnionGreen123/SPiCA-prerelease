@@ -1,10 +1,10 @@
-"""Assemble hash-matched benchmark inputs and explicitly bound optional evidence."""
+"""Assemble the frozen SPiCA benchmark definition and inputs, without experiment results."""
 import argparse
 import json
 from pathlib import Path
 import shutil
 import sys
-from check_dataset import sha, safe_path, validate
+from check_dataset import sha, validate
 
 REPO=Path(__file__).resolve().parents[1]
 
@@ -27,8 +27,6 @@ def main():
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--vidar-images',type=Path,required=True,help='sample_id/initial.png or NN/initial.png')
     p.add_argument('--forge-images',type=Path,required=True,help='case_id/original.png')
-    p.add_argument('--annotations',type=Path,help='Reviewed JSONL tables with stable sample_id; no private paths')
-    p.add_argument('--media-index',type=Path,help='JSONL: source, path, sha256, sample_id, role, protocol and geometry')
     a=p.parse_args();root=a.output.resolve()
     if root.exists():raise FileExistsError('Use a new output directory')
     sys.path.insert(0,str(REPO/'src'))
@@ -65,24 +63,14 @@ def main():
                  main_cohort=True)
         fr.append(row)
     for name,rows in [('vidar',vr),('forge',fr)]:jsonl(root/'metadata'/f'{name}.jsonl',rows)
-    if a.annotations:
-        for path in sorted(a.annotations.glob('*.jsonl')):
-            jsonl(root/'annotations'/path.name,[json.loads(s) for s in path.read_text(encoding='utf-8-sig').splitlines()])
-    media=[]
-    if a.media_index:
-        for line in a.media_index.read_text(encoding='utf-8-sig').splitlines():
-            row=json.loads(line);source=row.pop('source');dest=safe_path(root,row['path'])
-            if dest.exists():raise FileExistsError(dest)
-            if dest.suffix!='.mp4':raise ValueError('Evidence index accepts MP4 only')
-            copy(source,dest,row['sha256']);row['bytes']=dest.stat().st_size;media.append(row)
-        jsonl(root/'metadata/media.jsonl',media)
     for name in ('README.md','LICENSE'):
         shutil.copyfile(REPO/'dataset'/name,root/name)
     shutil.copyfile(REPO/'LICENSE',root/'Apache-2.0.txt')
     write(root/'SCHEMA.json',read(REPO/'dataset/SCHEMA.json'))
     write(root/'PROVENANCE.json',dict(schema=1,source_repository='https://github.com/OnionGreen123/SPiCA-prerelease',
           source_seal_sha256=sha(REPO/'provenance/release-files.json'),selection='frozen cohort; no outcome filtering',
-          counts=dict(vidar=39,forge=39),media_files=len(media),
+          counts=dict(vidar=39,forge=39),dataset_kind='benchmark-definition-and-inputs',
+          includes_experiment_results=False,
           status='private prerelease; external visual-asset distribution terms require review'))
     files=[dict(path=p.relative_to(root).as_posix(),bytes=p.stat().st_size,sha256=sha(p))
            for p in sorted(root.rglob('*')) if p.is_file()]

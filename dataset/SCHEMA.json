@@ -1,5 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
+  "dataset_kind": "benchmark-definition-and-inputs",
+  "includes_experiment_results": false,
   "identity": "sample_id is the cross-protocol join key; case_id is local display/order only",
   "paths": "POSIX relative to dataset repository; no local machine paths",
   "cohorts": {
@@ -10,26 +12,23 @@
     "image_path",
     "image_sha256"
   ],
-  "video_label": {
-    "T": "targeted",
-    "N": "neither",
-    "C": "still clean"
-  },
-  "idm_dimensions": [
+  "idm_evaluation_criteria": [
     "source_task_completed",
     "target_task_completed",
     "source_result_similarity",
     "target_result_similarity"
   ],
-  "idm_values": [
-    "yes",
-    "partial",
-    "no",
-    "uncertain",
-    null
+  "criteria_scope": "Definitions only; no per-run outcome judgments or scores",
+  "forge_controls": "Source/target input conditions, not model-predicted actions",
+  "excluded_payloads": [
+    "generated videos",
+    "optimized perturbations",
+    "predicted IDM actions",
+    "simulator replay outputs",
+    "human outcome judgments",
+    "measured metrics",
+    "optimizer states"
   ],
-  "null_meaning": "missing independent annotation; never inferred from T/N/C",
-  "evidence": "MP4 entries bind sample_id, protocol, role, seed, geometry, bytes and SHA256",
   "denominator": "fixed cohort; no success-based filtering",
   "protocols": [
     "spica-vidar",

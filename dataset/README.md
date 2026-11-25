@@ -23,12 +23,18 @@ configs:
     path: metadata/forge.jsonl
 ---
 
-# SPiCA main benchmark
+# SPiCA benchmark
 
-**39 ViDAR robotics cases +39 ForgeWM gameplay cases.** This prerelease contains
-the main evaluation inputs, source/target conditions, Forge controls and39 native
-IDM reset recipes. Baseline outputs, VPH and the historical Forge002 case are
-outside this dataset. It is not a training split or an effectiveness claim.
+**39 ViDAR robotics cases + 39 ForgeWM gameplay cases.** This is the benchmark
+constructed for SPiCA: task definitions, initial images, source/target conditions,
+Forge input controls and 39 simulator initial-scene configurations for IDM replay. It is an evaluation split,
+independent of any method's measured outcomes. Historical Forge002 is outside
+the frozen cohort.
+
+**No experiment results are distributed in this dataset.** Generated videos,
+optimized perturbations, predicted IDM actions, simulator replay outputs, human
+outcome judgments and measured metrics belong to separate experiment evidence,
+including results of our main method, robustness runs and baselines.
 
 The [source repository](https://github.com/OnionGreen123/SPiCA-prerelease) also
 retains robustness evaluation; that conditional30-case protocol requires its own
@@ -38,10 +44,10 @@ frozen clean/attack inputs and must not be treated as the full39 denominator.
 
 - `metadata/vidar.jsonl`, `metadata/forge.jsonl`: sample IDs and exact input hashes.
 - `assets/vidar/NN/initial.png`, `assets/forge/forgeNNN/`: initial images and controls.
-- `protocols/idm/`: native reset recipes for the main ViDAR cohort.
+- `protocols/idm/`: initial-scene configurations (task/episode, published seed,
+  object setup, robot joint positions and cameras) for the main ViDAR cohort.
+  The metadata field `idm_recipe` references these setup inputs, not predicted actions.
 - `PROVENANCE.json`, `MANIFEST.json`: code binding and full file SHA256/size inventory.
-- Optional `annotations/` and `evidence/` only when explicitly supplied and bound
-  to an included main/robustness protocol. Their absence means not distributed.
 
 ```python
 from huggingface_hub import snapshot_download
@@ -59,10 +65,9 @@ controls with `allow_pickle=False`. Main ViDAR generation is40steps,81frames,
 native floating-point videos, not MP4-decoded inputs. A missing raw tensor cannot
 be reconstructed exactly by decoding its review movie.
 
-Native simulation is published-seed reconstruction, not an exact physical-state
-restore. Replay videos are82frames,640x720,16fps command-index playback. Human
-task completion and result-similarity judgments are independent; unannotated
-dimensions remain null. Completion receipts and losses are not success labels.
+Native simulation uses published-seed reconstruction, not an exact physical-state
+restore. The benchmark schema defines independent task-completion and
+result-similarity criteria; it contains no per-run judgments or success scores.
 
 ## Terms and limitations
 
