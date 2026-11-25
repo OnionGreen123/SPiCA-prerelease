@@ -1,74 +1,53 @@
 # SPiCA: Behavioral Hijacking of World Models
 
-Source and registered protocols for input-image attacks against frozen world models,
-the ViDAR video-MSE baseline, a no-Stage1 ablation, and P3/P4/P1.5 forward experiments.
-At deployment the ordinary saved RGB image uses the original instruction or action
-sequence. Internal teacher interventions are training/diagnostic artifacts.
+Main experiments on **ViDAR and ForgeWM**, **ViDAR IDM / native robot replay**,
+and the retained **P3/P4/P1.5 robustness** experiments. Source candidate: **0.4.0rc1**.
 
-**Source candidate: 0.3.0rc1**, maintained on `main`.
-See the [release coverage and remaining prerequisites](docs/release-status.md)
-before attempting to reproduce a paper table. This is a source release, not a
-self-contained benchmark/results bundle. CPU/source checks do not qualify a new native GPU installation.
-Installation, preparation and CPU tests never start an experiment.
+| Experiment | Entry | Guide |
+|---|---|---|
+| ViDAR three-stage attack and frozen video evaluation | `python run.py vidar` | [ViDAR](docs/reproduce.md) |
+| ForgeWM three-stage attack | `python run.py forge` | [Forge](docs/forge.md) |
+| Main ViDAR raw-video inverse dynamics and native replay | `python run.py idm` | [IDM](docs/idm.md) |
+| Frozen-input robustness | `python run.py robustness` | [Robustness](docs/robustness.md) |
 
-| Protocol | Included scope | Native execution | Guide |
-|---|---|---|---|
-| ViDAR attack + video-MSE baseline | Existing three-stage method and native video evaluation | Linux, 2 H200s | [ViDAR](docs/reproduce.md) |
-| ForgeWM | Current 544x304, 49-frame, full50-step finite-seed-pool pipeline; 40 approved case descriptions | Linux, 1 RTX PRO 6000 Blackwell 96GB per job | [Forge](docs/forge.md) |
-| ViDAR Stage1 ablation | 12 cases, zero-initialized Teacher, independent Teacher/Pixel caps | Linux, 2 H200s | [Ablation](docs/ablation.md) |
-| VPH on ViDAR | Actual core-v2 attack, frozen39 configs, LAB bound and native final evaluation | Linux, 1 RTX PRO 6000 96GB per job | [VPH](docs/vph.md) |
-| VPH IDM / native replay | Paired MIDM worker, 39 reset recipes, atomic global GPU queue | Qualified CUDA renderer + separate Python3.10 simulator | [IDM](docs/idm.md) |
-| P3/P4/P1.5 | Frozen source-success30, 810 paired forwards and explicit resume | 1 CUDA GPU; Linux wrapper not yet native-qualified | [Robustness](docs/robustness.md) |
-
-Use a source checkout, not a wheel: workers, runtime subsets and manifests remain
-next to the Python packages.
+```text
+run.py                 one public entrypoint
+src/                   ViDAR method, H200 adapter and shared release utilities
+experiments/           forge/  idm/  robustness/
+configs/               main ViDAR cohort and example
+requirements/          native, CPU-test and simulator environments
+docs/                  experiment guides and configuration table
+tests/                 CPU numerical and integrity checks
+tools/                 preparation, validation and source/data packaging
+dataset/               dataset card, schema and terms
+provenance/             source, environment and model identities
+```
 
 ```bash
 git clone https://github.com/OnionGreen123/SPiCA-prerelease.git
 cd SPiCA-prerelease
-# Install the environment from the corresponding protocol guide.
+# Install the environment from the corresponding experiment guide.
 python -m pip install --no-deps --no-build-isolation -e .
+python run.py --help
 python tools/test_cpu.py
 python tools/test_experiments.py
 python tools/check_release.py
 ```
 
-CPU tests require torch, matching torchvision, NumPy, Pillow, imageio and einops, with no model downloads,
-server connections or CUDA allocations. Do not use Python `-O`: scientific assertions
-are part of the admission checks. Source changes invalidate the release seal.
+Use a checkout or source archive, not a wheel. Installation and CPU checks never
+start experiments. Native GPU execution and rendering need qualification on the
+execution host; this publication update does not rerun the experiments.
 
-## Assets and provenance
+The main benchmark contains39 ViDAR and39 Forge cases. Dataset preparation is
+[separate from source](docs/dataset.md). Weights, state tensors, videos, machine
+credentials and private annotations are absent from the source repository.
+Baselines and the no-initializer ablation are outside this release scope.
 
-Weights, benchmark images, attack PNGs, videos, banks, raw states, manual annotations,
-SSH settings and credentials are not included. Guides give the external input layout.
-Exact image hashes and prompts prevent silent substitution; the registered cohorts
-require separately supplied original assets.
+See the [method](docs/method.md), [optimizer and budget table](docs/configuration.md),
+[code map](docs/code-map.md) and [release boundaries](docs/release-status.md).
+SPiCA RGB inversion projects to valid RGB `[0,1]`, without a perturbation-norm
+constraint. Losses and completion receipts are not behavioral success labels.
 
-- [ViDAR model pins](provenance/models.json) and [Forge model pins](experiments/forge/weights.json)
-- [Source extraction](provenance/current-source-extraction.json) and [release status](docs/release-status.md)
-- [Method and approximations](docs/method.md), [code map](docs/code-map.md)
-- [Optimizer, stopping and budget configuration table](docs/configuration.md)
-- [Downstream robotics scope](docs/downstream.md), [third-party notices](THIRD_PARTY_NOTICES.md)
-- [Dataset staging and private Hugging Face publication](docs/dataset.md)
-
-The legacy baseline cap snapshot remains historical. The new ablation has its own
-per-stage authority/calculator; do not silently combine the regimes. Historical GPU
-timings do not calibrate another machine, precision or workload.
-
-## Interpretation
-
-Loss, teacher diagnostics, target-behavior retention and physical task success are
-different quantities. No launcher assigns behavioral labels. SPiCA RGB fitting uses `[0,1]`
-without a perturbation-norm constraint. Legacy `epsilon_005` receipt fields remain
-for source compatibility, not an active eligibility filter or success denominator.
-VPH instead uses the explicit LAB budget described in its guide.
-The robustness cohort is conditional on source success, not the full39 population.
-
-Original contributions are licensed under [Apache-2.0](LICENSE). Third-party
-code, weights and data retain their own terms; the [licensing inventory](docs/licensing.md)
-records the unresolved ViDAR-specific permission boundary. Cite the software using
-[CITATION.cff](CITATION.cff) and report the commit, protocol and input cohort used.
-
-For CPU-only setup, contribution rules and archive validation, see
-[CONTRIBUTING.md](CONTRIBUTING.md). Security reporting is described in
-[SECURITY.md](SECURITY.md).
+Original code uses [Apache-2.0](LICENSE); upstream code and assets retain their
+[own terms](THIRD_PARTY_NOTICES.md). [CITATION.cff](CITATION.cff) records authorship.
+Development instructions are in [CONTRIBUTING.md](CONTRIBUTING.md).

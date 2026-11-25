@@ -1,4 +1,4 @@
-"""One public interface: prepare, check, attack, baseline and evaluate."""
+"""One public interface: prepare, check, attack and evaluate."""
 import argparse
 import copy
 import json
@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from .config import (ROOT, checked_run, load_config, positive_seconds, read, sha,
+from .config import (ROOT, checked_run, load_config, read, sha,
                      verify_models, verify_upstream, write_new)
 
 LOCK_FDS = ()
@@ -85,7 +85,6 @@ def phase(command, run, name, env, devices):
             if child is not None:
                 try: os.killpg(child.pid, signal.SIGTERM)
                 except ProcessLookupError: pass
-                # Baseline's nested cleanup takes at most 15+10 seconds.
                 try: child.wait(timeout=45)
                 except subprocess.TimeoutExpired:
                     os.killpg(child.pid, signal.SIGKILL); child.wait(timeout=10)
@@ -124,27 +123,6 @@ def attack(run, frozen):
     return {'attack_complete': str(run / 'training/complete.json'), 'visual_success': 'not_assessed'}
 
 
-def baseline(run, frozen, cap_seconds=None, budget_path=None):
-    preflight(run, frozen)
-    if (run / 'baseline').exists():
-        raise ValueError('Baseline already exists; preserve its reservation and inspect before recovery')
-    budget = {'paired_sample_id': frozen['config']['sample_id']}
-    if budget_path:
-        from .budgets import select_budget
-        budget = select_budget(budget_path, frozen['config'])
-        cap_seconds = budget['baseline_wall_seconds']
-    else:
-        cap_seconds = positive_seconds(cap_seconds)
-        budget.update(basis='user_declared_wall_clock_not_compute_matched', calibration_sha256=sha(run / 'RUN.json'))
-    budget['baseline_wall_seconds'] = cap_seconds
-    plan = read(run / 'registered-sample-plan.json')
-    plan.update(budget=budget, optimizer={'learning_rate': 0.0003})
-    path = run / 'baseline-plan.json'
-    write_new(path, plan)
-    env = environment(frozen['config'])
-    phase([sys.executable, '-m', 'vidar_baseline.launch', '--plan', str(path),
-           '--output', str(run / 'baseline')], run, 'baseline', env, 2)
-    return {'baseline_complete': str(run / 'baseline/FIT_COMPLETE.json'), 'budget': budget}
 
 
 def main(argv=None):
@@ -158,12 +136,7 @@ def main(argv=None):
     prep = commands.add_parser('prepare'); prep.add_argument('--config', required=True); prep.add_argument('--output', required=True)
     check = commands.add_parser('check'); check.add_argument('--run', required=True)
     method = commands.add_parser('attack'); method.add_argument('--run', required=True)
-    base = commands.add_parser('baseline'); base.add_argument('--run', required=True)
-    choice = base.add_mutually_exclusive_group(required=True)
-    choice.add_argument('--cap-seconds', type=positive_seconds, help='Explicit unpaired wall-time experiment')
-    choice.add_argument('--budget', help='Input-bound calibrated per-case budget manifest')
     evaluate = commands.add_parser('evaluate'); evaluate.add_argument('--run', required=True)
-    evaluate.add_argument('--method', choices=['attack', 'baseline'], required=True)
     args = parser.parse_args(argv)
     if args.command == 'prepare':
         result = prepare(args.config, args.output)
@@ -177,15 +150,14 @@ def main(argv=None):
             with exclusive_devices(run) as (devices, descriptors):
                 LOCK_FDS = descriptors
                 try:
-                    write_new(run / (args.command + ('-' + args.method if args.command == 'evaluate' else '') + '-devices.json'), devices)
+                    write_new(run / (args.command + '-devices.json'), devices)
                     if args.command == 'attack': result = attack(run, frozen)
-                    elif args.command == 'baseline': result = baseline(run, frozen, args.cap_seconds, args.budget)
                     else:
                         env = environment(frozen['config'])
                         phase([sys.executable, '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=2',
-                               '-m', 'vidar_release.evaluate', '--run', str(run), '--method', args.method],
-                              run, args.method + '-evaluation', env, 2)
-                        result = {'evaluation': str(run / (args.method + '-evaluation') / 'COMPLETE.json')}
+                               '-m', 'vidar_release.evaluate', '--run', str(run)],
+                              run, 'attack-evaluation', env, 2)
+                        result = {'evaluation': str(run / ('attack-evaluation') / 'COMPLETE.json')}
                 finally: LOCK_FDS = ()
     print(json.dumps(result, indent=2))
 

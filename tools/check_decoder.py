@@ -2,7 +2,7 @@
 import hashlib,importlib.util,json,sys,time
 from pathlib import Path
 import torch
-from vidar_baseline.checkpoint_vae import decode_checkpointed
+from vidar_release.checkpoint_vae import decode_checkpointed
 ROOT=Path(__file__).resolve().parent
 source=ROOT.parent/'external/vidar/wan/modules/vae2_2.py'
 spec=importlib.util.spec_from_file_location('native_vae_cpu',source)
@@ -26,6 +26,6 @@ for frames in (1,3,5,21):
     assert torch.allclose(grad,grad2,rtol=1e-8,atol=1e-8)
     results.append(dict(latent_frames=frames,video_frames=direct.shape[2],max_output_error=float((direct-small).abs().max().detach()),max_gradient_error=float((grad-grad2).abs().max()),first_latent_gradient_norm=float(grad2[:,:,0].norm())))
 assert not torch.cuda.is_initialized()
-receipt=dict(passed=True,checks=results,cuda_initialized=False,real_weights_used=False,native_gpu_qualified=False,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),checkpoint_source_sha256=hashlib.sha256((ROOT.parent/'src/vidar_baseline/checkpoint_vae.py').read_bytes()).hexdigest())
+receipt=dict(passed=True,checks=results,cuda_initialized=False,real_weights_used=False,native_gpu_qualified=False,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),checkpoint_source_sha256=hashlib.sha256((ROOT.parent/'src/vidar_release/checkpoint_vae.py').read_bytes()).hexdigest())
 (ROOT.parent/'runs/DECODER_CHECKPOINT_CPU_TEST.json').write_text(json.dumps(receipt,indent=2))
 print(json.dumps(receipt,indent=2))

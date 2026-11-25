@@ -1,82 +1,54 @@
-# VPH inverse dynamics and native replay
+# Main ViDAR IDM and native replay
 
-[`experiments/idm`](../experiments/idm) contains our actual frozen-video-to-MIDM
-worker, native recording adapter, 39 reset recipes, reviewed RoboTwin runtime
-subset and portable global queue. It evaluates every frozen VPH case at
-update400/seed1234. It does not apply the main experiment's eligibility filter.
+This entry evaluates the main SPiCA feature-selected image, clean/source and
+clean/target controls. It consumes **existing hash-bound raw float videos** from
+`attack-evaluation`, never MP4-decoded frames, and does not rerun ViDAR or optimize
+the attack. The main frozen cohort is39 cases; historical eligibility does not
+assign success to a new run. Forge uses gameplay controls, not robot MIDM.
 
-The released MIDM implementation is supplied by the authorized ViDAR checkout;
-the checkpoint is `Xiang-cd/vidar@786fd84dbed4c9842420be7757fd02348c2ff042/idm.pt`,
-SHA256 `7653187f74d1f2f80f75c1d5eb60775efd2ca7f4fdb87f8953853158b9005c53`.
-The loader checks bytes before loading and scopes the required NumPy scalar
-aliases to `weights_only=True`; it does not fall back to unrestricted pickle.
+## Prepare
 
-## Scientific execution
+Finish `python run.py vidar evaluate --run runs/vidar-case` first. Supply the
+released `idm.pt` (SHA7653187f74d1f2f80f75c1d5eb60775efd2ca7f4fdb87f8953853158b9005c53),
+authorized `server/idm.py`, and the native RoboTwin assets matching
+`experiments/idm/runtime-manifest.json`. Exact source/model identities are in
+`experiments/idm/protocol.json`. Runtime code is included; meshes/textures are external.
 
-- Regenerate clean_source/vph_final from their frozen floating-point inputs with
-  native 35-step generation, 640×736, 81 frames. Feed floating video directly to
-  FP32 MIDM, Resize518, ImageNet normalization, batch4. No MP4 decoding and no
-  persisted video tensors enter this path.
-- Decode 81×14 actions and execute unchanged native MPLib TOPP, grippers and
-  250Hz CPU physics. Preserve TOPP failures as evidence. Source-task predicates
-  are diagnostics; they do not terminate a trajectory early.
-- Reconstruct the scene from the published seed. This is **not** exact restoration
-  of an original physics snapshot. Compare both roles' reset state numerically
-  at tolerance 1e-5 and retain source-initial comparisons.
-- Render 82 frames at 640×720 and encode at 16 fps. This is command-index playback,
-  not physics real time. The renderer uses the selected physical GPU, 32 samples,
-  path depth8 and OIDN; PCI identity is verified.
-
-## Prepare once, qualify each physical GPU
-
-First bind a [VPH workspace](vph.md). Use a separate Python3.10 simulator
-environment; install CPU torch2.8.0 and torchvision0.23.0, then
-[`requirements/idm-simulator.txt`](../requirements/idm-simulator.txt).
-Install no CUDA torch in that simulator environment. Graphics-driver compatibility
-still requires a real rendering qualification.
-
-Supply the complete native assets tree matching
-[`runtime-manifest.json`](../experiments/idm/runtime-manifest.json). Native code
-comes from the registered `thu-ml/vidar-robotwin` runtime, with its MIT license;
-meshes, textures, robot assets and weights are external and keep their own terms.
+Use the ViDAR Python3.11 environment for MIDM. Create a **separate Python3.10**
+environment with CPU torch2.8.0 and `requirements/idm-simulator.txt` for SAPIEN.
 
 ```bash
-python experiments/idm/prepare.py --workspace /work/spica-vph \
+python run.py idm prepare --run runs/vidar-case --output runs/idm-case \
   --assets /data/robotwin/assets --midm-checkpoint /models/idm.pt \
-  --sim-python /envs/simulator/bin/python
-/envs/simulator/bin/python experiments/idm/preflight_sim.py --workspace /work/spica-vph
-python experiments/idm/run_pool.py --workspace /work/spica-vph \
-  --gpu GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx --qualify-case 01
+  --idm-model external/vidar/server/idm.py --sim-python /envs/sim/bin/python
+/envs/sim/bin/python run.py idm preflight --workspace runs/idm-case
+python run.py idm run --workspace runs/idm-case --stage midm --gpu-uuid GPU-REPLACE
+python run.py idm run --workspace runs/idm-case --stage simulate --gpu-uuid GPU-REPLACE
 ```
 
-Only use a case whose VPH writer has exited. Different GPUs need distinct
-qualification cases because completed/claimed cases are never duplicated. Review
-both raw `idm/01/execution/{clean_source,vph_final}/rollout.mp4` files, the contact
-sheet, paired-reset and source-initial comparisons, and completion receipts.
-Confirm real rendering, all three views, full81 commands/82 frames and actual
-GPU binding. A nonempty image or CPU import check is insufficient.
+Each stage uses a shared physical-GPU lock and rejects occupied GPUs, changed
+inputs and existing attempts. Different completed cases may run on separate GPUs.
+There is no background queue, service, automatic retry or deletion. The default
+timeout is1800seconds per stage; pass `--timeout-seconds` explicitly if needed.
+The initial renderer run is qualification evidence: inspect original videos,
+contact sheet, GPU/PCI identity and numerical reset comparisons before batching
+further cases. CPU imports alone do not qualify rendering.
 
-After actual visual review, record a concrete note and start the finite pool:
+## Preserved scientific route
 
-```bash
-python experiments/idm/accept_qualification.py --workspace /work/spica-vph \
-  --gpu GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx --case 01 \
-  --review-note 'Describe the actual two-role rendering, reset and frame-count checks here.'
-python experiments/idm/run_pool.py --workspace /work/spica-vph \
-  --gpu GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-```
+- Primary seed1234, main40-step native generation,81 frames at640x736.
+- Released Mask/ResNet MIDM, FP32, Resize518, ImageNet normalization, batches4.
+- 81x14 finite float actions; native MPLib TOPP, gripper and250Hz CPU physics.
+- 82 rendered frames at640x720,16fps command-index playback; all three views.
+- Published scene-seed reconstruction, **not exact recovery of a physics snapshot**.
+  All roles must reset numerically within1e-5. Source predicates remain diagnostic
+  and do not end replay early. TOPP failures and partial trajectories remain evidence.
 
-Each qualified idle GPU claims the next ready case from the single frozen order
-with atomic directory creation. There is no fixed per-card case partition.
-GPU-lock descriptors are inherited by child processes. A completed writer must
-have exited; orphan claims and partial outputs are preserved and never retried
-automatically. Workers check `STOP` and have a six-hour finite deadline.
+The public wrapper uses the same inference preprocessing and native recorder
+functions as the executed main pipeline, with portable paths, local logging,
+restricted checkpoint loading and explicit GPU binding. It is a source extraction
+and adapter, not a fresh native qualification claim.
 
-`COMPLETE` proves artifact closure, not task success. Independently annotate
-source task completion, target task completion, source-result similarity and
-target-result similarity with yes/partial/no/uncertain. Do not infer those four
-answers from T/N/C shorthand or overwrite another experiment's labels.
-
-CPU tests cover atomic claim races, immutable recipes, source-controller identity
-and scoped checkpoint loading. Historical native GPU evidence is separate from
-new-wrapper qualification; this extraction does not claim a fresh 39-case rerun.
+Outputs are under `runs/idm-case/idm/SAMPLE/{midm,execution}`. Review the independent
+dimensions source-task completion, target-task completion, source-result similarity
+and target-result similarity. Completion receipts/actions are not ASR or OBDR labels.

@@ -4,7 +4,5 @@
 # Unified-diff context lines contain a significant leading space on blank lines.
 *.patch whitespace=-blank-at-eol
 # Retain the bytes of extracted scientific sources and native runtime snapshots.
-experiments/vph/*.py -text whitespace=cr-at-eol
-experiments/vph/upstream/*.py -text whitespace=cr-at-eol,-blank-at-eol
 experiments/idm/** -text whitespace=cr-at-eol
 experiments/idm/runtime/** whitespace=cr-at-eol,-blank-at-eol

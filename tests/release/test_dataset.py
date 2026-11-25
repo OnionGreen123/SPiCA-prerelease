@@ -13,7 +13,7 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 class DatasetTests(unittest.TestCase):
     def fixture(self, root):
         (root/'metadata').mkdir();(root/'image.png').write_bytes(b'fixture bytes; no image decoding in this hash test')
-        for subset,count in [('vidar',39),('forge',39),('forge_historical',1)]:
+        for subset,count in [('vidar',39),('forge',39)]:
             rows=[dict(sample_id=f'{subset}-{i}',image_path='image.png',image_sha256=module.sha(root/'image.png')) for i in range(count)]
             (root/'metadata'/f'{subset}.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in rows))
         self.seal(root)
@@ -40,6 +40,13 @@ class DatasetTests(unittest.TestCase):
             root=Path(tmp)
             for name in ('../outside','/absolute','C:/drive','x\\y','a/../../b'):
                 with self.assertRaises(ValueError):module.safe_path(root,name)
+
+    def test_excluded_baseline_cannot_be_resealed_into_main_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root);(root/'annotations').mkdir()
+            p=root/'annotations/review.jsonl'
+            p.write_text(json.dumps(dict(sample_id='vidar-0',protocol='vph-vidar'))+'\n');self.seal(root)
+            with self.assertRaisesRegex(ValueError,'publication scope'):module.validate(root)
 
 
 if __name__=='__main__':unittest.main()

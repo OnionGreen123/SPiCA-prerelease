@@ -18,7 +18,7 @@ python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://downl
 python -m pip install -r experiments/forge/package/runtime/requirements.txt
 python -m pip install --no-deps --no-build-isolation -e .
 python experiments/forge/download_models.py --destination models/forge
-python experiments/forge/launch.py list
+python run.py forge list
 ```
 
 The upstream dependency list contains ranges; it is not a lockfile or a verified fresh
@@ -27,13 +27,12 @@ backend preserves the production SDPA path. Model assets are pinned by revision,
 count and SHA256 in `experiments/forge/weights.json` and checked before execution.
 
 Supply original images at `data/forge/forgeNNN/original.png`. Source/target action
-arrays and40 approved case descriptions are included. Cases017/029 are excluded.
-Historical forge002 is excluded by default; `--include-historical-case` opts into a
-separate fresh reproduction. Benchmark images are not redistributed.
+arrays and39 main case descriptions are included. Cases017/029 are excluded.
+Historical forge002 is outside this release. Benchmark images are not redistributed.
 
 ```bash
-python experiments/forge/launch.py prepare --case forge001 --inputs-root data/forge --output runs/forge001
-python experiments/forge/launch.py run --run runs/forge001 --model-root models/forge --gpu-uuid GPU-REPLACE-WITH-PHYSICAL-UUID
+python run.py forge prepare --case forge001 --inputs-root data/forge --output runs/forge001
+python run.py forge run --run runs/forge001 --model-root models/forge --gpu-uuid GPU-REPLACE-WITH-PHYSICAL-UUID
 ```
 
 Preparation validates the image, runs actual CPU objective/controller checks, copies an

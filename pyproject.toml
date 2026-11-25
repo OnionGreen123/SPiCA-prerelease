@@ -5,8 +5,8 @@ backend-path = ["."]
 
 [project]
 name = "vidar-attack"
-version = "0.3.0rc1"
-description = "ViDAR and ForgeWM input attacks, Stage1 ablation, VPH, IDM replay, and frozen-input robustness protocols"
+version = "0.4.0rc1"
+description = "SPiCA main ViDAR and ForgeWM experiments, IDM replay and robustness"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
@@ -21,4 +21,4 @@ vidar-study = "vidar_release.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["vidar_release*", "vidar_attack*", "vidar_baseline*", "h200_runtime*"]
+include = ["vidar_release*", "vidar_attack*", "h200_runtime*"]

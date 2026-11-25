@@ -21,10 +21,15 @@ def main():
         raise RuntimeError('This tool only uploads to private prerelease repositories')
     inventory=json.loads((root/'MANIFEST.json').read_text(encoding='utf-8'))['files']
     names=[r['path'] for r in inventory]+['MANIFEST.json']
+    existing=set(api.list_repo_files(repo_id=repo,repo_type='dataset'))
+    if existing-set(names)-{'.gitattributes'}:
+        raise ValueError('Remote contains files outside this release scope; preserve it and use a clean private dataset repository')
     commit=api.upload_folder(repo_id=repo,repo_type='dataset',folder_path=root,
                              allow_patterns=names,commit_message='Add verified SPiCA benchmark prerelease')
     remote=api.repo_info(repo_id=repo,repo_type='dataset',revision=commit.oid,files_metadata=True)
     files={r.rfilename:r for r in remote.siblings}
+    if set(files)-set(names)-{'.gitattributes'}:
+        raise ValueError('Unexpected remote payload after upload')
     for name in names:
         p=root/name;r=files[name]
         if r.size!=p.stat().st_size:raise ValueError(f'Remote size differs: {name}')

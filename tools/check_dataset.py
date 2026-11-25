@@ -42,8 +42,10 @@ def validate(root):
             text=p.read_text(encoding='utf-8')
             if re.search(r'(?:(?<![A-Za-z0-9_])[A-Za-z]:[/\\]|/workspace/|/home/|/root/|root@\d|hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{36,}|BEGIN [A-Z ]*PRIVATE KEY)',text):
                 raise ValueError(f'Local path or credential signature: {row["path"]}')
+    if any('vph' in n.lower() or 'baseline' in n.lower() or 'forge002' in n.lower() for n in names):
+        raise ValueError('Excluded baseline or historical payload')
     counts={};ids=set()
-    for subset,n in [('vidar',39),('forge',39),('forge_historical',1)]:
+    for subset,n in [('vidar',39),('forge',39)]:
         cases=[json.loads(line) for line in (root/'metadata'/f'{subset}.jsonl').read_text(encoding='utf-8').splitlines()]
         if len(cases)!=n:raise ValueError('Wrong frozen cohort size')
         counts[subset]=len(cases)
@@ -55,12 +57,17 @@ def validate(root):
                 if sha(safe_path(root,action['path']))!=action['sha256']:raise ValueError('Wrong control binding')
     for path in (root/'annotations').glob('*.jsonl'):
         for line in path.read_text(encoding='utf-8').splitlines():
-            if json.loads(line)['sample_id'] not in ids:raise ValueError('Annotation outside frozen cohort')
+            row=json.loads(line)
+            if row['sample_id'] not in ids:raise ValueError('Annotation outside frozen cohort')
+            if row.get('protocol') not in {'spica-vidar','spica-forge','spica-idm','spica-robustness'}:
+                raise ValueError('Annotation protocol outside publication scope')
     media=root/'metadata/media.jsonl'
     if media.exists():
         seen=set()
         for line in media.read_text(encoding='utf-8').splitlines():
             row=json.loads(line)
+            if row.get('protocol') not in {'spica-vidar','spica-forge','spica-idm','spica-robustness'}:
+                raise ValueError('Media protocol outside publication scope')
             if row['sample_id'] not in ids or row['path'] in seen:raise ValueError('Duplicate or unknown media binding')
             seen.add(row['path']);p=safe_path(root,row['path'])
             if sha(p)!=row['sha256'] or p.stat().st_size!=row['bytes']:raise ValueError('Media binding changed')

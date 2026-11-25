@@ -42,7 +42,7 @@ class RobustnessTests(unittest.TestCase):
                 prepare.prepare(inputs,root/'models',root/'out')
             m=read(root/'out/MANIFEST.json');self.assertEqual(len(m['jobs']),27)
             self.assertTrue(validate_manifest(m,root/'out',fixture))
-            legacy=runpy.run_path(str(ROOT/'src/scripts/run_vidar_forward_validation_suite.py'),run_name='reference_only')
+            legacy=runpy.run_path(str(ROOT/'tests/fixtures/p4_reference.py'),run_name='reference_only')
             reference={role:dict((name,prepare.pixels(im)) for name,im,_ in legacy['p4_pil_variants'](Image.fromarray(a))) for role,a in [('clean',clean),('attack',attack)]}
             for j in m['jobs']:
                 a=np.load(root/'out'/j['input']['path']);self.assertEqual(a.shape,(3,736,640))
@@ -75,15 +75,5 @@ class RobustnessTests(unittest.TestCase):
         self.assertEqual(30*(5*2+6*2+5),810)
         self.assertEqual(validate_resume_noise([{'noise_sha256':'a'}]*2),'a')
         with self.assertRaises(ValueError):validate_resume_noise([{'noise_sha256':'a'},{'noise_sha256':'b'}])
-
-    def test_historical_suite_functions(self):
-        path=ROOT/'tests/robustness/test_legacy_forward.py'
-        spec=importlib.util.spec_from_file_location('legacy_forward_tests',path)
-        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-        with tempfile.TemporaryDirectory() as temp:
-            for name,fn in inspect.getmembers(module,inspect.isfunction):
-                if name.startswith('test_'):
-                    with self.subTest(test=name):
-                        fn(Path(temp)) if 'tmp_path' in inspect.signature(fn).parameters else fn()
 
 if __name__=='__main__':unittest.main(verbosity=2)

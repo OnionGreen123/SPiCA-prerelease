@@ -1,7 +1,6 @@
 {
   "case_ids": [
     "forge001",
-    "forge002",
     "forge003",
     "forge004",
     "forge005",
@@ -40,9 +39,5 @@
     "forge040",
     "forge041",
     "forge042"
-  ],
-  "default_exclusions": [
-    "forge002"
-  ],
-  "historical_disposition": "forge002 accepted historical lineage; fresh execution requires explicit --include-historical-case flag; not new campaign credit"
+  ]
 }

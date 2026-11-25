@@ -13,11 +13,9 @@ def check_weights(root):
         if not p.is_file() or p.stat().st_size!=row['bytes'] or sha(p)!=row['sha256']:
             raise ValueError('Missing or mismatched model asset: '+str(p))
 
-def prepare(case,inputs,output,include_historical=False):
+def prepare(case,inputs,output):
     roster=read(HERE/'roster.json')
     if case not in roster['case_ids']:raise ValueError('Unregistered case')
-    if case in roster['default_exclusions'] and not include_historical:
-        raise ValueError('forge002 is historical; explicitly opt in only for a separate fresh reproduction')
     c=read(HERE/'package/cases'/f'{case}.json')
     image=inputs/case/'original.png'
     if sha(image)!=c['input_sha256'][c['original_image']]:raise ValueError('Original image hash differs')
@@ -32,19 +30,19 @@ def prepare(case,inputs,output,include_historical=False):
     write_new(p/'DATASET.json',{'cases':[{'manifest':f'cases/{case}.json','sha256':sha(p/'cases'/f'{case}.json')}]})
     manifest={x.relative_to(p).as_posix():sha(x) for x in sorted(p.rglob('*')) if x.is_file()}
     write_new(p/'SOURCE_MANIFEST.json',manifest)
-    write_new(output/'RUN.json',{'case_id':case,'package_sha256':sha(p/'SOURCE_MANIFEST.json'),'release_sha256':sha(ROOT/'provenance/release-files.json'),'native_qualification':'not claimed for this new output','historical_case_opt_in':include_historical})
+    write_new(output/'RUN.json',{'case_id':case,'package_sha256':sha(p/'SOURCE_MANIFEST.json'),'release_sha256':sha(ROOT/'provenance/release-files.json'),'native_qualification':'not claimed for this new output'})
     return {'prepared':str(output),'accelerator_started':False}
 
 def main():
     a=argparse.ArgumentParser(description=__doc__);s=a.add_subparsers(dest='action',required=True)
     s.add_parser('list')
-    p=s.add_parser('prepare');p.add_argument('--case',required=True);p.add_argument('--inputs-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--include-historical-case',action='store_true')
+    p=s.add_parser('prepare');p.add_argument('--case',required=True);p.add_argument('--inputs-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p=s.add_parser('run');p.add_argument('--run',type=Path,required=True);p.add_argument('--model-root',type=Path,required=True);p.add_argument('--gpu-uuid',required=True)
     args=a.parse_args()
     if args.action=='list':print(json.dumps(read(HERE/'roster.json'),indent=2));return
     from vidar_release.release import verify_release
     verify_release()
-    if args.action=='prepare':print(json.dumps(prepare(args.case,args.inputs_root,args.output.resolve(),args.include_historical_case),indent=2));return
+    if args.action=='prepare':print(json.dumps(prepare(args.case,args.inputs_root,args.output.resolve()),indent=2));return
     if sys.platform!='linux':raise RuntimeError('Native CUDA execution requires Linux')
     run=args.run.resolve();p=run/'package';r=read(run/'RUN.json')
     if sha(p/'SOURCE_MANIFEST.json')!=r['package_sha256'] or sha(ROOT/'provenance/release-files.json')!=r['release_sha256']:raise ValueError('Prepared source binding changed')

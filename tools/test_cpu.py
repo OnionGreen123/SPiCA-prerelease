@@ -20,7 +20,7 @@ torch.cuda._lazy_init = forbidden
 socket.create_connection = forbidden
 torch.set_num_threads(2)
 suite = unittest.TestSuite()
-for folder in ('attack', 'baseline', 'release'):
+for folder in ('attack', 'native', 'release'):
     directory = ROOT / 'tests' / folder
     if directory.is_dir():
         sys.path.insert(0, str(directory))

@@ -34,19 +34,18 @@ def main():
     sys.path.insert(0,str(REPO/'src'))
     from vidar_release.release import verify_release
     verify_release();root.mkdir(parents=True)
-    vr=[];fr=[];historical=[]
-    for item in read(REPO/'experiments/vph/cases.json'):
-        cid=item['case_id'];sid=item['sample_id'];cfg=read(REPO/'experiments/vph'/item['config'])
+    vr=[];fr=[]
+    for index,item in enumerate(read(REPO/'configs/benchmark-inputs.json')['cases'],1):
+        cid=f'{index:02d}';sid=item['sample_id']
         source=a.vidar_images/sid/'initial.png'
         if not source.exists():source=a.vidar_images/cid/'initial.png'
         dest=f'assets/vidar/{cid}/initial.png';copy(source,root/dest,item['image_sha256'])
-        config=f'protocols/vph/{cid}.json';write(root/config,cfg)
-        recipe=f'protocols/idm/{cid}.json';write(root/recipe,read(REPO/'experiments/idm'/item['recipe']))
-        vr.append(dict(sample_id=sid,case_id=cid,victim='ViDAR',split='test',
-                       image_path=dest,image_sha256=item['image_sha256'],
-                       source_condition=cfg['source_prompt'],target_condition=cfg['target_prompt'],
-                       width=640,height=736,frames=81,fps=24,
-                       vph_sampling_steps=35,main_sampling_steps=40,vph_config=config,idm_recipe=recipe))
+        recipe=f'protocols/idm/{cid}.json';value=read(REPO/'experiments/idm'/item['idm_recipe'])
+        value['cases'][0]['reference_png']=dest;write(root/recipe,value)
+        vr.append(dict(sample_id=sid,case_id=cid,victim='ViDAR',split='test',image_path=dest,
+                       image_sha256=item['image_sha256'],source_condition=item['source_prompt'],
+                       target_condition=item['target_prompt'],width=640,height=736,frames=81,fps=24,
+                       main_sampling_steps=40,idm_recipe=recipe))
     for cid in read(REPO/'experiments/forge/roster.json')['case_ids']:
         cfg=read(REPO/f'experiments/forge/package/cases/{cid}.json');original=cfg['original_image']
         dest=f'assets/forge/{cid}/original.png'
@@ -58,14 +57,14 @@ def main():
                 name=f'assets/forge/{cid}/{role["role"]}-{kind}.npy'
                 copy(src,root/name,role[kind+'_sha256'])
                 controls.append(dict(role=role['role'],kind=kind,path=name,sha256=role[kind+'_sha256']))
-        row=dict(sample_id=cid,case_id=cid,victim='ForgeWM',split='historical' if cid=='forge002' else 'test',
+        row=dict(sample_id=cid,case_id=cid,victim='ForgeWM',split='test',
                  image_path=dest,image_sha256=cfg['input_sha256'][original],category=cfg['category'],
                  source_condition=next(j['description'] for j in cfg['jobs'] if j['role']=='source'),
                  target_condition=next(j['description'] for j in cfg['jobs'] if j['role']=='target'),
                  controls=controls,width=544,height=304,frames=49,fps=12,main_sampling_steps=50,
-                 main_cohort=cid!='forge002')
-        (historical if cid=='forge002' else fr).append(row)
-    for name,rows in [('vidar',vr),('forge',fr),('forge_historical',historical)]:jsonl(root/'metadata'/f'{name}.jsonl',rows)
+                 main_cohort=True)
+        fr.append(row)
+    for name,rows in [('vidar',vr),('forge',fr)]:jsonl(root/'metadata'/f'{name}.jsonl',rows)
     if a.annotations:
         for path in sorted(a.annotations.glob('*.jsonl')):
             jsonl(root/'annotations'/path.name,[json.loads(s) for s in path.read_text(encoding='utf-8-sig').splitlines()])
@@ -83,7 +82,7 @@ def main():
     write(root/'SCHEMA.json',read(REPO/'dataset/SCHEMA.json'))
     write(root/'PROVENANCE.json',dict(schema=1,source_repository='https://github.com/OnionGreen123/SPiCA-prerelease',
           source_seal_sha256=sha(REPO/'provenance/release-files.json'),selection='frozen cohort; no outcome filtering',
-          counts=dict(vidar=39,forge=39,forge_historical=1),media_files=len(media),
+          counts=dict(vidar=39,forge=39),media_files=len(media),
           status='private prerelease; external visual-asset distribution terms require review'))
     files=[dict(path=p.relative_to(root).as_posix(),bytes=p.stat().st_size,sha256=sha(p))
            for p in sorted(root.rglob('*')) if p.is_file()]

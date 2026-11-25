@@ -1,98 +1,63 @@
-"""Portable IDM workspace, artifact and source checks."""
-import hashlib
-import json
+"""Main-experiment raw-video bindings; no GPU work at import."""
 import os
 from pathlib import Path
-import subprocess
 import sys
 from datetime import datetime, timezone
-
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent/'vph'))
-from campaign import checked_file, read, sha, write as atomic, verify_source, verify_complete
-
-ROOT = Path(os.environ.get('SPICA_WORKSPACE', '.')).resolve()
-
-
-def utc(): return datetime.now(timezone.utc).isoformat()
-
-
-def identity():
-    stat = Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()
-    return dict(pid=os.getpid(),start_ticks=stat[19],
-                boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
-                argv=sys.argv,utc=utc())
-
-
+HERE=Path(__file__).resolve().parent
+REPO=HERE.parents[1]
+sys.path.insert(0,str(REPO/'src'))
+from vidar_release.config import read,sha,write_new as atomic,checked_run
+from vidar_release.evaluate import frozen_inputs,tasks
+from vidar_release.release import verify_release
+ROOT=Path(os.environ.get('SPICA_WORKSPACE','.')).resolve()
+ROLES=('clean_source','native_target','feature_best')
+def utc():return datetime.now(timezone.utc).isoformat()
+def checked_file(path,digest):
+    if sha(path)!=digest:raise ValueError('Artifact hash differs: '+str(path))
+def main_inputs(run):
+    run,frozen=checked_run(run);receipt,selected=frozen_inputs(run);cfg=frozen['config']
+    cohort=read(REPO/'configs/benchmark-inputs.json')['cases']
+    registered=next((r for r in cohort if r['sample_id']==cfg['sample_id']),None)
+    if registered is None or registered['downstream_evaluation']!='eligible_midm_simulator':
+        raise ValueError('Sample is outside the registered main IDM cohort')
+    for key in ('source_prompt','target_prompt','native_video_shape','camera_regions'):
+        if cfg[key]!=registered[key]:raise ValueError('Main cohort condition changed: '+key)
+    if frozen['input_sha256']!=registered['image_sha256']:raise ValueError('Main input identity differs')
+    evaluation=run/'attack-evaluation';done=read(evaluation/'COMPLETE.json');inputs=read(evaluation/'INPUTS.json')
+    if (done['method']!='attack' or done['count']!=36 or len(done['rows'])!=36
+            or {(r['seed'],r['role']) for r in done['rows']}!=set(tasks())
+            or inputs['fit_receipt_sha256']!=sha(receipt) or inputs['selected']!=selected
+            or inputs['clean_sha256']!=frozen['input_sha256']
+            or inputs['run_source_manifest_sha256']!=frozen['source_manifest_sha256']):
+        raise ValueError('Main evaluation is incomplete or belongs to another fitted input')
+    rows=[]
+    for role in ROLES:
+        matches=[r for r in done['rows'] if r['seed']==1234 and r['role']==role]
+        if len(matches)!=1:raise ValueError('Missing or duplicate primary role')
+        r=matches[0];raw=Path(r['raw_path']).resolve()
+        if (not raw.is_relative_to(evaluation.resolve()) or r['activation_intervention']
+                or r['fit_receipt_sha256']!=sha(receipt) or r['shape']!=[81,736,640,3]):
+            raise ValueError('Invalid native raw-video lineage')
+        if role=='feature_best' and r['png_sha256']!=selected['feature_best']['sha256']:
+            raise ValueError('Selected PNG and raw video differ')
+        checked_file(raw,r['raw_sha256'])
+        rows.append(dict(id=role,raw_path=str(raw),raw_sha256=r['raw_sha256'],
+                         fit_receipt_sha256=sha(receipt),prompt=cfg['target_prompt'] if role=='native_target' else cfg['source_prompt']))
+    return frozen,registered,rows
 def validate():
-    if 'SPICA_WORKSPACE' not in os.environ:
-        raise RuntimeError('Set SPICA_WORKSPACE or use run_pool.py --workspace')
-    bindings = read(ROOT/'BINDINGS.json')
-    seal = verify_source()
-    if bindings['source_seal'] != seal: raise ValueError('Workspace source seal differs')
-    checked_file(ROOT/'QUEUE.json',bindings['queue_sha256'])
-    plan = read(ROOT/'IDM_BINDINGS.json'); queue=read(ROOT/'QUEUE.json')
-    if len(queue)!=39 or len({r['sample_id'] for r in queue})!=39:
-        raise ValueError('Expected all 39 unique frozen cases')
-    for row in queue:
-        checked_file(row['config'],row['config_sha256'])
-        checked_file(row['recipe'],row['recipe_sha256'])
+    if 'SPICA_WORKSPACE' not in os.environ:raise RuntimeError('Use run.py --workspace')
+    verify_release();plan=read(ROOT/'IDM_BINDINGS.json')
+    if plan['source_seal']!=sha(REPO/'provenance/release-files.json'):raise ValueError('Source changed')
+    frozen,registered,rows=main_inputs(plan['run'])
+    if rows!=plan['raw_rows'] or frozen['config']['sample_id']!=plan['sample_id']:raise ValueError('Frozen main inputs changed')
+    for key in ('recipe','idm_model','midm_checkpoint'):checked_file(plan[key],plan[key+'_sha256'])
     protocol=read(HERE/'protocol.json')
-    checked_file(plan['idm_model'],protocol['idm_model_sha256'])
-    plan.update(source_seal=seal,simulator=protocol['simulator'])
-    return plan, queue
-
-
+    if plan['midm_checkpoint_sha256']!=protocol['midm_checkpoint_sha256']:raise ValueError('Wrong MIDM weights')
+    import hashlib
+    model=Path(plan['idm_model']).read_bytes().replace(b'\r\n',b'\n')
+    if hashlib.sha256(model).hexdigest()!=protocol['idm_model_sha256']:raise ValueError('Wrong MIDM code')
+    plan['simulator']=protocol['simulator']
+    return plan,[dict(case_id=plan['sample_id'],sample_id=plan['sample_id'],recipe=plan['recipe'])]
 def verify_asset_bytes(plan):
-    checked_file(plan['midm_checkpoint'],read(HERE/'protocol.json')['midm_checkpoint_sha256'])
-    manifest=Path(plan['sim_runtime'])/'runtime-manifest.json'
-    checked_file(manifest,plan['runtime_manifest_sha256'])
-    for row in read(manifest)['files']:
-        checked_file(Path(plan['sim_runtime'])/row['path'],row['sha256'])
-
-
-def bounded(command, log, env, seconds, lock_fd):
-    sys.path.insert(0,str(HERE.parents[1]/'src'))
-    from vidar_release.processes import stop_owned_group
-    with Path(log).open('xb') as stream:
-        child=subprocess.Popen(command,stdout=stream,stderr=subprocess.STDOUT,env=env,
-                               start_new_session=True,pass_fds=(lock_fd,))
-        try:
-            rc=child.wait(timeout=seconds)
-            if rc: raise RuntimeError(f'Child exit {rc}; evidence retained in {log}')
-        finally:
-            stop_owned_group(child)
-
-
-def evaluation_complete(case):
-    out=ROOT/'idm'/case
-    if not (out/'COMPLETE.json').exists(): return False
-    done=read(out/'COMPLETE.json')
-    checked_file(out/'midm/complete.json',done['midm_sha256'])
-    checked_file(out/'execution/complete.json',done['execution_sha256'])
-    midm=read(out/'midm/complete.json'); sim=read(out/'execution/complete.json')
-    cfg_path=ROOT/'configs'/f'{case}.json'; cfg=read(cfg_path)
-    if (done['case_id']!=case or midm['case_id']!=case or sim['case_id']!=case
-            or midm['sample_id']!=cfg['sample_id'] or sim['sample_id']!=cfg['sample_id']
-            or midm['config_sha256']!=sha(cfg_path)
-            or midm['source_report_sha256']!=sha(ROOT/'vph'/case/'report.json')
-            or midm['frozen_final_input_sha256']!=sha(ROOT/'vph'/case/'final_input.pt')
-            or sim['midm_complete_sha256']!=done['midm_sha256']
-            or sim['gpu_uuid']!=done['owner']['gpu_uuid']
-            or midm['evaluation_manifest_sha256']!=done['owner']['source_seal']):
-        raise ValueError('Evaluation evidence is bound to a different case, input or worker')
-    if {r['id'] for r in midm['rows']}!={'clean_source','vph_final'} or len(midm['rows'])!=2:
-        raise ValueError('Incomplete paired MIDM outputs')
-    if {r['role'] for r in sim['results']}!={'clean_source','vph_final'} or len(sim['results'])!=2:
-        raise ValueError('Incomplete paired simulation')
-    for row in midm['rows']:
-        if row['shape']!=[81,14]: raise ValueError('Wrong action geometry')
-        checked_file(out/'midm'/row['actions_file'],row['actions_sha256'])
-    for row in sim['results']:
-        if (row['frames'],row['width'],row['height'],row['fps'])!=(82,640,720,16):
-            raise ValueError('Wrong replay geometry')
-        checked_file(out/'execution'/row['role']/'rollout.mp4',row['sha256'])
-        if row['result']['status']!='complete_trajectory': raise ValueError('Partial replay')
-    paired=read(out/'execution/vph_final/paired-reset-comparison.json')
-    if not paired['passed'] or paired['differences']: raise ValueError('Paired resets differ')
-    return True
+    manifest=Path(plan['sim_runtime'])/'runtime-manifest.json';checked_file(manifest,plan['runtime_manifest_sha256'])
+    for row in read(manifest)['files']:checked_file(Path(plan['sim_runtime'])/row['path'],row['sha256'])

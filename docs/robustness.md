@@ -16,11 +16,11 @@ Supply `data/robustness/<sample_id>/clean.png` and `attack.png`, matching the ma
 bytes. A newly optimized PNG would define a different experiment.
 
 ```bash
-python experiments/robustness/prepare.py --inputs-root data/robustness --model-root models --output runs/robustness30
+python run.py robustness prepare --inputs-root data/robustness --model-root models --output runs/robustness30
 # Optional --sample <registered-id> prepares27 forwards for one case.
-python experiments/robustness/run.py --run runs/robustness30 --gpu-uuid GPU-REPLACE-WITH-PHYSICAL-UUID
+python run.py robustness run --run runs/robustness30 --gpu-uuid GPU-REPLACE-WITH-PHYSICAL-UUID
 # Only after the previous claimant exits, retaining the same run:
-python experiments/robustness/run.py --run runs/robustness30 --gpu-uuid GPU-REPLACE-WITH-PHYSICAL-UUID --resume
+python run.py robustness run --run runs/robustness30 --gpu-uuid GPU-REPLACE-WITH-PHYSICAL-UUID --resume
 ```
 
 Preparation is CPU-only. Run checks source/model/input hashes, protocol and complete
@@ -55,11 +55,3 @@ behavioral statistics remain null until human review. Videos/receipts are under
 Report clean task preservation, target retention, source-task recovery and neither
 separately. Arm-neutral changes constraints and target-positive is a control, not a
 defense. Frozen-attack results do not prove adaptive robustness or ForgeWM defenses.
-
-## Historical single-case protocol
-
-`src/scripts/run_vidar_forward_validation_suite.py --help` exposes the earlier
-P1/P1.5/P2/P2.5/P3/P4 runner. `historical/` retains variant lists. Supply its explicit
-asset/prompt/output arguments. Its P1.5 was quantized and P4 used shared unprocessed
-controls; do not merge with the current float, paired30-case protocol. Seven legacy
-CPU tests are included in `tools/test_experiments.py`, without requiring pytest.

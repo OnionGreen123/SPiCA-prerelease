@@ -2,8 +2,8 @@ import sys,importlib.util,json,hashlib
 from pathlib import Path
 import torch
 R=Path(__file__).resolve().parent
-B=R.parent/'tests/baseline';sys.path.insert(0,str(B))
-from test_baseline import NativeTests
+B=R.parent/'tests/native';sys.path.insert(0,str(B))
+from test_native import NativeTests
 source=R.parent/'external/vidar/wan/utils/fm_solvers_unipc.py'
 spec=importlib.util.spec_from_file_location('native_solver_under_test',source);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 def factory():

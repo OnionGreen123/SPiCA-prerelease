@@ -16,7 +16,7 @@ from vidar_attack.optimizers import OptimizerSpec, build_optimizer
 from vidar_attack.replay import GradientWanI2VReplay, WanI2VReplaySpec, prepare_pil_pixels
 from vidar_attack.study import VidarK1Study
 from vidar_attack.tracking import RunTracker
-from run_vidar_stage1_optimizer_screen import save_video
+from vidar_release.video import save_video
 
 
 def main():

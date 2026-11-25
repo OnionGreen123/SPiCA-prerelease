@@ -43,7 +43,7 @@ class ForgeTests(unittest.TestCase):
 
     def test_all_registered_actions_are_bound(self):
         roster=json.loads((F/'roster.json').read_text())
-        self.assertEqual(len(roster['case_ids']),40)
+        self.assertEqual(len(roster['case_ids']),39)
         self.assertFalse({'forge017','forge029'} & set(roster['case_ids']))
         for case_id in roster['case_ids']:
             case=json.loads((F/'package/cases'/f'{case_id}.json').read_text())

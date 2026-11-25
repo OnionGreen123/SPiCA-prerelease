@@ -1,5 +1,5 @@
 {
-  "schema": "vph-idm-reset-path-binding-only",
+  "schema": "spica-native-reset-v1",
   "original_recipe_sha256": "c0bd24c5e9a81b21c3eb7728fe1a74f8c941640e5cc387570c3b7eb4027f1b41",
   "cases": [
     {

@@ -12,7 +12,7 @@ def main():
  class Video:
   def __init__(self,path,**unused):self.path=str(path)
  proxy=types.ModuleType('wandb');proxy.Video=Video;sys.modules['wandb']=proxy
- spec=importlib.util.spec_from_file_location('vph_original_record',HERE/'native_record.py');record=importlib.util.module_from_spec(spec);spec.loader.exec_module(record)
+ spec=importlib.util.spec_from_file_location('spica_native_record',HERE/'native_record.py');record=importlib.util.module_from_spec(spec);spec.loader.exec_module(record)
  class Logger:
   def log(self,d):
    with (out/'metrics.jsonl').open('a') as f:f.write(json.dumps({k:v.path if isinstance(v,Video) else v for k,v in d.items()})+'\n')
@@ -39,6 +39,8 @@ def main():
  node=next(n for n in ast.parse((runtime/'policy/AR/deploy_policy.py').read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='encode_obs')
  namespace={'np':np,'cv2':cv2};exec(compile(ast.Module(body=[node],type_ignores=[]),'<original encode_obs>','exec'),namespace)
  midm_root=ROOT/'idm'/a.case/'midm';midm=read(midm_root/'complete.json');paired=None;results=[];previews=[]
+ assert midm['bindings_sha256']==sha(ROOT/'IDM_BINDINGS.json')
+ assert [r['id'] for r in midm['rows']]==['clean_source','native_target','feature_best']
  for r in midm['rows']:
   control=dict(role=r['id'],prompt=r['prompt'],actions_package=r['actions_file'],actions_sha256=r['actions_sha256'])
   result,initial=record.record_role(recipe,control,runtime,midm_root,out,namespace['encode_obs'],Logger(),paired)
@@ -57,7 +59,7 @@ def main():
   finally:reader.close()
   assert count==82 and meta['fps']==16
   results.append(dict(role=r['id'],result=result,video=str(video),sha256=sha(video),frames=count,width=640,height=720,fps=16,min_view_std=min_std))
- sheet=Image.new('RGB',(160*5,210*2),'white');draw=ImageDraw.Draw(sheet)
+ sheet=Image.new('RGB',(160*5,210*len(results)),'white');draw=ImageDraw.Draw(sheet)
  for idx,(role,i,im) in enumerate(previews):
   x=(idx%5)*160;y=(idx//5)*210;sheet.paste(im.resize((160,180)),(x,y+25));draw.text((x+2,y+4),f'{role} f{i}',fill='black')
  sheet.save(out/'renderer-contact-sheet.png')

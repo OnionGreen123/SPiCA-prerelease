@@ -1,6 +1,5 @@
 """CPU tests of atomic scheduling, scoped checkpoints and numerical replay checks."""
 import ast
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -14,22 +13,69 @@ import torch
 ROOT=Path(__file__).resolve().parents[2]
 IDM=ROOT/'experiments/idm'
 sys.path.insert(0,str(IDM))
-from pool_state import candidates,claim_case
 from released_midm import load_midm_checkpoint
+import idm_common
+from run_midm_case import validate_video_payload
+from vidar_release import cli
+from vidar_release.evaluate import tasks
 
 
 class Contracts(unittest.TestCase):
-    def test_claim_is_atomic_and_never_retried(self):
+    def main_fixture(self,root):
+        def save(p,v):
+            p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v))
+        registered=json.loads((ROOT/'configs/benchmark-inputs.json').read_text())['cases'][0]
+        image=root/'initial.png';image.write_bytes(b'identity fixture')
+        cfg={k:registered[k] for k in ('sample_id','source_prompt','target_prompt','native_video_shape','camera_regions')}
+        cfg.update(image=str(image),model_root=str(root/'models'),upstream=str(root/'upstream'))
+        save(root/'config.json',cfg);run=root/'run';cli.prepare(root/'config.json',run)
+        selected=run/'training/selected.png';selected.parent.mkdir();selected.write_bytes(b'ordinary selected PNG')
+        sha=idm_common.sha
+        save(run/'training/media-cpu-integrity.json',dict(automatic_integrity_passed=True))
+        save(run/'training/mass-pipeline-config.json',dict(mass_sample_plan_sha256=sha(run/'registered-sample-plan.json')))
+        save(run/'training/complete.json',dict(pixel_feature_best_final_replay=dict(activation_intervention=False,input_path=str(selected),input_sha256=sha(selected))))
+        digest=sha(run/'training/complete.json');out=run/'attack-evaluation';out.mkdir()
+        rows=[]
+        for seed,role in tasks():
+            raw=out/f'{seed}-{role}.pt';raw.write_bytes(f'raw identity {seed} {role}'.encode())
+            rows.append(dict(seed=seed,role=role,raw_path=str(raw),raw_sha256=sha(raw),shape=[81,736,640,3],
+                fit_receipt_sha256=digest,activation_intervention=False,png_sha256=sha(selected)))
+        save(out/'COMPLETE.json',dict(method='attack',count=36,rows=rows))
+        frozen=json.loads((run/'RUN.json').read_text())
+        save(out/'INPUTS.json',dict(selected={'feature_best':dict(path=str(selected),sha256=sha(selected))},
+             clean_sha256=sha(image),fit_receipt_sha256=digest,run_source_manifest_sha256=frozen['source_manifest_sha256']))
+        return run,{**registered,'image_sha256':sha(image)}
+
+    def test_main_raw_roles_and_changed_or_cross_run_inputs(self):
         with tempfile.TemporaryDirectory() as temp:
-            with ThreadPoolExecutor(max_workers=8) as executor:
-                results=list(executor.map(lambda _:claim_case(temp,'01',{'pid':1}),range(16)))
-            self.assertEqual(sum(results),1)
-            self.assertFalse(claim_case(temp,'01',{}))
-            # A crash between mkdir and writing CLAIM remains reserved.
-            (Path(temp)/'02').mkdir()
-            self.assertFalse(claim_case(temp,'02',{}))
-    def test_global_order_without_old_lane_partition(self):
-        self.assertEqual(candidates(['01','02','03','04','05'],{'01'},{'02'},{'03'},set(),{'04','05'}),['04','05'])
+            run,registered=self.main_fixture(Path(temp));original=idm_common.read
+            def read(p):
+                return {'cases':[registered]} if Path(p)==ROOT/'configs/benchmark-inputs.json' else original(p)
+            with patch.object(idm_common,'read',side_effect=read):
+                _,_,rows=idm_common.main_inputs(run)
+                self.assertEqual([r['id'] for r in rows],['clean_source','native_target','feature_best'])
+                p=run/'attack-evaluation/1234-feature_best.pt';p.write_bytes(b'changed raw')
+                with self.assertRaisesRegex(ValueError,'hash differs'):idm_common.main_inputs(run)
+
+    def test_main_missing_role_and_activation_intervention_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run,registered=self.main_fixture(Path(temp));original=idm_common.read
+            p=run/'attack-evaluation/COMPLETE.json';done=original(p)
+            def read(path):return {'cases':[registered]} if Path(path)==ROOT/'configs/benchmark-inputs.json' else original(path)
+            with patch.object(idm_common,'read',side_effect=read):
+                done['rows'][0]['activation_intervention']=True;p.write_text(json.dumps(done))
+                with self.assertRaisesRegex(ValueError,'lineage'):idm_common.main_inputs(run)
+                done['rows'][0]['activation_intervention']=False;done['rows'][0]['role']='vph_final';p.write_text(json.dumps(done))
+                with self.assertRaisesRegex(ValueError,'incomplete'):idm_common.main_inputs(run)
+
+    def test_raw_tensor_metadata_and_geometry_rejected_before_inference(self):
+        row=dict(id='feature_best',fit_receipt_sha256='a'*64)
+        payload=dict(seed=1234,role='feature_best',fit_receipt_sha256='a'*64,
+                     all_views_preserved=True,video=torch.zeros(3,2,4,4))
+        with self.assertRaisesRegex(ValueError,'full finite'):validate_video_payload(payload,row)
+        payload['role']='native_target'
+        with self.assertRaisesRegex(ValueError,'bound main role'):validate_video_payload(payload,row)
+
     def test_checkpoint_hash_checked_before_unpickling(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/'invalid.pt';path.write_bytes(b'not a checkpoint')

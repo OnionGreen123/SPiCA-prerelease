@@ -10,10 +10,8 @@ import unittest
 from unittest.mock import patch
 
 from vidar_release import cli
-from vidar_release.budgets import select_budget
 from vidar_release.config import ROOT, checked_run, load_config, sha, positive_seconds
 from vidar_release.evaluate import frozen_inputs, tasks
-from vidar_baseline import launch
 
 
 class ContractTests(unittest.TestCase):
@@ -44,6 +42,11 @@ class ContractTests(unittest.TestCase):
         self.save(self.path, self.config)
         with self.assertRaises(ValueError): load_config(self.path)
 
+    def test_public_interface_only_exposes_main_protocol(self):
+        with self.assertRaises(SystemExit):cli.main(['baseline','--run','unused'])
+        self.assertEqual(len(tasks()),36)
+        self.assertEqual({role for seed,role in tasks()},{'clean_source','native_target','feature_best'})
+
     def test_tampered_input_and_plan_rejected(self):
         run = self.prepared()
         checked_run(run)
@@ -70,111 +73,14 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(args.wandb_mode, 'disabled')
         self.assertEqual(Path(registration.stage1_command(sys.executable, ROOT / 'src', run / 'registered-sample-plan.json', run)[1]).name, 'run_vidar_fresh_d0.py')
 
-    def test_budget_requires_own_complete_case_and_prompt_binding(self):
-        config = load_config(self.path)
-        row = dict(sample_id='fixture', paired_sample_id='fixture', baseline_wall_seconds=99,
-                   calibration_sha256='a'*64, input_binding={key:config[key] for key in ('source_prompt','target_prompt','native_video_shape')})
-        row['input_binding']['image_sha256'] = sha(self.image)
-        manifest = dict(schema='vidar_release_calibrated_caps_v1', old_trials_permanently_excluded=True,
-                        calibration_sha256='a'*64, budgets=[row])
-        path = self.root / 'budgets.json'; self.save(path, manifest)
-        self.assertEqual(select_budget(path,config)['baseline_wall_seconds'],99)
-        with self.assertRaises(ValueError): select_budget(path,{**config,'sample_id':'pending'})
-        with self.assertRaises(ValueError): select_budget(path,{**config,'target_prompt':'different'})
-        with self.assertRaises(ValueError): positive_seconds(True)
 
-    def fit_fixture(self, updates=1):
-        run = self.prepared()
-        plan = json.loads((run / 'registered-sample-plan.json').read_text())
-        self.save(run / 'baseline-plan.json', plan)
-        png = run / 'baseline' / 'selected.png'; png.parent.mkdir(); png.write_bytes(b'PNG identity')
-        selected = {name:dict(path=str(png),sha256=sha(png)) for name in ('target_mse_best','target_source_ratio_best')}
-        receipt = dict(status='fit_complete', updates=updates, plan_sha256=sha(run/'baseline-plan.json'), selected=selected)
-        self.save(run/'baseline/FIT_COMPLETE.json',receipt)
-        return run, plan, receipt
 
-    def test_evaluation_rejects_zero_update_fit(self):
-        run, _, _ = self.fit_fixture(0)
-        with self.assertRaises(ValueError): frozen_inputs(run, 'baseline')
 
-    def test_evaluation_rejects_copied_plan_even_with_matching_fit_hash(self):
-        run, plan, receipt = self.fit_fixture()
-        frozen_inputs(run,'baseline')
-        plan['target_prompt'] = 'foreign target'; self.save(run/'baseline-plan.json',plan)
-        receipt['plan_sha256'] = sha(run/'baseline-plan.json'); self.save(run/'baseline/FIT_COMPLETE.json',receipt)
-        with self.assertRaises(ValueError): frozen_inputs(run,'baseline')
 
-    def test_evaluation_rejects_changed_png(self):
-        run, _, _ = self.fit_fixture()
-        (run/'baseline/selected.png').write_bytes(b'changed')
-        with self.assertRaises(ValueError): frozen_inputs(run,'baseline')
 
-    def test_heldout_roles_never_include_other_training_seeds(self):
-        self.assertEqual(len(tasks('baseline')),37)
-        self.assertEqual(len(tasks('attack')),36)
-        self.assertFalse({2234,3234} & {seed for seed,role in tasks('baseline')})
-        self.assertEqual([seed for seed,role in tasks('baseline') if role=='target_source_ratio_best'],[1234])
 
-    def test_termination_forwards_to_worker_group_and_closes_reservation(self):
-        plan = self.root/'plan.json'; output=self.root/'fit'
-        self.save(plan,dict(sample_id='fixture',budget={'paired_sample_id':'fixture','baseline_wall_seconds':30,'calibration_sha256':'a'*64}))
-        class Child:
-            pid = 12345
-            returncode = None
-            calls = 0
-            def wait(self, timeout=None):
-                self.calls += 1
-                if self.calls == 1: raise KeyboardInterrupt()
-                self.returncode = -15
-                return -15
-        with patch.object(sys,'argv',['launch','--plan',str(plan),'--output',str(output)]), patch.object(signal,'signal') as handler, patch.object(launch.subprocess,'Popen',return_value=Child()) as popen, patch.object(launch.os,'killpg',create=True) as kill, patch.dict(os.environ,{'VIDAR_GPU_LOCK_FDS':'7,8'}):
-            with self.assertRaises(KeyboardInterrupt): launch.main()
-        self.assertEqual(popen.call_args.kwargs['pass_fds'],(7,8))
-        kill.assert_called_once_with(12345, signal.SIGTERM)
-        self.assertEqual(handler.call_args.args[0],signal.SIGTERM)
-        ledger=json.loads((output/'RESERVATIONS.json').read_text())
-        self.assertEqual(ledger['attempts'][0]['exit_code'],-15)
-        self.assertIn('finished_epoch',ledger['attempts'][0])
 
-    def test_post_spawn_receipt_interruption_still_reaps_and_closes(self):
-        plan=self.root/'plan.json'; output=self.root/'fit'
-        self.save(plan,dict(sample_id='fixture',budget={'paired_sample_id':'fixture','baseline_wall_seconds':30,'calibration_sha256':'a'*64}))
-        class Child:
-            pid=23456
-            returncode=None
-            waits=[]
-            def wait(self,timeout=None):
-                self.waits.append(timeout); self.returncode=-15; return -15
-        child=Child(); original=launch.write; injected=[]
-        def interrupt_after_spawn(path,value):
-            if value.get('pid') and not injected:
-                injected.append(True); raise KeyboardInterrupt()
-            return original(path,value)
-        with patch.object(sys,'argv',['launch','--plan',str(plan),'--output',str(output)]), patch.object(signal,'signal'), patch.object(launch.subprocess,'Popen',return_value=child), patch.object(launch.os,'killpg',create=True) as kill, patch.object(launch,'write',side_effect=interrupt_after_spawn):
-            with self.assertRaises(KeyboardInterrupt): launch.main()
-        self.assertEqual(child.waits,[15])
-        kill.assert_called_once_with(23456,signal.SIGTERM)
-        ledger=json.loads((output/'RESERVATIONS.json').read_text())
-        self.assertEqual(ledger['attempts'][0]['exit_code'],-15)
-        self.assertIn('finished_epoch',ledger['attempts'][0])
 
-    def test_inner_shutdown_escalates_and_has_bounded_reaping(self):
-        plan=self.root/'plan.json'; output=self.root/'fit'
-        self.save(plan,dict(sample_id='fixture',budget={'paired_sample_id':'fixture','baseline_wall_seconds':30,'calibration_sha256':'a'*64}))
-        class Child:
-            pid=34567
-            returncode=None
-            waits=[]
-            def wait(self,timeout=None):
-                self.waits.append(timeout)
-                if len(self.waits)==1: raise KeyboardInterrupt()
-                if len(self.waits)==2: raise launch.subprocess.TimeoutExpired('fixture',timeout)
-                self.returncode=-9; return -9
-        child=Child()
-        with patch.object(sys,'argv',['launch','--plan',str(plan),'--output',str(output)]), patch.object(signal,'signal'), patch.object(signal,'SIGKILL',9,create=True), patch.object(launch.subprocess,'Popen',return_value=child), patch.object(launch.os,'killpg',create=True) as kill:
-            with self.assertRaises(KeyboardInterrupt): launch.main()
-        self.assertEqual(child.waits[1:],[15,10])
-        self.assertEqual([c.args[1] for c in kill.call_args_list],[signal.SIGTERM,9])
 
     def test_outer_shutdown_outlasts_nested_cleanup_and_records_failure(self):
         class Child:
@@ -187,9 +93,9 @@ class ContractTests(unittest.TestCase):
                 self.returncode=-15; return -15
         child=Child()
         with patch.object(signal,'signal'), patch.object(cli.subprocess,'Popen',return_value=child), patch.object(cli.os,'killpg',create=True):
-            with self.assertRaises(KeyboardInterrupt): cli.phase(['fixture'],self.root,'baseline',{},2)
+            with self.assertRaises(KeyboardInterrupt): cli.phase(['fixture'],self.root,'attack',{},2)
         self.assertEqual(child.waits,[None,45])
         self.assertGreater(child.waits[-1],15+10)
-        receipt=json.loads((self.root/'baseline.phase.json').read_text())
+        receipt=json.loads((self.root/'attack.phase.json').read_text())
         self.assertTrue(receipt['interrupted'])
         self.assertEqual(receipt['exit_code'],-15)

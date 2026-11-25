@@ -1,9 +1,9 @@
 {
   "seed": 1234,
-  "required_update": 400,
   "roles": [
     "clean_source",
-    "vph_final"
+    "native_target",
+    "feature_best"
   ],
   "midm_checkpoint_sha256": "7653187f74d1f2f80f75c1d5eb60775efd2ca7f4fdb87f8953853158b9005c53",
   "idm_model_sha256": "77f19c9b2ed18cc52e90d58b5e49b7d00fd52d234a38dc36da4be5182c734b8c",
@@ -20,5 +20,6 @@
     "historical_helper_sha256": "bb7c3ad7a1af4de1e95cb13414e3b0f89d0d995d26502bae33708109355eba68"
   },
   "source_runtime_manifest_sha256": "d9e80ec19bcd7428ef6c28ab7cd2971fb068a8fd9f0dfe595001ecce37a589ec",
-  "historical_crlf_idm_model_sha256": "8cf67291aac67860003eba323f18f464d9568316dc824d808693dbe4994477a4"
+  "historical_crlf_idm_model_sha256": "8cf67291aac67860003eba323f18f464d9568316dc824d808693dbe4994477a4",
+  "input": "Hash-bound raw float videos from main ViDAR evaluation; no MP4 decode"
 }
