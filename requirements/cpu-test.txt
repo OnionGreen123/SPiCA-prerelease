@@ -1,5 +1,5 @@
 # Small CPU contract fixtures only. Native execution has separate protocol pins.
-# Install torch==2.8.0 from https://download.pytorch.org/whl/cpu first.
+# Install torch==2.8.0 and torchvision==0.23.0 from https://download.pytorch.org/whl/cpu first.
 numpy==1.26.4
 Pillow==11.3.0
 imageio==2.37.0

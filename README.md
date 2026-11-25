@@ -31,7 +31,7 @@ python tools/test_experiments.py
 python tools/check_release.py
 ```
 
-CPU tests require torch, NumPy, Pillow, imageio and einops, with no model downloads,
+CPU tests require torch, matching torchvision, NumPy, Pillow, imageio and einops, with no model downloads,
 server connections or CUDA allocations. Do not use Python `-O`: scientific assertions
 are part of the admission checks. Source changes invalidate the release seal.
 

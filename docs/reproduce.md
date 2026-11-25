@@ -33,7 +33,7 @@ Model revisions and all six video-weight hashes are in `provenance/models.json`.
 
 ## CPU checks
 
-An environment with PyTorch, NumPy, Pillow, imageio and einops can run the core tests without model assets:
+An environment with PyTorch, matching TorchVision, NumPy, Pillow, imageio and einops can run the core tests without model assets. The complete CPU installation commands are in [CONTRIBUTING.md](../CONTRIBUTING.md):
 
 ```bash
 python tools/test_cpu.py

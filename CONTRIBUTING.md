@@ -13,7 +13,7 @@ protocol-specific dependency pins; these commands are for CPU contract tests.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements/cpu-test.txt
 python -m pip install --no-deps --no-build-isolation -e .
 python tools/test_cpu.py

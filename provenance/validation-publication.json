@@ -1,6 +1,6 @@
 {
   "schema": "spica_publication_validation_v1",
-  "validated_utc": "2026-11-25T07:01:58.571241+00:00",
+  "validated_utc": "2026-11-25T07:04:41.118202+00:00",
   "candidate": "0.2.0rc2",
   "source_base": {
     "repository": "https://github.com/OnionGreen123/WM_attack",
@@ -67,5 +67,9 @@
   },
   "gpu_experiments_started": 0,
   "model_or_benchmark_downloads": 0,
-  "interpretation": "CPU/source/installation checks only. No new native GPU parity, full paper coverage, or behavioral-success claim."
+  "interpretation": "CPU/source/installation checks only. No new native GPU parity, full paper coverage, or behavioral-success claim.",
+  "ci_first_clean_environment": {
+    "run_url": "https://github.com/OnionGreen123/SPiCA-prerelease/actions/runs/45565028984",
+    "result": "Detected missing torchvision declaration; corrected package metadata, CPU instructions and CI to install torch 2.8.0 + torchvision 0.23.0 together. Follow-up CI is the authority for the committed head."
+  }
 }

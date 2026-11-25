@@ -10,7 +10,7 @@ description = "ViDAR and ForgeWM input attacks, Stage1 ablation, and frozen-inpu
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
-dependencies = ["torch>=2.4", "numpy>=1.26", "Pillow", "imageio[ffmpeg]", "einops"]
+dependencies = ["torch>=2.4", "torchvision>=0.19", "numpy>=1.26", "Pillow", "imageio[ffmpeg]", "einops"]
 
 [project.urls]
 Repository = "https://github.com/OnionGreen123/SPiCA-prerelease"

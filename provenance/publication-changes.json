@@ -10,7 +10,7 @@
     {
       "path": ".github/workflows/cpu.yml",
       "before_sha256": null,
-      "after_sha256": "fa695c3241a34360c48957f3beee1c3310a63598cf27aade8bbac99d2604e5d5"
+      "after_sha256": "26932febe55d2699b7e4be2023c7c0279a548e11086b62648096a737592723ee"
     },
     {
       "path": "CITATION.cff",
@@ -20,7 +20,7 @@
     {
       "path": "CONTRIBUTING.md",
       "before_sha256": null,
-      "after_sha256": "8cce6739db6dee71d811964287272a0c1ce7f8fe5d8a3b7d029558191624d6f0"
+      "after_sha256": "317310355732e5594e7e756c68569c9e2d0f5753a7a9a724ea3e6b980407c86d"
     },
     {
       "path": "LICENSE",
@@ -35,7 +35,7 @@
     {
       "path": "README.md",
       "before_sha256": "2a7f69842ebc03af2376886cc425ccea26490fc520f1bf6984062e54b3f1f21f",
-      "after_sha256": "632233d67b9e1d523b9161fc128cae08646e75ddc0548d6c6997ae232e35b750"
+      "after_sha256": "4354033de7523ebb36df5d31dafe933f0aca9185de3bc0fc39fc283fdf9e70b6"
     },
     {
       "path": "SECURITY.md",
@@ -70,7 +70,7 @@
     {
       "path": "docs/reproduce.md",
       "before_sha256": "7b81ac0a06b7cdc9fdd1c03ca6d2c162ff04fedced93095a52654fa8c049a112",
-      "after_sha256": "16050682e71cbef6d30a46cc0520989a9fe853d8b06aec19244a7356c9d41c3f"
+      "after_sha256": "c8a796ffab7ce71425e8054503d234252227f8f10022921e3f08e3c39180f60c"
     },
     {
       "path": "experiments/ablation/launch.py",
@@ -100,12 +100,12 @@
     {
       "path": "pyproject.toml",
       "before_sha256": "bb0f0fcd506aa7d34ddb4ed457e80463f37b0d6e3d16106db798a002f7db7720",
-      "after_sha256": "a9802f12e2e5982cae86067d3978d3681d843aba816848264af7cbda51dc7547"
+      "after_sha256": "895a65d4d7f2bb758e4c313044f111184924c5db5bb2fa1962e201cbf30971fd"
     },
     {
       "path": "requirements/cpu-test.txt",
       "before_sha256": null,
-      "after_sha256": "02f534ab164dd27aca5f5b2c3647e6d178c87b327e2c9c0e9e3918dcec94392e"
+      "after_sha256": "0b5ec9f4b5219a0a3436cde8c101f1b438f83591d385e213bb1bd22a2d653e90"
     },
     {
       "path": "src/vidar_release/processes.py",
