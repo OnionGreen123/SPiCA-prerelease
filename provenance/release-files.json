@@ -787,7 +787,7 @@
     "tests/baseline/test_resume.py": "0e055cddfa2e2b13d8a95ed52c9e7c74e48d56b7a47e03db76e7bffff275e06c",
     "tests/experiments/test_ablation_contract.py": "e0e10eb4e9fca03c050f2dbcd122c6219bd999bae914ac4f0389ba93c3befccf",
     "tests/experiments/test_forge_contract.py": "787a8633188f54c893173a9c688c7521995ac86805c5f93732c5b3a9f9dce375",
-    "tests/experiments/test_idm_contract.py": "56a42320741dc8863f43ae85a5000463409f91fb07eb8d2d702cb4581b9cefdd",
+    "tests/experiments/test_idm_contract.py": "54ed56552bad16b75ac9e5e8790bc6b69b50473bfa1303e47805312f8ff21f38",
     "tests/experiments/test_robustness_contract.py": "4f83283225e04f2c15399f3bda3ad5c1235b6345393fcc6c3928f1a36f29230c",
     "tests/experiments/test_vph_contract.py": "431e03705dd98cb644a0d72e56669e1790a865b99149dd5a07aa9092de1d8e50",
     "tests/release/test_contract.py": "1f1bdcd8937be7883c16bb47f2ae9bb95777b4f71c469b000d91feedbf363ebb",

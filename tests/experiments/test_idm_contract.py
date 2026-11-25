@@ -42,7 +42,8 @@ class Contracts(unittest.TestCase):
             before=torch.serialization.get_safe_globals().copy()
             loaded=load_midm_checkpoint(path,expected_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
             torch.testing.assert_close(loaded['model_state_dict']['weight'],torch.ones(2))
-            self.assertEqual(torch.serialization.get_safe_globals(),before)
+            # The registry is set-backed; only membership is part of this contract.
+            self.assertCountEqual(torch.serialization.get_safe_globals(),before)
     def test_native_reset_numeric_tolerance(self):
         tree=ast.parse((IDM/'native_record.py').read_text(encoding='utf-8'))
         node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='numeric_compare')
