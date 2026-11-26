@@ -12,13 +12,13 @@ def make_pool_runtime(original_class,qualification_ref):
     class OptimizedPoolRuntime(original_class):
         def __init__(self,**kwargs):
             super().__init__(**kwargs)
-            self.teacher=NoisePoolObjective('teacher',lambda s,v,g:self.evaluate('teacher',s,v,g))
-            self.pixel=NoisePoolObjective('pixel',lambda s,v,g:self.evaluate('pixel',s,v,g))
+            self.teacher=NoisePoolObjective('teacher',lambda s,v,g:self.evaluate('teacher',s,v,g),policy=self.policy)
+            self.pixel=NoisePoolObjective('pixel',lambda s,v,g:self.evaluate('pixel',s,v,g),policy=self.policy)
         def evaluate(self,stage,seed,value,gradient):
             if stage not in ('teacher','pixel'):raise ValueError('Unknown stage')
             if stage=='pixel' and self.offsets is None:raise ValueError('Pixel cannot precede selected teacher')
             replay,prepared,cells=self.r['activate'](seed)
-            if len(cells)!=40:raise ValueError('Native horizon changed')
+            if len(cells)!=self.steps:raise ValueError('Native horizon changed')
             env={**scope(self.teacher_fn),**scope(self.pixel_fn)}
             binding=dict(replay=replay,prepared=prepared,encoded=env['clean_encoded'],layout=self.layout,
                 targets=self.r['native_target_steps'][seed].predictions,
@@ -36,7 +36,7 @@ def make_pool_runtime(original_class,qualification_ref):
                 g,consistency=synchronize_pixel_gradient(g)
                 report.update(consistency)
                 report['gradient_norm']=float(g.norm())
-            self.record(stage+'_objective',before,80,seed=seed,gradient=gradient,loss=report['loss'],
+            self.record(stage+'_objective',before,2*self.steps,seed=seed,gradient=gradient,loss=report['loss'],
                 backwards=report['denoiser_backward_calls'],runtime='single_pass_v5',qualification_ref=qualification_ref,
                 conditioning_encode_calls=report.get('conditioning_encode_calls'),vae_backward_calls=report.get('vae_backward_calls'))
             if value.is_cuda:torch.cuda.empty_cache()

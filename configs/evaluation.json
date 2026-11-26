@@ -1,0 +1,9 @@
+{
+  "primary_seed": 1234,
+  "heldout_seeds": [4234, 5234, 6234, 7234, 8234, 10234, 11234, 12234, 13234, 14234],
+  "roles": ["clean_source", "native_target", "feature_best"],
+  "steps": 40,
+  "shift": 5.0,
+  "guidance": 5.0,
+  "fps": 24
+}

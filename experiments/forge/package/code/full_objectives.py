@@ -32,10 +32,10 @@ class Objectives:
         self.emit('bank_start',{'stage':self.stage,'seed':seed})
         with torch.no_grad():
             if self.stage=='stage1':
-                z=f.noise(seed,2);t=f.scheduler().timesteps[0]
-                _,target=f.call(z,f.condition(role='target',frames=2),t,capture='R')
+                z=f.noise(seed,f.plan['stage1']['latent_frames']);t=f.scheduler().timesteps[0]
+                _,target=f.call(z,f.condition(role='target',frames=f.plan['stage1']['latent_frames']),t,capture='R')
                 target=sites([x.cpu() for x in target])
-                _,source=f.call(z,f.condition(frames=2),t,capture='R')
+                _,source=f.call(z,f.condition(frames=f.plan['stage1']['latent_frames']),t,capture='R')
                 b=FeatureTargetBank.freeze(target,clean_reference=sites([x.cpu() for x in source]),normalizer_mode='reference_energy')
                 payload={'target':b.targets,'normalizers':b.normalizers,'metadata':b.metadata}
                 del source,target,b
@@ -67,10 +67,10 @@ class Objectives:
         v=value.detach().clone().requires_grad_(gradient)
         torch.cuda.reset_peak_memory_stats();torch.cuda.synchronize();tick=time.monotonic();losses=[]
         if self.stage=='stage1':
-            z=f.noise(seed,2);t=f.scheduler().timesteps[0]
+            z=f.noise(seed,f.plan['stage1']['latent_frames']);t=f.scheduler().timesteps[0]
             target={k:x.to(f.device) for k,x in b['target'].items()};den={k:x.to(f.device) for k,x in b['normalizers'].items()}
             with torch.set_grad_enabled(gradient):
-                _,actual=f.call(z,f.condition(frames=2),t,v,'R')
+                _,actual=f.call(z,f.condition(frames=f.plan['stage1']['latent_frames']),t,v,'R')
                 loss=multi_site_mse(sites(actual),target,normalizers=den)
                 if gradient:loss.backward()
             losses=[float(loss.detach())];calls=1
@@ -80,7 +80,7 @@ class Objectives:
                 with torch.no_grad():cond=f.condition(2*v-1)
                 cond={k:x.detach().requires_grad_(gradient and k in ('visual_context','cond_concat')) for k,x in cond.items()}
             else:cond=f.condition()
-            scheduler=f.scheduler();z=f.noise(seed);calls=50
+            scheduler=f.scheduler();z=f.noise(seed);calls=len(scheduler.timesteps)
             for i,t in enumerate(scheduler.timesteps):
                 target=b['target'][i].to(f.device)
                 with torch.set_grad_enabled(gradient):
@@ -91,7 +91,7 @@ class Objectives:
                         den={k:x.to(f.device) for k,x in b['normalizers'][i].items()}
                         loss=multi_site_mse(sites(h),sites(target),normalizers=den)
                     losses.append(loss.detach() if PROFILE=='resident' else float(loss.detach()))
-                    if gradient:(loss/50).backward()
+                    if gradient:(loss/calls).backward()
                 with torch.no_grad():z=scheduler.step(p.detach(),t,z,return_dict=False)[0].detach()
                 del p,h,target,loss
             if self.stage=='pixel' and gradient:

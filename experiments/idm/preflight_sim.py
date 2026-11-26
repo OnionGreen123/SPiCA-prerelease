@@ -27,8 +27,7 @@ def main():
             if actual!=pin: errors.append(f'{name}: expected {pin}, got {actual}')
         except importlib.metadata.PackageNotFoundError: pass  # already collected above
     os.chdir(plan['sim_runtime']);sys.path.insert(0,plan['sim_runtime'])
-    data=Benchmark(plan['benchmark']['root'],plan['benchmark']['manifest_sha256'])
-    families=sorted({read(data.file(row['idm_recipe']))['cases'][0]['family'] for row in data.tables['vidar'].values()})
+    families=sorted({row['family'] for row in read(plan['recipe'])['cases']})
     for name in families:
         try: importlib.import_module('envs.'+name)
         except Exception as exc: errors.append(f'envs.{name}: {type(exc).__name__}: {exc}')

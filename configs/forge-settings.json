@@ -1,0 +1,68 @@
+{
+  "stage1": {
+    "updates": 300,
+    "lr": 0.01,
+    "frames": 5,
+    "selection_every": 10,
+    "checkpoint_every": 60
+  },
+  "native": {
+    "steps": 50,
+    "shift": 5.0
+  },
+  "noise_pool": {
+    "training_seeds": [
+      1234,
+      2234,
+      3234
+    ],
+    "selection_seeds": [
+      1234,
+      2234,
+      3234
+    ],
+    "primary_media_seed": 1234,
+    "schedule_seed": 20261016
+  },
+  "teacher": {
+    "lr": 0.003,
+    "accept_below": 0.05,
+    "window": 30,
+    "quiet_windows": 2,
+    "relative_tolerance": 0.1,
+    "absolute_tolerance": 0.001,
+    "safety_update_cap": null
+  },
+  "pixel": {
+    "lr": 0.001,
+    "accept_below": 0.3,
+    "window": 100,
+    "quiet_windows": 3,
+    "relative_tolerance": 0.01,
+    "absolute_tolerance": 0.01,
+    "safety_update_cap": 5000
+  },
+  "optimizer": {
+    "name": "adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0,
+    "clip": 10
+  },
+  "fit": {
+    "validation_interval": 10,
+    "first_plateau_stop": true,
+    "checkpoint_interval": 12,
+    "video_interval": 30,
+    "best_drop_delta": 0.01
+  },
+  "additional_heldout_seeds": [],
+  "additional_heldout_roles": [
+    "source",
+    "target",
+    "pixel"
+  ]
+}

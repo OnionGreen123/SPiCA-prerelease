@@ -52,9 +52,9 @@ def validate_args(a,p):
                     a.efficiency_streamed_score_profile])
     for k,v in p['native_settings'].items():assert getattr(a,k)==v
 
-def validate_banks(banks):
-    assert sorted(banks)==list(range(40))
-    assert sum(len(b.targets) for b in banks.values())==2400
+def validate_banks(banks,expected_calls=40):
+    assert sorted(banks)==list(range(expected_calls))
+    assert sum(len(b.targets) for b in banks.values())==expected_calls*60
     for b in banks.values():
         assert len(b.targets)==60
         assert b.targets.keys()==b.normalizers.keys()

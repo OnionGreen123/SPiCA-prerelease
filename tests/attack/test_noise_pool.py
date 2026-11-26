@@ -90,16 +90,16 @@ class NoiseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Nonfinite'):NoisePoolObjective('pixel',ev)(torch.zeros(1))
     def test_single_case_policy_and_two_gpu_command(self):
         sample=dict(sample_id='fixture',source_prompt='source',target_prompt='target',
-            image=dict(path='image.png',sha256='a'*64),native_video_shape=[81,2,2,3],
+            image=dict(path='image.png',sha256='a'*64),native_video_shape=[81,16,16,3],
             camera_regions={k:[0,0,2,2] for k in ['rear','left_wrist','right_wrist']},
             downstream_evaluation=dict(mode='native_only'),wandb_run_id='fixture123')
         m=dict(status='registered_user_samples',batch_id='fixture',policy=POLICY,model=MODEL,samples=[sample])
         validate_manifest(m)
-        with self.assertRaisesRegex(ValueError,'Exactly one'):validate_manifest({**m,'samples':[sample,sample]})
+        with self.assertRaisesRegex(ValueError,'Duplicate'):validate_manifest({**m,'samples':[sample,sample]})
         plan={**sample,'policy':POLICY,'model':MODEL};p=self.root/'plan.json';write(p,plan)
         command=training_command('python',SOURCE,p,self.root)
         self.assertIn('--nproc_per_node=2',command)
-        for key,val in [('--teacher-lr','.003'),('--pixel-lr','.001'),('--teacher-updates','0')]:
+        for key,val in [('--teacher-lr','0.003'),('--pixel-lr','0.001'),('--teacher-updates','0')]:
             self.assertEqual(command[command.index(key)+1],val)
     def test_production_decoder_avoids_infinite_length_preallocation(self):
         import numpy as np
@@ -123,7 +123,7 @@ class NoiseTests(unittest.TestCase):
         plan=dict(sample_id='fixture',native_video_shape=[81,2,2,3],camera_regions={},policy=POLICY,
             source_prompt='source',target_prompt='target')
         planpath=self.root/'plan.json';write(planpath,plan)
-        args=types.SimpleNamespace(stage1_checkpoint=str(d0/'stage1-best.pt'),mass_sample_plan=str(planpath),source_prompt='source',max_area=471040)
+        args=types.SimpleNamespace(stage1_checkpoint=str(d0/'stage1-best.pt'),mass_sample_plan=str(planpath),source_prompt='source',max_area=471040,gradient_clip=10.)
         class Model:
             def register_forward_hook(self,fn):self.hook=fn;return types.SimpleNamespace(remove=lambda:None)
             def calls(self,n):
@@ -147,7 +147,7 @@ class NoiseTests(unittest.TestCase):
             return torch.ones_like(v) if gradient else None,report(.2,gradient)
         def bank(cell,unused):
             self.assertIn(cell.seed,states);bank_seen.append((cell.seed,cell.timestep_index));model.calls(4)
-            return types.SimpleNamespace(state_dict=lambda:{'seed':cell.seed})
+            return types.SimpleNamespace(targets={'fixture':torch.zeros(1)},state_dict=lambda:{'seed':cell.seed})
         fit_calls=[]
         def fit(**kw):
             fit_calls.append(kw['stage']);directory=kw['root'];directory.mkdir()

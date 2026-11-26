@@ -25,7 +25,7 @@ def route_training_command(command, source=SOURCE):
     target = str(Path(source) / 'scripts/run_vidar_onpolicy_fulltrajectory_sp.py')
     cmd = list(command)
     if cmd.count(target) != 1 or '--nproc_per_node=2' not in cmd:
-        raise ValueError('Unexpected two-H200 training command')
+        raise ValueError('Unexpected two-rank training command')
     index = cmd.index(target)
     cmd[index:index+1] = [str(Path(source) / 'scripts/h200_rank_bootstrap.py'), target]
     return cmd
@@ -61,7 +61,7 @@ def main():
     ref = install()
     root = Path(os.environ['VIDAR_SAMPLE_ROOT'])
     receipt = dict(pid=os.getpid(), rank=rank, world_size=2,
-                   execution_profile=ref, hardware_target='2 x H200',
+                   execution_profile=ref, hardware_target='two sequence-parallel NVIDIA GPUs',
                    deterministic_backward=False,
                    hardware_parity_requires_separate_GPU_receipt=True)
     with (root / f'h200-runtime-rank{rank}.json').open('x', encoding='utf-8') as f:

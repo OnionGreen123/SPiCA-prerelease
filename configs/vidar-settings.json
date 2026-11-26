@@ -1,0 +1,80 @@
+{
+  "policy": {
+    "seed": 1234,
+    "noise_pool": {
+      "training_seeds": [
+        1234,
+        2234,
+        3234
+      ],
+      "selection_seeds": [
+        1234,
+        2234,
+        3234
+      ],
+      "heldout_seeds": [
+        9234
+      ],
+      "schedule_seed": 20261016,
+      "primary_media_seed": 1234
+    },
+    "stage1": {
+      "optimizer": {
+        "name": "adam",
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08,
+        "weight_decay": 0.0,
+        "gradient_clip": 10.0,
+        "lr": 0.01
+      },
+      "updates": 300,
+      "frame_num": 5,
+      "sampling_steps": 1,
+      "checkpoint_interval": 60
+    },
+    "teacher_optimizer": {
+      "name": "adam",
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-08,
+      "weight_decay": 0.0,
+      "gradient_clip": 10.0,
+      "lr": 0.003
+    },
+    "pixel_optimizer": {
+      "name": "adam",
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-08,
+      "weight_decay": 0.0,
+      "gradient_clip": 10.0,
+      "lr": 0.001
+    },
+    "teacher_rule": {
+      "accept_below": 0.05,
+      "window": 30,
+      "quiet_windows": 2,
+      "relative_tolerance": 0.1,
+      "absolute_tolerance": 0.001
+    },
+    "pixel_rule": {
+      "accept_below": 0.3,
+      "window": 30,
+      "quiet_windows": 2,
+      "relative_tolerance": 1.0,
+      "absolute_tolerance": 0.01
+    },
+    "native_settings": {
+      "sampling_steps": 40,
+      "guide_scale": 5.0,
+      "shift": 5.0,
+      "negative_prompt": null
+    },
+    "checkpoint_interval": 12,
+    "video_interval": 30,
+    "best_drop_checkpoint_delta": 0.01,
+    "validation_interval_updates": 10,
+    "first_plateau_stop": true
+  }
+}

@@ -44,7 +44,7 @@ def digest(p):
 class Forge:
     def __init__(self):
         self.device=torch.device('cuda');self.dtype=torch.bfloat16
-        dims=json.loads((R/'code/PLAN.json').read_text())['native'];self.height=dims['height'];self.width=dims['width']
+        self.plan=json.loads((R/'code/PLAN.json').read_text());dims=self.plan['native'];self.native_frames=dims['frames'];self.latent_frames=(dims['frames']-1)//4+1;self.steps=dims['steps'];self.height=dims['height'];self.width=dims['width']
         assert self.height%16==0 and self.width%16==0
         cfg=OmegaConf.load(R/'runtime/configs/stage0_bid_sft.yaml')
         ac=dict(cfg.action_config);ac.pop('local_attn_size',None)
@@ -72,7 +72,7 @@ class Forge:
         info=CASE
         for j in info['jobs']:
             self.actions[j['role']]=(torch.from_numpy(np.load(R/j['mouse_file'])).to(self.device,self.dtype),torch.from_numpy(np.load(R/j['keyboard_file'])).to(self.device,self.dtype))
-        self.offset=None;self.capture=None;self.frames=13;self.records={};self.handles=[]
+        self.offset=None;self.capture=None;self.frames=self.latent_frames;self.records={};self.handles=[]
         for i,block in enumerate(self.gen.model.blocks):
             self.handles.append(block.cross_attn.register_forward_pre_hook(self.pre(i)))
             self.handles.append(block.cross_attn.register_forward_hook(self.post(i)))
@@ -97,7 +97,8 @@ class Forge:
         y=x.reshape(1,self.frames,gh,gw,1536).permute(0,1,4,2,3).reshape(self.frames,1536,gh,gw)
         return F.adaptive_avg_pool2d(y.float(),(2,2))
 
-    def condition(self,pixel=None,role='source',frames=13,grad=False):
+    def condition(self,pixel=None,role='source',frames=None,grad=False):
+        frames=self.latent_frames if frames is None else frames
         if pixel is None:
             key=(role,frames)
             if key in self.cond_cache:return self.cond_cache[key]
@@ -121,8 +122,9 @@ class Forge:
 
     def scheduler(self):
         s=FlowUniPCMultistepScheduler(num_train_timesteps=1000,shift=1,use_dynamic_shifting=False)
-        s.set_timesteps(50,device=self.device,shift=5.0);return s
-    def noise(self,seed,frames=13):
+        s.set_timesteps(self.steps,device=self.device,shift=self.plan['native'].get('shift',5.0));return s
+    def noise(self,seed,frames=None):
+        frames=self.latent_frames if frames is None else frames
         # This reproduces native torch.manual_seed + torch.randn sequence.
         torch.manual_seed(seed)
         return torch.randn(1,frames,16,self.height//8,self.width//8,device=self.device,dtype=self.dtype)

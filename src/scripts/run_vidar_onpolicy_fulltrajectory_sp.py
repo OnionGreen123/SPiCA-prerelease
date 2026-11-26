@@ -87,6 +87,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sampler-seed", type=int, default=20261002)
     parser.add_argument("--frame-num", type=int, default=9)
     parser.add_argument("--sampling-steps", type=int, default=40)
+    parser.add_argument("--fps", type=float, default=24)
     parser.add_argument("--max-area", type=int, default=640 * 736)
     parser.add_argument("--shift", type=float, default=5.0)
     parser.add_argument("--guide-scale", type=float, default=5.0)
@@ -421,6 +422,7 @@ def main() -> None:
     from wan.textimage2video import WanTI2V
 
     config = WAN_CONFIGS["ti2v-5B"]
+    config.sample_fps = args.fps
     if config.num_heads % world_size:
         raise ValueError(
             f"num_heads={config.num_heads} is not divisible by world_size={world_size}"
@@ -458,8 +460,8 @@ def main() -> None:
     target_prepared = {}
     registered_seeds = tuple(dict.fromkeys([*args.train_seeds, evaluation_seed]))
     if args.mass_sample_plan:
-        from vidar_attack.noise_pool import NOISE_POLICY
-        registered_seeds=tuple(dict.fromkeys(NOISE_POLICY['training_seeds']+NOISE_POLICY['selection_seeds']+NOISE_POLICY['heldout_seeds']))
+        NOISE_POLICY=json.loads(Path(args.mass_sample_plan).read_text())['policy']['noise_pool']
+        registered_seeds=tuple(dict.fromkeys([evaluation_seed]+NOISE_POLICY['training_seeds']+NOISE_POLICY['selection_seeds']+NOISE_POLICY['heldout_seeds']))
     noise_residency=None
     if args.mass_sample_plan:
         from vidar_attack.noise_residency import SingleNoiseResidency,require_cpu
@@ -481,7 +483,7 @@ def main() -> None:
             raise RuntimeError(f"Paired noise mismatch for seed {seed}")
         if noise_residency is not None:
             noise_residency.add(seed,dict(source=source_prepared[seed],target=target_prepared[seed]))
-    if noise_residency is not None:noise_residency.activate(1234)
+    if noise_residency is not None:noise_residency.activate(evaluation_seed)
 
     controls_state = torch.load(
         args.controls_checkpoint, map_location="cpu", weights_only=False
@@ -598,12 +600,12 @@ def main() -> None:
             'production_defaults_changed':False})
     if args.mass_sample_plan:
         run_config.update(noise_pool=NOISE_POLICY,train_seeds=NOISE_POLICY['training_seeds'],
-            heldout_seed=9234,evaluation_seed=1234,paired_fixed_noise=False,
+            heldout_seeds=NOISE_POLICY['heldout_seeds'],evaluation_seed=evaluation_seed,paired_fixed_noise=False,
             paired_noise_within_each_seed=True,noise_tensors_fixed_per_pool_member=True,
-            evaluation_noise_protocol='primary1234_plus_final_only_heldout9234',
-            teacher_selection='fixed_three_seed_mean_native_prediction_loss',
-            pixel_selection='fixed_three_seed_mean_native_own_H_bank_loss',
-            denoising_calls_per_noise_objective=40,denoising_calls_per_selection_score=120,
+            evaluation_noise_protocol='configured_primary_and_final_only_diagnostics',
+            teacher_selection='fixed_selection_pool_mean_native_prediction_loss',
+            pixel_selection='fixed_selection_pool_mean_native_own_H_bank_loss',
+            denoising_calls_per_noise_objective=args.sampling_steps,denoising_calls_per_selection_score=args.sampling_steps*len(NOISE_POLICY['selection_seeds']),
             teacher_initialization='own_fresh_stage1_minimum_values_only',
             separate_validation_objective=False,
             selection_set_is_training_pool_not_heldout=True)
@@ -953,8 +955,8 @@ def main() -> None:
 
         if args.mass_sample_plan:
             control_hook.remove()
-            if control_calls[0]!=160*len(registered_seeds):raise ValueError('Native noise-pool control call count differs')
-            seed=1234
+            if control_calls[0]!=4*args.sampling_steps*len(registered_seeds):raise ValueError('Native noise-pool control call count differs')
+            seed=evaluation_seed
             def activate_noise(noise_seed):
                 nonlocal seed,all_cells
                 if noise_seed not in registered_seeds:raise ValueError('Unregistered noise context')
@@ -964,7 +966,7 @@ def main() -> None:
                 seed=noise_seed
                 all_cells=[StochasticCell(seed,args.frame_num,i) for i in range(args.sampling_steps)]
                 return source_replays[seed],source_prepared[seed],all_cells
-            activate_noise(1234)
+            activate_noise(evaluation_seed)
             noise_runtime=dict(activate=activate_noise,residency=noise_residency,source_replays=source_replays,
                 target_replays=target_replays,source_prepared=source_prepared,target_prepared=target_prepared,
                 registered_seeds=registered_seeds,native_source_steps=native_source_steps,native_target_steps=native_target_steps)

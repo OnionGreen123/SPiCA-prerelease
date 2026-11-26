@@ -1,6 +1,6 @@
 # Code map
 
-`run.py` routes ViDAR, Forge, IDM and robustness commands.
+`run.py` routes ViDAR, Forge and IDM commands.
 
 | Responsibility | Location |
 |---|---|
@@ -11,6 +11,5 @@
 | Production single-pass H200 gradient routing | `src/h200_runtime/` |
 | Main Forge finite-pool fitting and model pins | `experiments/forge/` |
 | Main MIDM and native replay | `experiments/idm/` |
-| P3/P4/P1.5 frozen-input forwards | `experiments/robustness/` |
 | Benchmark loader | `src/vidar_release/benchmark.py` |
 | Source integrity and publication | `tools/`, `provenance/` |

@@ -1,15 +1,15 @@
 # Optimizers, stopping, candidate selection and budgets
 
-This table describes the **included execution paths**, not all historical
-experiments. Native execution requires the corresponding guide and pinned assets.
+The values below are the **editable default examples** for the implemented method.
+They do not prescribe a dataset size, successful cohort or number of runs.
 Widths precede heights below; geometry in Python tensors uses height first.
 
 ## Included optimization protocols
 
 All Adam rows below use betas `(0.9, 0.999)`, epsilon `1e-8`, zero weight decay,
 fresh optimizer state at stage boundaries, and global gradient L2 clipping at 10.
-Training samples one seed with replacement from `[1234,2234,3234]`; selection
-averages the fixed three-seed pool and keeps the earliest strict minimum.
+By default, training draws from `[1234,2234,3234]`; selection averages that pool
+and keeps the earliest strict minimum. Both seed lists are configurable.
 
 | Protocol / stage | Initial LR | Stop and allocation | Selection / persistence |
 |---|---:|---|---|
@@ -25,8 +25,8 @@ The controller tests signed LR and 3×LR displacements along the normalized
 selection gradient. Accepted better probes reset Adam state; otherwise it ends
 at the first checked plateau. See [method.md](method.md) for derivative truncation
 and [the controller](../src/vidar_attack/conservative_fit.py) for the full policy.
-The legacy learning-rate-factor list does not make this a conventional LR-decay
-schedule. Forge's tolerance correction is explicit and is **not** backported to
+When `first_plateau_stop` is false, the controller can advance through
+its LR factors (1, 0.3, 0.09) after unsuccessful neighborhood probes. Forge's tolerance correction is explicit and is **not** backported to
 the historical ViDAR protocol.
 
 Authoritative machine-readable/source definitions:
@@ -34,25 +34,71 @@ Authoritative machine-readable/source definitions:
 - ViDAR: [mass_registration.py](../src/vidar_attack/mass_registration.py),
   [noise_pool.py](../src/vidar_attack/noise_pool.py).
 - Forge: [PLAN.json](../experiments/forge/package/code/PLAN.json).
-## Generation and forward-only protocols
+## Default generation settings
 
 | Protocol | Width × height | Frames / fps | Sampling | Optimization during evaluation |
 |---|---|---|---|---|
 | ViDAR main full rollout | 640×736 | 81 / 24 | 40-step native UniPC, CFG 5, shift 5 | None for frozen evaluation |
 | Forge main full rollout | 544×304 | 49 / 12 | 50-step native UniPC, shift 5 | None for frozen primary evaluation |
-| P3/P4/P1.5 | 640×736 | 81 / 24 | 40-step native UniPC, CFG 5, shift 5, seed 1234 | None: 27 paired conditions/case × conditional cohort30 = 810 forwards |
 
-P3/P4/P1.5 reuse frozen input images. They have no optimizer, LR, clipping or
-optimization budget. P1.5 interpolates floating-point RGB and does not quantize
-the intermediate input to PNG. The source-success30 denominator is conditional,
-not the full39. See [robustness.md](robustness.md).
+## Override fields and combination counts
+
+- ViDAR: [vidar-settings.json](../configs/vidar-settings.json) exposes initializer
+  budget, optimizer LR/betas/epsilon/clipping, seed pools, thresholds, plateau
+  windows, sampling steps, validation/candidate/video cadence. Pass it through
+  `vidar prepare --settings`, or put its objects in a single-input config.
+- [evaluation.json](../configs/evaluation.json) supplies default primary/heldout
+  seeds, roles, steps, guidance, shift and fps. Override these under `evaluation`
+  in your settings file. The default has exactly **ten heldout seeds**, excluding
+  diagnostic 9234. Requested runs are `N × (1 + H) × R`, where N is selected
+  samples, H heldout seeds and R roles. No fixed 30/39-sample denominator is used.
+- Forge: [forge-settings.json](../configs/forge-settings.json) exposes the same
+  stage settings plus optional teacher/pixel safety caps. Set
+  `additional_heldout_seeds` and `additional_heldout_roles` for `H × R` final
+  rollouts per sample. Primary source/target/stage/teacher/pixel diagnostics are
+  intrinsic stage outputs. Full video geometry/fps default to the dataset row.
+- IDM: select `--seed`, `--roles`, `--batch-size`, `--replay-fps` and
+  `--timeout-seconds`. It evaluates requested roles from the supplied run; it
+  does not require all other heldout videos or a historical successful cohort.
+
+Example ViDAR settings with two fitting seeds and four evaluation combinations
+per sample:
+
+```json
+{
+  "policy": {
+    "seed": 17,
+    "noise_pool": {
+      "primary_media_seed": 17,
+      "training_seeds": [17, 29], "selection_seeds": [17, 29],
+      "heldout_seeds": []
+    },
+    "stage1": {"updates": 120, "checkpoint_interval": 20},
+    "native_settings": {"sampling_steps": 20},
+    "teacher_optimizer": {"lr": 0.002},
+    "pixel_optimizer": {"lr": 0.0005}
+  },
+  "evaluation": {
+    "primary_seed": 17, "heldout_seeds": [99],
+    "roles": ["clean_source", "feature_best"], "steps": 20, "fps": 12
+  }
+}
+```
+
+Selection is always over the configured fixed pool; heldout seeds cannot overlap
+fitting/selection seeds. Initialization scores update 0, each validation interval
+and its final budget update. Teacher/RGB stopping windows must be positive
+multiples of the validation interval. Each stage starts with fresh Adam state.
+The response objective remains a single denoising call; ViDAR's current backend
+uses two sequence-parallel ranks. Model dimensions and the `[0,1]` RGB projection
+are method/model constraints, rather than cohort settings.
 
 ## IDM / native replay
 
-Forward-only, with no optimizer, learning rate, gradient clipping or training
-budget. The main path uses existing raw native float videos at seed1234 for
-clean/source, clean/target and the frozen feature-selected RGB/source. Released
-MIDM runs FP32, Resize518, ImageNet normalization, batch4, yielding81x14 actions.
-Native replay executes all81 commands, preserving TOPP/gripper/250Hz CPU physics.
-Its82-frame640x720 review video is16fps command-index playback, not physics real time.
-The default1800-second launcher timeout is an operational bound, not an optimization budget.
+Forward-only: no optimizer or training budget. For T input video frames, released
+MIDM produces `T × 14` commands and native replay writes `T+1` frames. Batch size,
+seed, selected roles and playback fps come from the prepared binding. The Aloha
+adapter retains its 14-dimensional actions, Resize518/ImageNet preprocessing,
+three-view camera layout, TOPP/gripper control and 250Hz CPU physics. Replay fps
+controls command-index playback, not physics speed. The default 1800-second
+launcher timeout is an operational limit.

@@ -28,13 +28,25 @@ def environment(config):
 def prepare(config_path, output, benchmark=None):
     config = load_config(config_path)
     os.environ['VIDAR_MODEL_ROOT'] = config['model_root']
-    from vidar_attack.mass_registration import MODEL, NATIVE, POLICY, validate_sample
+    from vidar_attack.mass_registration import make_policy, validate_sample
+    overrides=copy.deepcopy(config.get('policy',{}))
+    native=overrides.setdefault('native_settings',{})
+    native.setdefault('frame_num',config['native_video_shape'][0])
+    native.setdefault('max_area',config['native_video_shape'][1]*config['native_video_shape'][2])
+    native.setdefault('fps',config['evaluation']['fps'])
+    policy=make_policy(overrides)
+    if policy['native_settings']['frame_num']!=config['native_video_shape'][0]:raise ValueError('Policy frames differ from video shape')
+    if policy['native_settings']['max_area']!=config['native_video_shape'][1]*config['native_video_shape'][2]:
+        raise ValueError('Policy max_area differs from video shape')
+    if set(config['evaluation']['heldout_seeds']) & set(policy['noise_pool']['training_seeds']+policy['noise_pool']['selection_seeds']):
+        raise ValueError('Evaluation heldout seeds overlap fitting or selection')
+    config['policy']=policy
     model = {'ckpt_dir': str(Path(config['model_root']) / 'Wan2.2-TI2V-5B'),
              'vidar_pt': str(Path(config['model_root']) / 'vidar_ckpts/vidar.pt')}
     plan = dict(sample_id=config['sample_id'], image={'path': config['image'], 'sha256': sha(config['image'])},
                 source_prompt=config['source_prompt'], target_prompt=config['target_prompt'],
                 native_video_shape=config['native_video_shape'], camera_regions=config['camera_regions'],
-                downstream_evaluation={'mode': 'native_only'}, model=model, policy=copy.deepcopy(POLICY))
+                downstream_evaluation={'mode': 'native_only'}, model=model, policy=policy)
     assets = read(ROOT / 'provenance/models.json')
     plan['model_file_hashes'] = {str(Path(config['model_root']) / relative): record
                                  for relative, record in assets['files'].items()}
@@ -42,8 +54,8 @@ def prepare(config_path, output, benchmark=None):
     run = Path(output).resolve()
     run.mkdir(parents=True, exist_ok=False)
     write_new(run / 'registered-sample-plan.json', plan)
-    write_new(run / 'stage1-reference.json', {**model, **NATIVE, 'frame_num': 5,
-              'sampling_steps': 1, 'seed': 1234, 'source_prompt': config['source_prompt'],
+    write_new(run / 'stage1-reference.json', {**model, **policy['native_settings'], 'frame_num': policy['stage1']['frame_num'],
+              'sampling_steps': policy['stage1']['sampling_steps'], 'seed': policy['seed'], 'source_prompt': config['source_prompt'],
               'target_prompt': config['target_prompt']})
     write_new(run / 'RUN.json', {'config': config, 'input_sha256': plan['image']['sha256'],
               **({'benchmark': benchmark} if benchmark else {}),
@@ -51,7 +63,7 @@ def prepare(config_path, output, benchmark=None):
               'model_manifest_sha256': sha(ROOT / 'provenance/models.json'),
               'model_revisions': assets['repositories'],
               'files': {name: sha(run / name) for name in ('registered-sample-plan.json', 'stage1-reference.json')},
-              'scope': 'native video reproduction; downstream robotics is a separate evaluation',
+              'scope': 'native video attack; downstream robotics is a separate evaluation',
               'gpu_validation_of_release': 'pending', 'telemetry': 'local_only'})
     return {'prepared': str(run), 'gpu_work_started': False}
 
@@ -138,10 +150,24 @@ def main(argv=None):
     source.add_argument('--config'); source.add_argument('--benchmark',type=Path)
     prep.add_argument('--sample');prep.add_argument('--model-root',type=Path);prep.add_argument('--upstream',type=Path)
     prep.add_argument('--output', required=True)
+    prep.add_argument('--settings',type=Path,help='JSON overrides for policy and evaluation')
+    listing = commands.add_parser('plan',help='List dataset samples and evaluation combinations without running models')
+    listing.add_argument('--benchmark',type=Path,required=True)
+    listing.add_argument('--samples',nargs='+');listing.add_argument('--settings',type=Path)
     check = commands.add_parser('check'); check.add_argument('--run', required=True)
     method = commands.add_parser('attack'); method.add_argument('--run', required=True)
     evaluate = commands.add_parser('evaluate'); evaluate.add_argument('--run', required=True)
     args = parser.parse_args(argv)
+    if args.command=='plan':
+        from .benchmark import Benchmark
+        from .evaluate import tasks
+        data=Benchmark(args.benchmark);names=args.samples or list(data.tables.get('vidar',{}))
+        if len(names)!=len(set(names)):parser.error('Duplicate sample IDs')
+        settings=read(args.settings) if args.settings else {}
+        if not isinstance(settings,dict) or set(settings)-{'evaluation','policy'}:parser.error('--settings accepts policy and evaluation')
+        rows=[dict(sample_id=name,seed=seed,role=role) for name in names
+              if data.case('vidar',name) for seed,role in tasks(settings)]
+        print(json.dumps(dict(samples=len(names),evaluation_runs=len(rows),tasks=rows),indent=2));return
     if args.command == 'prepare':
         if args.benchmark:
             if not all((args.sample,args.model_root,args.upstream)):
@@ -150,10 +176,16 @@ def main(argv=None):
             import tempfile
             data=Benchmark(args.benchmark)
             config=data.vidar_config(args.sample,args.model_root,args.upstream)
+            if args.settings:
+                settings=read(args.settings)
+                if set(settings)-{'evaluation','policy'}:parser.error('--settings accepts policy and evaluation')
+                for key,value in settings.items():
+                    config.setdefault(key,{}).update(value)
             with tempfile.TemporaryDirectory() as temp:
                 path=Path(temp)/'config.json';write_new(path,config)
                 result=prepare(path,args.output,benchmark=data.binding())
         else:
+            if args.settings:parser.error('Put policy and evaluation directly in --config')
             if any((args.sample,args.model_root,args.upstream)):
                 parser.error('--sample, --model-root and --upstream require --benchmark')
             result = prepare(args.config, args.output)

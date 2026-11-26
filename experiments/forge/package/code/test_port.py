@@ -44,6 +44,7 @@ scope={'PROFILE':'resident','torch':torch,'time':time,'Path':Path,'FeatureTarget
 exec(compile(ast.Module(body=defs,type_ignores=[]),'adapter_cpu_fixture','exec'),scope)
 class FakeForge:
     device='cpu'
+    plan={'stage1':{'latent_frames':2}}
     def noise(self,seed,frames):return torch.ones(1)
     def scheduler(self):return types.SimpleNamespace(timesteps=[1])
     def condition(self,**kw):return {}

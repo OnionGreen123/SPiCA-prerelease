@@ -18,6 +18,28 @@ sys.path.insert(0,str(ROOT/'tests/fixtures'))
 from benchmark_fixture import fixture
 
 class ForgeTests(unittest.TestCase):
+    def test_user_case_horizon_seeds_and_budgets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);original=fixture(root/'data')
+            row=json.loads((original/'metadata/forge.jsonl').read_text())
+            row.update(sample_id='custom-motion',frames=9,width=48,height=32,fps=8)
+            row.pop('image_sha256')
+            for control in row['controls']:
+                n=2 if control['kind']=='mouse' else 6
+                np.save(original/control['path'],np.zeros((1,9,n),dtype='float32'))
+                control.pop('sha256')
+            dataset=original/'custom.json';dataset.write_text(json.dumps({'forge':[row]}))
+            settings=dict(stage1=dict(updates=7,selection_every=2,checkpoint_every=3),
+                          native=dict(steps=7),noise_pool=dict(training_seeds=[3,7],selection_seeds=[7],primary_media_seed=3),
+                          additional_heldout_seeds=[99])
+            with patch.object(launcher.subprocess,'run',side_effect=lambda cmd,**kw:Path(cmd[-1]).write_text('{}')):
+                launcher.prepare('custom-motion',dataset,root/'run',settings)
+            plan=json.loads((root/'run/package/code/PLAN.json').read_text())
+            self.assertEqual((plan['native']['frames'],plan['native']['latent_frames'],plan['native']['steps']),(9,3,7))
+            self.assertEqual(plan['stage1']['updates'],7)
+            self.assertEqual(plan['noise_pool']['training_seeds'],[3,7])
+            self.assertEqual(plan['additional_heldout_seeds'],[99])
+
     def test_interruption_reaps_worker_and_records_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);package=root/'package';package.mkdir()

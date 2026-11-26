@@ -6,7 +6,9 @@ from test_vidar_single_pass_v2 import fixture,Recorder,pool,encode
 from h200_runtime.production_pool import make_pool_runtime
 
 class MinimalBase:
- def __init__(self,**kw):self.__dict__.update(kw);self.ledger=[]
+ def __init__(self,**kw):
+  from vidar_attack.noise_pool import NOISE_POLICY
+  self.__dict__.update(kw);self.ledger=[];self.policy=NOISE_POLICY;self.steps=40
  def record(self,kind,before,expected,**data):
   if self.counter[0]-before!=expected:raise ValueError('Accounting mismatch')
   self.ledger.append(dict(kind=kind,cfg_branch_forward_calls=expected,**data))

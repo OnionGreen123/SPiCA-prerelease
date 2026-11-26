@@ -27,6 +27,6 @@ repository-code: "https://github.com/OnionGreen123/SPiCA-prerelease"
 license: Apache-2.0
 abstract: >-
   Source reproduction of SPiCA input-image attacks against ViDAR and ForgeWM,
-  main ViDAR IDM replay and paired robustness studies.
+  main ViDAR IDM replay.
   Third-party components retain their own terms. See the release coverage table
   for experiments and assets not distributed with this source candidate.

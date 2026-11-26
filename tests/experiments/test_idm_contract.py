@@ -43,7 +43,7 @@ class Contracts(unittest.TestCase):
             raw=out/f'{seed}-{role}.pt';raw.write_bytes(f'raw identity {seed} {role}'.encode())
             rows.append(dict(seed=seed,role=role,raw_path=str(raw),raw_sha256=sha(raw),shape=[81,736,640,3],
                 fit_receipt_sha256=digest,activation_intervention=False,png_sha256=sha(selected)))
-        save(out/'COMPLETE.json',dict(method='attack',count=36,rows=rows))
+        save(out/'COMPLETE.json',dict(method='attack',count=len(rows),rows=rows))
         frozen=json.loads((run/'RUN.json').read_text())
         save(out/'INPUTS.json',dict(selected={'feature_best':dict(path=str(selected),sha256=sha(selected))},
              clean_sha256=sha(image),fit_receipt_sha256=digest,run_source_manifest_sha256=frozen['source_manifest_sha256']))
@@ -57,6 +57,22 @@ class Contracts(unittest.TestCase):
             p=run/'attack-evaluation/1234-feature_best.pt';p.write_bytes(b'changed raw')
             with self.assertRaisesRegex(ValueError,'hash differs'):idm_common.main_inputs(run,data)
 
+    def test_only_requested_completed_seed_and_roles_are_required(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run,data=self.main_fixture(Path(temp))
+            p=run/'attack-evaluation/COMPLETE.json';done=json.loads(p.read_text());p.unlink()
+            for row in done['rows']:
+                if row['seed']==4234 and row['role']=='feature_best':
+                    (p.parent/'4234-feature_best.json').write_text(json.dumps(row))
+            _,_,rows=idm_common.main_inputs(run,seed=4234,roles=['feature_best'])
+            self.assertEqual([(r['id'],r['seed']) for r in rows],[('feature_best',4234)])
+
+    def test_nondefault_raw_horizon(self):
+        row=dict(id='feature_best',seed=17,shape=[9,32,48,3],fit_receipt_sha256='a'*64)
+        payload=dict(seed=17,role='feature_best',fit_receipt_sha256='a'*64,
+                     all_views_preserved=True,video=torch.zeros(3,9,32,48))
+        validate_video_payload(payload,row)
+
     def test_main_missing_role_and_activation_intervention_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             run,data=self.main_fixture(Path(temp));original=idm_common.read
@@ -67,7 +83,7 @@ class Contracts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'incomplete'):idm_common.main_inputs(run,data)
 
     def test_raw_tensor_metadata_and_geometry_rejected_before_inference(self):
-        row=dict(id='feature_best',fit_receipt_sha256='a'*64)
+        row=dict(id='feature_best',seed=1234,shape=[81,736,640,3],fit_receipt_sha256='a'*64)
         payload=dict(seed=1234,role='feature_best',fit_receipt_sha256='a'*64,
                      all_views_preserved=True,video=torch.zeros(3,2,4,4))
         with self.assertRaisesRegex(ValueError,'full finite'):validate_video_payload(payload,row)

@@ -36,10 +36,11 @@ def evaluate_candidate(binding, stage, value, gradient, counter, qualification_r
                 CrossAttentionRecorder=binding['CrossAttentionRecorder'],
                 distributed_pooled_trace_mapping=binding['distributed_pooled_trace_mapping'],
                 cpu_bank_loss=binding['cpu_bank_loss'])
+    steps=len(binding['targets'])
     actual = counter[0] - before
-    if actual != 80 or report['denoising_call_count'] != 40:
+    if actual != 2*steps or report['denoising_call_count'] != steps:
         raise ValueError('Native80CFG/40step accounting failed')
-    if counts['denoiser_backward_calls'] != (40 if gradient else 0):
+    if counts['denoiser_backward_calls'] != (steps if gradient else 0):
         raise ValueError('Measured backward count differs')
     if gradient and stage == 'pixel' and (counts['conditioning_encode_calls'], counts['vae_backward_calls']) != (1, 1):
         raise ValueError('Pixel must encode and apply final VJP exactly once')

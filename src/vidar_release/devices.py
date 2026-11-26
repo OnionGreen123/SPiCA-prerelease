@@ -21,8 +21,6 @@ def inspect_devices():
                          used_mib=int(used), utilization=int(utilization), driver=driver))
     if len(rows) != 2 or {x['index'] for x in rows} != set(visible):
         raise ValueError('GPU inventory does not match selected devices')
-    if any('H200' not in x['name'] or x['memory_mib'] < 135000 for x in rows):
-        raise ValueError('This native profile is qualified only for two H200 GPUs with at least 135000 MiB each')
     if any(x['used_mib'] >= 256 or x['utilization'] >= 5 for x in rows):
         raise RuntimeError('Selected GPUs are occupied; no jobs were started')
     os.environ['CUDA_VISIBLE_DEVICES'] = ','.join(visible)

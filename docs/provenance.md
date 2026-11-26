@@ -6,8 +6,8 @@ files; Git preserves earlier publication changes. Historical source matches and
 old qualification evidence do not qualify a newly prepared GPU environment.
 
 Main ViDAR training retains its production single-pass H200 adapter, first-plateau
-rules and every-ten-update selection. Main Forge retains its own pixel tolerance
-correction. Robustness remains the frozen conditional30 cohort. Main IDM retains
+rules with configurable thresholds and selection cadence. Main Forge retains its own pixel tolerance
+correction. Main IDM retains
 released decoding and native controller/reset math with portable bindings.
 CPU/GPU normalization roundoff is not silently patched in scientific training code.
 

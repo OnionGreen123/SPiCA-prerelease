@@ -29,7 +29,7 @@ from ._GLOBAL_CONFIGS import *
 
 from typing import Optional, Literal
 
-from script.eval_policy import clean_print
+from ._progress import clean_print
 
 current_file_path = os.path.abspath(__file__)
 parent_directory = os.path.dirname(current_file_path)

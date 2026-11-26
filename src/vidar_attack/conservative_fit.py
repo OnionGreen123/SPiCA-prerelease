@@ -35,7 +35,7 @@ def fit_conservative(*, initial, objective, spec, rule, root, rank, tracker,
                      video_interval=30, video_callback=None,
                      expected_initial_loss=None, schedule_half_after=None,
                      resume_checkpoint=None, resume_sha256=None,
-                     allow_checkpoint_reuse=False, best_drop_checkpoint_delta=.01, selection_objective=None, objective_state=None, validation_interval=1, first_plateau_stop=False):
+                     allow_checkpoint_reuse=False, best_drop_checkpoint_delta=.01, selection_objective=None, objective_state=None, validation_interval=1, first_plateau_stop=False, gradient_clip=10.):
     if (resume_checkpoint is not None or resume_sha256 is not None) and not allow_checkpoint_reuse:
         raise ValueError('User requires every new pipeline independent; resumption forbidden')
     if objective_state is not None and resume_checkpoint is not None:
@@ -50,7 +50,7 @@ def fit_conservative(*, initial, objective, spec, rule, root, rank, tracker,
     synchronize()
     value = torch.nn.Parameter(initial.detach().clone())
     optimizer = build_optimizer([value], spec)
-    if validation_interval not in (1,10) or rule.window%validation_interval:raise ValueError('Invalid validation cadence/window')
+    if type(validation_interval)!=int or validation_interval<1 or rule.window%validation_interval:raise ValueError('Invalid validation cadence/window')
     policy = PlateauPolicy(stop_at_first_plateau=first_plateau_stop,window=rule.window//validation_interval, quiet_windows=rule.quiet_windows,
         relative_tolerance=rule.relative_tolerance,
         absolute_tolerance=rule.absolute_tolerance,
@@ -227,7 +227,7 @@ def fit_conservative(*, initial, objective, spec, rule, root, rank, tracker,
         gradient,before=call(value,True)
         synchronize(); gradient_seconds=time.monotonic()-tick
         value.grad=gradient
-        norm=torch.nn.utils.clip_grad_norm_([value],10.)
+        norm=torch.nn.utils.clip_grad_norm_([value],gradient_clip)
         phase_before=policy.phase
         lr=policy.learning_rates[phase_before]
         if schedule_half_after is not None and update>schedule_half_after:lr*=.5

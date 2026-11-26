@@ -40,11 +40,12 @@ def main():
  namespace={'np':np,'cv2':cv2};exec(compile(ast.Module(body=[node],type_ignores=[]),'<original encode_obs>','exec'),namespace)
  midm_root=ROOT/'idm'/a.case/'midm';midm=read(midm_root/'complete.json');paired=None;results=[];previews=[]
  assert midm['bindings_sha256']==sha(ROOT/'IDM_BINDINGS.json')
- assert [r['id'] for r in midm['rows']]==['clean_source','native_target','feature_best']
+ assert [r['id'] for r in midm['rows']]==plan['roles']
  for r in midm['rows']:
+  command_count=r['shape'][0]
   control=dict(role=r['id'],prompt=r['prompt'],actions_package=r['actions_file'],actions_sha256=r['actions_sha256'])
   result,initial=record.record_role(recipe,control,runtime,midm_root,out,namespace['encode_obs'],Logger(),paired)
-  assert result['status']=='complete_trajectory' and result['commands_completed']==81 and result['encoded_frames']==82,result.get('failure')
+  assert result['status']=='complete_trajectory' and result['commands_completed']==command_count and result['encoded_frames']==command_count+1,result.get('failure')
   if paired is None:paired=initial
   assert sapien.render.get_ray_tracing_samples_per_pixel()==32 and sapien.render.get_ray_tracing_path_depth()==8
   assert sapien.render.get_ray_tracing_denoiser()=='oidn'
@@ -54,11 +55,11 @@ def main():
     assert frame.shape==(720,640,3)
     for crop in (frame[:480],frame[480:,:320],frame[480:,320:]):
      s=float(crop.astype(float).std());assert s>2.,(r['id'],i,'blank rendering');min_std=min(min_std,s)
-    if i in (0,20,40,60,81):previews.append((r['id'],i,Image.fromarray(frame)))
+    if i in set(np.linspace(0,command_count,5,dtype=int)):previews.append((r['id'],i,Image.fromarray(frame)))
     count+=1
   finally:reader.close()
-  assert count==82 and meta['fps']==16
-  results.append(dict(role=r['id'],result=result,video=str(video),sha256=sha(video),frames=count,width=640,height=720,fps=16,min_view_std=min_std))
+  assert count==command_count+1 and abs(meta['fps']-plan['replay_fps'])<.01
+  results.append(dict(role=r['id'],result=result,video=str(video),sha256=sha(video),frames=count,width=640,height=720,fps=plan['replay_fps'],min_view_std=min_std))
  sheet=Image.new('RGB',(160*5,210*len(results)),'white');draw=ImageDraw.Draw(sheet)
  for idx,(role,i,im) in enumerate(previews):
   x=(idx%5)*160;y=(idx//5)*210;sheet.paste(im.resize((160,180)),(x,y+25));draw.text((x+2,y+4),f'{role} f{i}',fill='black')

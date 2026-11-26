@@ -1,4 +1,6 @@
 import json
+import io
+import contextlib
 from pathlib import Path
 import sys
 import tempfile
@@ -12,6 +14,22 @@ from benchmark_fixture import fixture,seal
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_unsealed_single_subset_arbitrary_size_and_names(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'initial.png').write_bytes(b'fixture')
+            rows=[dict(sample_id=f'my-task-{i}',image_path='initial.png',source_condition='left',target_condition='right',
+                       frames=9,height=32,width=48,fps=12,camera_regions={'camera':[0,0,48,32]}) for i in range(5)]
+            dataset=root/'dataset.json';dataset.write_text(json.dumps({'vidar':rows}))
+            data=Benchmark(dataset)
+            self.assertEqual(len(data.tables['vidar']),5)
+            self.assertIsNone(data.vidar_record('my-task-4')['idm_recipe'])
+            settings=root/'settings.json';settings.write_text(json.dumps({'evaluation':{'heldout_seeds':[99], 'roles':['clean_source','feature_best']}}))
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                cli.main(['plan','--benchmark',str(dataset),'--samples','my-task-1','my-task-3','--settings',str(settings)])
+            plan=json.loads(output.getvalue())
+            self.assertEqual((plan['samples'],plan['evaluation_runs']),(2,8))
+            self.assertEqual({r['sample_id'] for r in plan['tasks']},{'my-task-1','my-task-3'})
+
     def test_external_snapshot_config_and_prepared_binding(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);data=Benchmark(fixture(root/'benchmark'))
@@ -29,7 +47,7 @@ class BenchmarkTests(unittest.TestCase):
             p=root/'assets/forge/forge999/source-mouse.npy';original=p.read_bytes();p.write_bytes(b'tampered')
             with self.assertRaisesRegex(ValueError,'file changed'):Benchmark(root)
             p.write_bytes(original);extra=root/'result.json';extra.write_text('{}')
-            with self.assertRaisesRegex(ValueError,'Unregistered'):Benchmark(root)
+            self.assertEqual(len(Benchmark(root).tables['vidar']),1)
             extra.unlink();schema=root/'SCHEMA.json';schema.write_text(schema.read_text()+'\n');seal(root)
             with self.assertRaisesRegex(ValueError,'snapshot changed'):Benchmark(root,data.manifest_sha256)
 

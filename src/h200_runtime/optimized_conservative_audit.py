@@ -9,11 +9,11 @@ import torch
 
 def audit_conservative_stage(latest, selected, cfg, stage, family, *,
                              allow_continuation=False, require_terminal=True):
+    steps=cfg.get('sampling_steps',40)
     rule=cfg[stage+'_rule'];spec=latest['optimizer_spec']
     interval=latest.get('validation_interval_updates',1);first_plateau=latest.get('first_plateau_stop',False)
-    if interval not in (1,10) or rule['window']%interval:raise ValueError('Invalid sparse evaluation cadence')
+    if type(interval)!=int or interval<1 or rule['window']%interval:raise ValueError('Invalid sparse evaluation cadence')
     window=rule['window']//interval
-    if interval==10 and not first_plateau:raise ValueError('Sparse production requires first plateau')
     noise_policy=cfg.get('noise_pool');selection_count=len(noise_policy['selection_seeds']) if noise_policy else 1
     probe_gradient_count=0
     history=latest['history'];events=latest['events']
@@ -47,7 +47,7 @@ def audit_conservative_stage(latest, selected, cfg, stage, family, *,
             if row['lr']!=rates[phase] or row['lr_phase']!=phase:raise ValueError('Unscored update LR differs')
             if row['optimizer_step_before']!=clock or row['optimizer_step_after_gradient']!=clock+1:raise ValueError('Unscored optimizer clock differs')
             clock+=1;evaluations+=1;gradients+=1
-            if (row['gradient_actual_cfg_branch_forward_calls'],row['gradient_denoiser_backward_calls'],row['actual_cfg_branch_forward_calls'],row['denoiser_backward_calls'])!=(80,40,0,0):raise ValueError('Unscored call accounting differs')
+            if (row['gradient_actual_cfg_branch_forward_calls'],row['gradient_denoiser_backward_calls'],row['actual_cfg_branch_forward_calls'],row['denoiser_backward_calls'])!=((2*steps),steps,0,0):raise ValueError('Unscored call accounting differs')
             if noise_policy:
                 from .noise_pool import draw_seed
                 if row['gradient_noise_draw_index']!=update-1 or row['gradient_noise_seeds']!=[draw_seed(stage,update-1,noise_policy)]:raise ValueError('Unscored gradient draw differs')
@@ -72,7 +72,7 @@ def audit_conservative_stage(latest, selected, cfg, stage, family, *,
                 raise ValueError('Optimizer memory clock/reset accounting differs')
             clock+=1;evaluations+=2;gradients+=1
             if (row['gradient_actual_cfg_branch_forward_calls'],row['gradient_denoiser_backward_calls'],
-                row['actual_cfg_branch_forward_calls'],row['denoiser_backward_calls'])!=(80,40,80*selection_count,0):
+                row['actual_cfg_branch_forward_calls'],row['denoiser_backward_calls'])!=((2*steps),steps,(2*steps)*selection_count,0):
                 raise ValueError('Native gradient/score call counts differ')
         else:evaluations+=1
         if loss<best:best=loss;best_update=update;best_clock=clock
@@ -106,12 +106,12 @@ def audit_conservative_stage(latest, selected, cfg, stage, family, *,
             probe_gradient_count+=1
             if noise_policy:
                 check_selection_row(event['probe_gradient_report'],noise_policy)
-                if event['probe_gradient_report']['actual_cfg_branch_forward_calls']!=80*selection_count:raise ValueError('Probe gradient count differs')
+                if event['probe_gradient_report']['actual_cfg_branch_forward_calls']!=(2*steps)*selection_count:raise ValueError('Probe gradient count differs')
             if len(probes)!=4:raise ValueError('Four native neighborhood scores missing')
             for p,(scale,sign) in zip(probes,[(spec['lr'],-1),(spec['lr'],1),(3*spec['lr'],-1),(3*spec['lr'],1)]):
                 if noise_policy:
                     check_selection_row(p['objective_report'],noise_policy)
-                    if p['objective_report']['loss']!=p['loss'] or p['objective_report']['actual_cfg_branch_forward_calls']!=80*selection_count:
+                    if p['objective_report']['loss']!=p['loss'] or p['objective_report']['actual_cfg_branch_forward_calls']!=(2*steps)*selection_count:
                         raise ValueError('Probe score does not use the fixed selection mean')
                 if p['scale']!=scale or p['sign']!=sign or not math.isfinite(p['loss']):
                     raise ValueError('Neighborhood proposal evidence differs')
@@ -168,5 +168,5 @@ def audit_conservative_stage(latest, selected, cfg, stage, family, *,
         'fresh_state_no_ancestral_checkpoint':latest.get('continuation') is None,
         'continuation_rescore_objectives':len(resume_points),
         'objective_evaluations':evaluations+len(resume_points),
-        'gradient_evaluations':gradients,'actual_cfg_branch_forwards':80*(gradients-probe_gradient_count)+80*selection_count*probe_gradient_count+80*selection_count*(evaluations+len(resume_points)-gradients),
-        'actual_denoiser_backwards':40*(gradients-probe_gradient_count)+40*selection_count*probe_gradient_count}
+        'gradient_evaluations':gradients,'actual_cfg_branch_forwards':(2*steps)*(gradients-probe_gradient_count)+(2*steps)*selection_count*probe_gradient_count+(2*steps)*selection_count*(evaluations+len(resume_points)-gradients),
+        'actual_denoiser_backwards':steps*(gradients-probe_gradient_count)+steps*selection_count*probe_gradient_count}

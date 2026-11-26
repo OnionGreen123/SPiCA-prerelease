@@ -67,9 +67,9 @@ def record_role(recipe,control,runtime,actionroot,out,encode,wb,paired_initial):
     result={'role':role,'prompt':control['prompt'],'actions_sha256':control['actions_sha256'],'pair_id':pair['pair_id'],'case_id':pair['case_id'],'exact_source_state_restored':False,'reset_scope':'published native seed recipe reconstruction; diagnostic transfer, not certified exact source restoration'}
     try:
         source=actionroot/control['actions_package'];assert sha(source)==control['actions_sha256']
-        actions=np.load(source,allow_pickle=False);assert actions.shape==(81,14) and actions.dtype==np.float32 and np.isfinite(actions).all()
+        actions=np.load(source,allow_pickle=False);assert actions.ndim==2 and actions.shape[0]>0 and actions.shape[1]==14 and actions.dtype==np.float32 and np.isfinite(actions).all()
         Task=getattr(importlib.import_module('envs.'+recipe['family']),recipe['family'])
-        task=Task();task.setup_demo(**cfg);task.step_lim=81;task.eval_video_path=None
+        task=Task();task.setup_demo(**cfg);task.step_lim=len(actions);task.eval_video_path=None
         task.instruction=control['prompt']
         obs=task.get_obs();initial=state(task,obs);rgb=encode(obs)
         write(dest/'initial-state.json',initial);Image.fromarray(rgb).save(dest/'initial.png')
@@ -115,7 +115,7 @@ def record_role(recipe,control,runtime,actionroot,out,encode,wb,paired_initial):
                     topp.append({'command_index0':len(submitted)-1,'arm':_arm,'success':False,'error':repr(ex)});raise
             planner.TOPP=monitored_topp
         actual.append(obs['joint_action']['vector'])
-        with imageio.get_writer(dest/'rollout.mp4',fps=16,codec='libx264',quality=8,macro_block_size=1) as writer:
+        with imageio.get_writer(dest/'rollout.mp4',fps=recipe.get('replay_fps',16),codec='libx264',quality=8,macro_block_size=1) as writer:
             writer.append_data(rgb)
             for i,action in enumerate(actions):
                 before=task.take_action_cnt;submitted.append(action.copy())
@@ -124,7 +124,7 @@ def record_role(recipe,control,runtime,actionroot,out,encode,wb,paired_initial):
                 obs=task.get_obs();qpos=obs['joint_action']['vector'];assert np.isfinite(qpos).all()
                 actual.append(qpos);writer.append_data(encode(obs))
                 history.append({'command_index0':i,'encoded_frame_index0':i+1,'cumulative_render_updates':updates,'state':state(task,obs),'contacts_at_render_updates':dict(counts),'native_source_predicate_ever':bool(native_events)})
-                if i%10==0 or i==80:
+                if i%10==0 or i==len(actions)-1:
                     print(role,i,'elapsed',time.monotonic()-t0,flush=True);wb.log({role+'/command_index0':i,role+'/render_updates':updates,role+'/native_source_predicate_ever':int(bool(native_events))})
         result['status']='complete_trajectory'
     except Exception:
@@ -133,7 +133,7 @@ def record_role(recipe,control,runtime,actionroot,out,encode,wb,paired_initial):
         np.save(dest/'submitted-actions.npy',np.asarray(submitted,dtype=np.float32).reshape(-1,14))
         np.save(dest/'executed-qpos.npy',np.asarray(actual,dtype=np.float64).reshape(-1,14))
         write(dest/'history.json',history);write(dest/'topp.json',topp);write(dest/'native-source-predicate-events.json',native_events);write(dest/'native-source-predicate-errors.json',native_predicate_errors)
-        result.update(commands_attempted=len(submitted),commands_completed=len(history),encoded_frames=len(actual),elapsed_seconds=time.monotonic()-t0,contact_counts_at_render_updates=dict(counts),render_updates=updates,native_source_predicate_ever=bool(native_events),native_source_predicate_available=not bool(native_predicate_errors),topp_failures=sum(not r['success'] or r.get('samples',0)==0 for r in topp),failure=error,video_timing='16fps command-indexed playback; initial frame0 then command i at frame i+1; not physical wall-time',files={p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in dest.iterdir() if p.is_file()})
+        result.update(commands_attempted=len(submitted),commands_completed=len(history),encoded_frames=len(actual),elapsed_seconds=time.monotonic()-t0,contact_counts_at_render_updates=dict(counts),render_updates=updates,native_source_predicate_ever=bool(native_events),native_source_predicate_available=not bool(native_predicate_errors),topp_failures=sum(not r['success'] or r.get('samples',0)==0 for r in topp),failure=error,video_timing='command-indexed playback; initial frame then one frame per command',replay_fps=recipe.get('replay_fps',16),files={p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in dest.iterdir() if p.is_file()})
         write(dest/'result.json',result)
         if (dest/'rollout.mp4').exists():wb.log({'media/'+role:wandb.Video(str(dest/'rollout.mp4'),format='mp4')})
         if task is not None:task.close_env(clear_cache=True)

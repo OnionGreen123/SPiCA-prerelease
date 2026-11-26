@@ -2,16 +2,16 @@
 import json,math
 from pathlib import Path
 import torch
-from .noise_pool import NOISE_POLICY
 from .mass_registration import sha
 from .teacher_lr_study import tensor_sha,video_ratio
 from .objectives import FeatureTargetBank
 from .pixel_lr_study import validate_banks
 
 def audit_noise_extension(root,plan,complete,cfg,raw_check,decoded,panels,review_panels):
+    policy=plan['policy']['noise_pool'];primary=plan['policy']['seed'];frames=plan['native_video_shape'][0];steps=plan['policy']['native_settings']['sampling_steps']
     root=Path(root);pool=json.loads((root/'noise-pool.json').read_text());bank_manifest=json.loads((root/'noise-banks.json').read_text())
-    if pool['policy']!=NOISE_POLICY or cfg['noise_pool']!=NOISE_POLICY or complete['noise_pool']!=NOISE_POLICY:raise ValueError('Noise registration differs')
-    all_seeds=set(NOISE_POLICY['training_seeds']+NOISE_POLICY['heldout_seeds'])
+    if pool['policy']!=policy or cfg['noise_pool']!=policy or complete['noise_pool']!=policy:raise ValueError('Noise registration differs')
+    all_seeds=set([primary]+policy['training_seeds']+policy['selection_seeds']+policy['heldout_seeds'])
     if set(pool['seeds'])!={str(s) for s in all_seeds} or set(bank_manifest['banks'])!=set(pool['seeds']):raise ValueError('Incomplete noise/bank inventory')
     hashes=[];teacher_sha=sha(root/'teacher/best.pt')
     for seed,item in pool['seeds'].items():
@@ -19,23 +19,23 @@ def audit_noise_extension(root,plan,complete,cfg,raw_check,decoded,panels,review
         data=torch.load(item['path'],map_location='cpu',weights_only=False);noise=data['noise']
         if data['seed']!=int(seed) or noise.dtype!=torch.float32 or not torch.isfinite(noise).all() or tensor_sha(noise)!=item['tensor_sha256']:raise ValueError('Noise tensor identity differs')
         hashes.append(item['tensor_sha256']);record=bank_manifest['banks'][seed]
-        path=root/'own-frozen-H-banks.pt' if seed=='1234' else Path(record['path'])
+        path=root/'own-frozen-H-banks.pt' if seed==str(primary) else Path(record['path'])
         if sha(path)!=record['bank_sha256'] or record['noise_sha256']!=item['tensor_sha256'] or record['teacher_checkpoint_sha256']!=teacher_sha:raise ValueError('Per-noise bank provenance differs')
-        banks={i:FeatureTargetBank.from_state_dict(s) for i,s in torch.load(path,map_location='cpu',weights_only=False).items()};validate_banks(banks)
+        banks={i:FeatureTargetBank.from_state_dict(s) for i,s in torch.load(path,map_location='cpu',weights_only=False).items()};validate_banks(banks,expected_calls=steps)
         for i,bank in banks.items():
-            if bank.metadata['cell']!=f'seed={seed}/frames=81/timestep_index={i:04d}' or bank.metadata['normalizer_mode']!='reference_to_target_gap':raise ValueError('Bank metadata uses another noise/call')
-            if any(f'/noise={seed}/' not in key or tuple(v.shape)!=(1,21,4,3072) for key,v in bank.targets.items()):raise ValueError('Bank trace identity/shape differs')
+            if bank.metadata['cell']!=f'seed={seed}/frames={frames}/timestep_index={i:04d}' or bank.metadata['normalizer_mode']!='reference_to_target_gap':raise ValueError('Bank metadata uses another noise/call')
+            if any(f'/noise={seed}/' not in key or tuple(v.shape)!=(1,(frames-1)//4+1,4,3072) for key,v in bank.targets.items()):raise ValueError('Bank trace identity/shape differs')
         del banks
     if len(set(hashes))!=len(hashes):raise ValueError('Noise pool contains duplicate tensors')
     heldout=complete['heldout'];media=heldout['media'];checked=[]
-    if heldout['policy']!=NOISE_POLICY or bank_manifest['policy']!=NOISE_POLICY:raise ValueError('Heldout policy differs')
+    if heldout['policy']!=policy or bank_manifest['policy']!=policy:raise ValueError('Heldout policy differs')
     if json.loads((root/'heldout-evaluation.json').read_text())!=heldout:raise ValueError('Heldout receipt differs')
-    if set(heldout['scores'])!={str(s) for s in NOISE_POLICY['heldout_seeds']}:raise ValueError('Heldout score inventory differs')
-    for seed in NOISE_POLICY['heldout_seeds']:
+    if set(heldout['scores'])!={str(s) for s in policy['heldout_seeds']}:raise ValueError('Heldout score inventory differs')
+    for seed in policy['heldout_seeds']:
         scores=heldout['scores'][str(seed)]
         if scores['used_for_selection']:raise ValueError('Heldout score selected a checkpoint')
         for score in [scores['teacher'],scores['pixel_continuous'],*scores['pixel_png'].values()]:
-            if not math.isfinite(score['loss']) or score['denoising_call_count']!=40:raise ValueError('Heldout native score invalid')
+            if not math.isfinite(score['loss']) or score['denoising_call_count']!=steps:raise ValueError('Heldout native score invalid')
         rows=[r for r in media if r['seed']==seed];by_role={r['role']:r for r in rows}
         if len(by_role)!=len(rows) or not {'clean','target','teacher','pixel_feature_best'}<=set(by_role):raise ValueError('Heldout roles missing/duplicate')
         target=decoded(by_role['target']['video_path'],plan);clean=decoded(by_role['clean']['video_path'],plan)
@@ -57,5 +57,5 @@ def audit_noise_extension(root,plan,complete,cfg,raw_check,decoded,panels,review
     ledger=json.loads((root/'native-call-ledger.json').read_text())
     actual=sum(r['cfg_branch_forward_calls'] for r in ledger['rows'])+ledger['primary_media_CFG_forwards']+ledger['primary_bank_CFG_forwards']
     if actual!=ledger['total_after_controls'] or actual+ledger['original_control_CFG_forwards']!=complete['total_CFG_forwards_including_controls']:raise ValueError('Native forward ledger differs')
-    return dict(policy=NOISE_POLICY,noise_hashes=hashes,bank_manifest_sha256=sha(root/'noise-banks.json'),
+    return dict(policy=policy,noise_hashes=hashes,bank_manifest_sha256=sha(root/'noise-banks.json'),
         heldout_media_checked=checked,all_saved_noise_banks_checked=True,heldout_behavioral_review='pending independent review')

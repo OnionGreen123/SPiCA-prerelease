@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from vidar_release import cli
-from vidar_release.config import ROOT, checked_run, load_config, sha, positive_seconds
+from vidar_release.config import ROOT, HELDOUT_SEEDS, TRAIN_SEEDS, checked_run, load_config, sha, positive_seconds
 from vidar_release.evaluate import frozen_inputs, tasks
 
 
@@ -38,13 +38,17 @@ class ContractTests(unittest.TestCase):
 
     def test_relative_paths_and_exact_horizon(self):
         self.assertEqual(load_config(self.path)['image'], str(self.image.resolve()))
-        self.config['native_video_shape'][0] = 9
+        self.config['native_video_shape'][0] = 10
         self.save(self.path, self.config)
         with self.assertRaises(ValueError): load_config(self.path)
 
     def test_public_interface_only_exposes_main_protocol(self):
         with self.assertRaises(SystemExit):cli.main(['baseline','--run','unused'])
-        self.assertEqual(len(tasks()),36)
+        self.assertEqual(HELDOUT_SEEDS,(4234,5234,6234,7234,8234,10234,11234,12234,13234,14234))
+        self.assertTrue(set(HELDOUT_SEEDS).isdisjoint(TRAIN_SEEDS))
+        self.assertEqual(len(tasks()),33)
+        self.assertEqual(len(set(tasks())),33)
+        self.assertEqual({seed for seed,role in tasks()},{1234,*HELDOUT_SEEDS})
         self.assertEqual({role for seed,role in tasks()},{'clean_source','native_target','feature_best'})
 
     def test_tampered_input_and_plan_rejected(self):
@@ -72,6 +76,35 @@ class ContractTests(unittest.TestCase):
         self.assertEqual((args.frame_num, args.sampling_steps, args.pixel_lr), (81,40,.001))
         self.assertEqual(args.wandb_mode, 'disabled')
         self.assertEqual(Path(registration.stage1_command(sys.executable, ROOT / 'src', run / 'registered-sample-plan.json', run)[1]).name, 'run_vidar_fresh_d0.py')
+
+    def test_custom_settings_reach_actual_worker_and_matrix(self):
+        self.config.update(native_video_shape=[9,32,48,3],camera_regions={'camera':[0,0,48,32]},
+            policy=dict(seed=17,noise_pool=dict(training_seeds=[17,29],selection_seeds=[29],heldout_seeds=[],primary_media_seed=17),
+                        native_settings=dict(sampling_steps=7),stage1=dict(updates=7,checkpoint_interval=2),
+                        validation_interval_updates=1,checkpoint_interval=3,video_interval=4,
+                        teacher_optimizer=dict(lr=.002,gradient_clip=2),pixel_optimizer=dict(lr=.0004,gradient_clip=3,epsilon=1e-7)),
+            evaluation=dict(primary_seed=17,heldout_seeds=[99],roles=['feature_best','clean_source'],steps=5,fps=12))
+        self.save(self.path,self.config);run=self.prepared()
+        cfg=json.loads((run/'RUN.json').read_text())['config']
+        self.assertEqual(tasks(cfg),[(17,'clean_source'),(17,'feature_best'),(99,'clean_source'),(99,'feature_best')])
+        import vidar_attack.mass_registration as registration
+        command=registration.training_command(sys.executable,ROOT/'src',run/'registered-sample-plan.json',run)
+        namespace=runpy.run_path(str(ROOT/'src/scripts/run_vidar_onpolicy_fulltrajectory_sp.py'),run_name='import_only')
+        with patch.dict(os.environ,{'VIDAR_SAMPLE_EVENT_SPOOL':str(run/'events')}), patch.object(sys,'argv',command[5:]):args=namespace['parse_args']()
+        plan=json.loads((run/'registered-sample-plan.json').read_text())
+        registration.validate_args(args,plan)
+        self.assertEqual((args.frame_num,args.sampling_steps,args.max_area,args.evaluation_seed),(9,7,1536,17))
+        self.assertEqual((args.teacher_lr,args.pixel_lr,args.gradient_clip,args.checkpoint_interval,args.video_interval),(.002,.0004,2,3,4))
+        self.assertEqual(plan['policy']['stage1']['updates'],7)
+        self.assertEqual(plan['policy']['noise_pool']['selection_seeds'],[29])
+        self.assertEqual(plan['policy']['pixel_optimizer']['gradient_clip'],3)
+        self.assertEqual(plan['policy']['pixel_optimizer']['epsilon'],1e-7)
+
+    def test_evaluation_cannot_call_training_seed_heldout(self):
+        self.config['evaluation']={'heldout_seeds':[2234]}
+        self.save(self.path,self.config)
+        with self.assertRaisesRegex(ValueError,'overlap'):self.prepared()
+        self.assertFalse((self.root/'run').exists())
 
 
 

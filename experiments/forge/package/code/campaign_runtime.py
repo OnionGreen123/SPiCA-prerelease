@@ -29,7 +29,7 @@ def compute_rows():
 def acquire_gpu(uuid,lock_root):
     assert uuid.startswith('GPU-') and os.environ.get('CUDA_VISIBLE_DEVICES')==uuid,'Expose exactly the requested physical GPU UUID'
     rows=[r for r in gpu_rows() if r['uuid']==uuid];assert len(rows)==1
-    hardware=rows[0];assert 'RTX PRO 6000 Blackwell' in hardware['name'] and int(hardware['memory_mib'])>=95000
+    hardware=rows[0]
     locks=[exclusive_lock(Path(lock_root)/(uuid+'.lock'))]
     # Other GPU may be busy with the second authorized Forge job.
     assert not [r for r in compute_rows() if r[0]==uuid], 'Selected GPU is occupied'

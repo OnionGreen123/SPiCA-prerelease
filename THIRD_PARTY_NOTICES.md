@@ -7,8 +7,7 @@ See the [licensing inventory](docs/licensing.md) for scope and unresolved terms.
 - **ViDAR:** the base runtime is fetched from
   [thu-ml/vidar](https://github.com/thu-ml/vidar/tree/90117fe817765af53b73466b4052dd76a8a29094)
   at `provenance/upstream.json`'s revision. Its root has no license file at this
-  pin. `experiments/robustness/runtime` contains a modified snapshot; extraction
-  identities are in `provenance/current-source-extraction.json`. The fetched base
+  pin. The fetched base
   runtime's distributed-autograd changes are in `patches/vidar-distributed.patch`.
   No new license is asserted for ViDAR additions.
 - **Wan:** runtime files retain Alibaba Wan copyright headers. The upstream
