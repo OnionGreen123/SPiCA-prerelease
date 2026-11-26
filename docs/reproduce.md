@@ -7,11 +7,11 @@ git clone https://github.com/OnionGreen123/SPiCA-prerelease.git
 cd SPiCA-prerelease
 ```
 
-Use `main` for the maintained source candidate and record its exact commit. A source archive can be built with `tools/package_release.py`. Run the commands below from the checkout or extracted repository root. Access to a private repository still requires an authorized GitHub account; publishing this code does not automatically change repository visibility.
+Run the commands below from the repository root. Record the commit used for each experiment.
 
 ## Environment
 
-Native execution targets Linux, Python 3.11, CUDA 12.8 PyTorch and two H200 GPUs. Use a dedicated environment on the execution host. Provisioning scripts never acquire SSH credentials or launch remote jobs.
+Use Linux, Python 3.11, CUDA 12.8 PyTorch and two H200 GPUs.
 
 ```bash
 python3.11 -m venv .venv
@@ -25,11 +25,11 @@ python tools/prepare_upstream.py
 python tools/download_models.py --destination models
 ```
 
-The FlashAttention wheel is specific to Linux x86-64, CPython 3.11, torch 2.8 and the C++11 ABI. The environment pins reflect the audited production host; they are not a claim that every other platform works. `provenance/environment.json` records the original environment separately from tests performed during packaging. Installing from an editable source checkout is required: the native workers and provenance files are intentionally kept visible beside the packages.
+The FlashAttention wheel requires Linux x86-64, CPython 3.11, torch 2.8 and the C++11 ABI. Install from an editable source checkout. Full environment versions are recorded in `provenance/environment.json`.
 
 ViDAR is pinned to commit `90117fe817765af53b73466b4052dd76a8a29094`. The preparation script applies the production autograd-capable distributed collectives patch and verifies file hashes. The base ViDAR interface uses this external checkout; the Forge and robustness experiments additionally include their isolated native runtime sources. Existing modified upstream checkouts fail verification rather than being overwritten.
 
-Model revisions and all six video-weight hashes are in `provenance/models.json`. Weight files total about 41.1 GiB, before caches, outputs and feature banks. Download them on the execution host. No model weights or experiment tensors are bundled here.
+Model revisions and hashes are in `provenance/models.json`. The six weight files total about 41.1 GiB; allow additional storage for outputs and feature banks.
 
 ## CPU checks
 
@@ -47,16 +47,14 @@ PYTHONPATH=src python tools/check_scheduler.py
 PYTHONPATH=src python tools/check_decoder.py
 ```
 
-These fixtures check derivative/recomputation mechanics; they do not establish real-weight BF16 numerical gradient accuracy or GPU memory suitability.
+These fixtures check derivative and recomputation mechanics on CPU.
 
 ## Inputs and preparation
 
 Copy `configs/example.json` and set an image, prompts, model root and upstream root. Paths are resolved relative to the configuration file, not the shell working directory. Images are prepared with the unchanged native resize/preprocessing path; the expected decoded video geometry is `[81, 736, 640, 3]`. Keep camera boxes accurate for the supplied composite.
 
-For the frozen benchmark, download the independent Hugging Face dataset snapshot
-and use `--benchmark` instead of `--config`. Task descriptions, images, control
-arrays and simulator scene configurations are not bundled with this code. The
-upstream example remains a demonstration. See [benchmark loading](benchmark.md).
+Use `--benchmark` and `--sample` to select a benchmark task, or `--config` for a
+custom input. See [benchmark inputs](benchmark.md).
 
 ```bash
 python run.py vidar prepare --config configs/example.json --output runs/example
@@ -76,9 +74,8 @@ CUDA_VISIBLE_DEVICES=0,1 python run.py vidar evaluate --run runs/example
 
 ```
 
-The launcher refuses an existing fit directory. Preserve failed attempts,
-states, logs and receipts; no automatic restart is provided. Teacher/RGB stages
-use the original adaptive stopping criteria, not a baseline wall-time allocation.
+Use a fresh fit directory. Teacher/RGB stages use adaptive stopping; see the
+[configuration table](configuration.md).
 
 ## Outputs
 
@@ -86,4 +83,4 @@ use the original adaptive stopping criteria, not a baseline wall-time allocation
 - `attack-evaluation/`: per-seed role videos, hashes, future-video MSEs and final completion receipt. Raw native floating videos are retained for main IDM; encoded review videos use24fps.
 - `events/` and `*.phase.json`: local telemetry and actual phase timing. No W&B account is needed.
 
-Run on persistent storage with space for raw states and banks. Keep those on the execution host. Copy only the intended review media and small metrics when preparing a public results release.
+Use persistent storage with enough space for raw states and feature banks.

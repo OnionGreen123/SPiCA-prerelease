@@ -1,13 +1,10 @@
-# ForgeWM: current finite-noise-pool pipeline
+# ForgeWM
 
-This extracts the current 544x304 primary-only protocol, separately from the historical
-640x352 continuation, fresh-seed test and sampled-timestep experiment. All50 denoising
-timesteps contribute their original local detached-state derivatives in ordinary
-Teacher/Pixel updates. Both CLIP and VAE pixel paths are kept.
+The 544x304 protocol uses all 50 denoising timesteps with local detached-state
+derivatives for Teacher/Pixel updates. Both CLIP and VAE pixel paths are kept.
 
-Admission requires one **RTX PRO 6000 Blackwell96GB** on Linux. Other GPU models are
-rejected instead of implying H200 or Ascend parity. Separate jobs can use distinct
-idle physical GPUs and output folders.
+Use one **RTX PRO 6000 Blackwell 96GB** on Linux. Parallel jobs use distinct idle
+GPUs and output folders.
 
 ## Installation and assets
 
@@ -21,26 +18,19 @@ python experiments/forge/download_models.py --destination models/forge
 python run.py forge list --benchmark /data/SPiCA-benchmark
 ```
 
-The upstream dependency list contains ranges; it is not a lockfile or a verified fresh
-install. Record exact installed versions for native qualification. The bundled attention
-backend preserves the production SDPA path. Model assets are pinned by revision, byte
-count and SHA256 in `experiments/forge/weights.json` and checked before execution.
+The attention backend uses SDPA. Model revisions and SHA256 hashes are in
+`experiments/forge/weights.json`.
 
-Download the independent Hugging Face benchmark. Its Forge split supplies the
-initial images, source/target input control arrays and 39 task definitions;
-none of those data files are bundled with this code. Cases017/029 and historical
-forge002 are outside the main benchmark. See [benchmark loading](benchmark.md).
+Pass the benchmark directory with `--benchmark` and select a case with `--case`.
 
 ```bash
 python run.py forge prepare --case forge001 --benchmark /data/SPiCA-benchmark --output runs/forge001
 python run.py forge run --run runs/forge001 --model-root models/forge --gpu-uuid GPU-REPLACE-WITH-PHYSICAL-UUID
 ```
 
-Preparation validates the external dataset manifest, image and controls, runs actual CPU objective/controller checks, copies an
-isolated package and seals it. Run verifies assets, source, GPU identity, idle compute
-state and shared locks; existing attempts are refused. Admission requires60GiB free;
-provision substantially more for long-run checkpoints/banks. Preserve failed attempts;
-the wrapper provides no blind restart or state/cost reset.
+Preparation checks the input image and controls, runs CPU checks and creates a run
+directory. Use a fresh output directory with at least 60 GiB free; longer runs need
+additional space for checkpoints and feature banks.
 
 ## Scientific settings
 
@@ -50,12 +40,7 @@ the wrapper provides no blind restart or state/cost reset.
   full three-seed mean selection every10, earliest strict best and native probes.
 - 49frames,50steps,544x304,12fps, clip10, original local derivative math.
 - `package/code/PLAN.json` records stopping rules, including the explicit pixel
-  relative-tolerance correction to0.01 and5000-update safety cap. This is not an
-  exactly1000-update experiment.
-- Final videos cover primary seed1234. No terminal heldout evaluation runs here.
-  The shared policy's registered heldout seed is not evidence it was evaluated.
+  relative tolerance of 0.01 and 5000-update safety cap.
+- Final videos use primary seed 1234.
 
 `case/` holds configs, curves, states, banks, primary videos and `COMPLETE.json`.
-Execution completion and loss are not human behavioral judgments. The reference-gate
-receipt distinguishes historical qualification from current checks; fresh-wrapper
-native GPU qualification is pending.

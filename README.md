@@ -1,7 +1,9 @@
 # SPiCA: Behavioral Hijacking of World Models
 
-Main experiments on **ViDAR and ForgeWM**, **ViDAR IDM / native robot replay**,
-and the retained **P3/P4/P1.5 robustness** experiments. Source candidate: **0.4.0rc1**.
+Code for **ViDAR and ForgeWM** attacks, **ViDAR IDM / robot replay**, and
+**P3/P4/P1.5 robustness** experiments.
+
+For the benchmark, see the Hugging Face release.
 
 | Experiment | Entry | Guide |
 |---|---|---|
@@ -33,21 +35,11 @@ python tools/test_experiments.py
 python tools/check_release.py
 ```
 
-Use a checkout or source archive, not a wheel. Installation and CPU checks never
-start experiments. Native GPU execution and rendering need qualification on the
-execution host; this publication update does not rerun the experiments.
+Install from a checkout or source archive. Pass the local benchmark directory
+with [`--benchmark`](docs/benchmark.md).
 
-The benchmark is an **independent Hugging Face dataset release**, containing 39
-ViDAR and 39 Forge task definitions and inputs, without experiment results.
-It is not bundled in this GitHub repository. Pass a downloaded snapshot through
-[`--benchmark`](docs/benchmark.md). Weights, state tensors, videos, machine
-credentials and private annotations are absent from the source repository.
-Baselines and the no-initializer ablation are outside this release scope.
-
-See the [method](docs/method.md), [optimizer and budget table](docs/configuration.md),
-[code map](docs/code-map.md) and [release boundaries](docs/release-status.md).
-SPiCA RGB inversion projects to valid RGB `[0,1]`, without a perturbation-norm
-constraint. Losses and completion receipts are not behavioral success labels.
+See the [method](docs/method.md), [optimizer and budget table](docs/configuration.md), and
+[code map](docs/code-map.md).
 
 Original code uses [Apache-2.0](LICENSE); upstream code and assets retain their
 [own terms](THIRD_PARTY_NOTICES.md). [CITATION.cff](CITATION.cff) records authorship.

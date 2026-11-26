@@ -1,8 +1,6 @@
 # Code map
 
-`run.py` routes only ViDAR, Forge, main IDM and robustness. The original names of
-internal scientific helpers are retained to make comparisons with executed source
-straightforward; they are not extra supported experiment commands.
+`run.py` routes ViDAR, Forge, IDM and robustness commands.
 
 | Responsibility | Location |
 |---|---|
@@ -14,8 +12,5 @@ straightforward; they are not extra supported experiment commands.
 | Main Forge finite-pool fitting and model pins | `experiments/forge/` |
 | Main MIDM and native replay | `experiments/idm/` |
 | P3/P4/P1.5 frozen-input forwards | `experiments/robustness/` |
-| External Hugging Face benchmark loader | `src/vidar_release/benchmark.py` |
+| Benchmark loader | `src/vidar_release/benchmark.py` |
 | Source integrity and publication | `tools/`, `provenance/` |
-
-The standalone baseline optimizer, VPH optimizer and no-initializer experiment
-trees are absent. Shared native sampling is retained because main evaluation uses it.

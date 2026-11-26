@@ -1520,5 +1520,5 @@
     }
   ],
   "current_identity": "release-files.json; these are historical extraction records, not a new GPU qualification",
-  "dataset_boundary": "Benchmark definitions, control arrays and simulator scene configurations moved to the independent Hugging Face dataset release."
+  "dataset_boundary": "Benchmark files are published separately."
 }

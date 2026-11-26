@@ -1,10 +1,7 @@
 # Main ViDAR IDM and native replay
 
-This entry evaluates the main SPiCA feature-selected image, clean/source and
-clean/target controls. It consumes **existing hash-bound raw float videos** from
-`attack-evaluation`, never MP4-decoded frames, and does not rerun ViDAR or optimize
-the attack. The main frozen cohort is39 cases; historical eligibility does not
-assign success to a new run. Forge uses gameplay controls, not robot MIDM.
+Evaluate the SPiCA feature-selected image and clean/source and clean/target
+controls using **raw float videos** from `attack-evaluation`.
 
 ## Prepare
 
@@ -28,13 +25,9 @@ python run.py idm run --workspace runs/idm-case --stage simulate --gpu-uuid GPU-
 
 Each stage uses a shared physical-GPU lock and rejects occupied GPUs, changed
 inputs and existing attempts. Different completed cases may run on separate GPUs.
-Scene initialization files are loaded from the independent Hugging Face benchmark,
-bound to the fitted sample and pinned dataset manifest, not shipped in this code.
-There is no background queue, service, automatic retry or deletion. The default
-timeout is1800seconds per stage; pass `--timeout-seconds` explicitly if needed.
-The initial renderer run is qualification evidence: inspect original videos,
-contact sheet, GPU/PCI identity and numerical reset comparisons before batching
-further cases. CPU imports alone do not qualify rendering.
+Scene initialization files are loaded from `--benchmark`. The default timeout is
+1800 seconds per stage; adjust it with `--timeout-seconds`. Inspect the first
+rendered replay and reset comparisons before batching additional cases.
 
 ## Preserved scientific route
 
@@ -46,11 +39,6 @@ further cases. CPU imports alone do not qualify rendering.
   All roles must reset numerically within1e-5. Source predicates remain diagnostic
   and do not end replay early. TOPP failures and partial trajectories remain evidence.
 
-The public wrapper uses the same inference preprocessing and native recorder
-functions as the executed main pipeline, with portable paths, local logging,
-restricted checkpoint loading and explicit GPU binding. It is a source extraction
-and adapter, not a fresh native qualification claim.
-
 Outputs are under `runs/idm-case/idm/SAMPLE/{midm,execution}`. Review the independent
 dimensions source-task completion, target-task completion, source-result similarity
-and target-result similarity. Completion receipts/actions are not ASR or OBDR labels.
+and target-result similarity.
