@@ -1,48 +1,178 @@
-# SPiCA: Behavioral Hijacking of World Models
+<div align="center">
 
-Implementation of the three-stage SPiCA method on **ViDAR and ForgeWM**, with
-**ViDAR IDM / robot replay**. Supply your own images, conditions, sample lists,
-seed pools and evaluation settings. Dataset size and evaluation combinations
-are derived from those inputs; the included parameter values are editable defaults.
+# SPiCA
+### Behavioral Hijacking of World Models
 
-For the benchmark, see the Hugging Face release.
+**Semantic–Pixel Cascaded Attack**
 
-| Experiment | Entry | Guide |
-|---|---|---|
-| ViDAR three-stage attack and frozen video evaluation | `python run.py vidar` | [ViDAR](docs/reproduce.md) |
-| ForgeWM three-stage attack | `python run.py forge` | [Forge](docs/forge.md) |
-| Main ViDAR raw-video inverse dynamics and native replay | `python run.py idm` | [IDM](docs/idm.md) |
+Shaoyang Zhang · Haoran Dai · Zhixin Liu · Boming Zhang · Binghui Wang<br>
+Nuno Vasconcelos · Haozheng Luo · Xingyi Yang · Yijiang Li
+
+[![Project Page](https://img.shields.io/badge/Project_Page-SPiCA-265cda?style=flat-square)](https://spica-world-models.forwardsolar0112.chatgpt.site)
+![arXiv: Coming soon](https://img.shields.io/badge/arXiv-Coming_soon-647083?style=flat-square)
+[![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-18202d?style=flat-square)](LICENSE)
+
+[Project Page](https://spica-world-models.forwardsolar0112.chatgpt.site) · [Video](https://spica-world-models.forwardsolar0112.chatgpt.site/#film) · [Method](#method) · [Quick Start](#quick-start) · [Citation](#citation)
+
+**Change the initial observation. Redirect the behavior.**<br>
+Frozen world-model weights. Unchanged legitimate instructions and action controls.
+
+</div>
+
+<p align="center">
+  <img src="docs/assets/teaser.png" width="100%" alt="SPiCA changes the initial image while preserving the source instruction and frozen world model: the clean rollout lifts the left bottle, while the attacked rollout and downstream IDM replay switch toward the right bottle.">
+</p>
+
+## Overview
+
+World-model predictions can look coherent while performing the wrong task.
+**SPiCA** studies targeted behavioral hijacking: replacing an initial observation
+to induce a prescribed alternative behavior while the deployed model and its
+legitimate task condition stay fixed.
+
+We first learn a target-like internal response, refine it along native generation
+trajectories, and then transfer the resulting teacher features into RGB. At
+deployment, the optimized image is used with ordinary model inference and the
+original source condition.
+
+This repository implements the method for **ViDAR** manipulation and **ForgeWM**
+gaming, together with **ViDAR inverse dynamics and native robot replay**.
+Use your own observations, task conditions, sample lists, and evaluation settings.
+
+For the benchmark, see [SPiCA on Hugging Face](https://huggingface.co/datasets/SPiCA-Project/SPiCA-benchmark).
+
+## Method
+
+Two conceptual stages—**semantic teacher fitting** and **pixel inversion**—are
+implemented as three fitting steps:
+
+| Step | What is optimized | What is matched |
+| :--- | :--- | :--- |
+| **Response initialization** | Shared internal offsets, initialized at zero | Short-horizon target-conditioned responses |
+| **Activation teacher** | The initialized offsets, refined on full trajectories | Native target denoiser predictions |
+| **RGB inversion** | The input image, with the teacher frozen | The teacher's internal feature banks |
 
 ```text
-run.py                 one public entrypoint
-src/                   ViDAR method, H200 adapter and shared release utilities
-experiments/           forge/  idm/
-configs/               example run configuration
-requirements/          native, CPU-test and simulator environments
-docs/                  experiment guides and configuration table
-tests/                 CPU numerical and integrity checks
-tools/                 source preparation, validation and packaging
-provenance/             source, environment and model identities
+                       SEMANTIC TEACHER                         PIXEL INVERSION
+  Zero offsets ──► Response initialization ──► Activation teacher ──► RGB observation
+                                                                       │
+  Original source condition + frozen world model ◄──────────────────────┘
+                             │
+                             ▼
+                     Ordinary deployment rollout
 ```
+
+The full-trajectory fitting stages use **local call derivatives with detached
+incoming sampler states**. RGB is projected to the valid image range; the method
+does not impose a fixed perturbation-norm budget. See the
+[method description](docs/method.md) and
+[optimizer, stopping, and budget configuration](docs/configuration.md).
+
+## Quick Start
+
+### 1. Choose a model interface
+
+| Interface | What you can run | Environment and assets |
+| :--- | :--- | :--- |
+| **ViDAR** | Three-stage fitting and frozen video evaluation | [ViDAR guide](docs/reproduce.md) · Linux, Python 3.11, two large-memory NVIDIA GPUs |
+| **ForgeWM** | Three-stage fitting with structured action controls | [ForgeWM guide](docs/forge.md) · Linux, Python 3.11, one large-memory NVIDIA GPU |
+| **IDM** | Raw-video inverse dynamics and native simulated replay | [IDM guide](docs/idm.md) · ViDAR environment plus a separate Python 3.10 simulator |
+
+Memory requirements depend on the configured video horizon. Each guide contains
+the corresponding dependency installation and model-asset preparation commands.
+
+### 2. Get the code
 
 ```bash
 git clone https://github.com/OnionGreen123/SPiCA-prerelease.git
 cd SPiCA-prerelease
-# Install the environment from the corresponding experiment guide.
+
+# Install the model-specific environment using the guide above, then:
 python -m pip install --no-deps --no-build-isolation -e .
 python run.py --help
+```
+
+### 3. Prepare an input and run
+
+For a single ViDAR input, edit [`configs/example.json`](configs/example.json)
+with your image, source/target instructions, and model paths:
+
+```bash
+python run.py vidar prepare --config configs/example.json --output runs/example
+python run.py vidar check --run runs/example
+
+CUDA_VISIBLE_DEVICES=0,1 python run.py vidar attack --run runs/example
+CUDA_VISIBLE_DEVICES=0,1 python run.py vidar evaluate --run runs/example
+```
+
+For a sample collection, pass `--benchmark` a dataset JSON file or local dataset
+directory. Preview the requested evaluation combinations before fitting:
+
+```bash
+python run.py vidar plan --benchmark /path/to/dataset \
+  --settings configs/vidar-settings.json
+```
+
+The [input-format guide](docs/benchmark.md) describes images, task conditions,
+geometry, and optional scene initialization recipes. ForgeWM and IDM commands
+are in their respective guides above.
+
+### 4. Make it your own
+
+| Configuration | Controls |
+| :--- | :--- |
+| [`configs/vidar-settings.json`](configs/vidar-settings.json) | ViDAR seed pools, fitting budgets, learning rates, clipping, stopping, and selection cadence |
+| [`configs/forge-settings.json`](configs/forge-settings.json) | ForgeWM fitting and held-out evaluation settings |
+| [`configs/evaluation.json`](configs/evaluation.json) | Evaluation seeds and roles |
+| Your input dataset | Sample IDs, images, instructions or action arrays, video geometry, and frame rate |
+
+Sample counts and evaluation combinations follow the supplied inputs.
+Prepared runs record their effective configuration for inspection.
+
+## Repository Guide
+
+```text
+run.py          One entrypoint: vidar / forge / idm
+src/            ViDAR method, H200 adapter, and shared utilities
+experiments/    ForgeWM and IDM implementations
+configs/        Editable configuration examples
+requirements/   Native, CPU-test, and simulator environments
+docs/           Method, setup guides, and configuration reference
+tests/          CPU numerical and interface checks
+tools/          Asset preparation, validation, and packaging
+provenance/     Source, environment, and model identities
+```
+
+Start with the [code map](docs/code-map.md) to trace the implementation.
+For development and CPU validation, see [CONTRIBUTING.md](CONTRIBUTING.md):
+
+```bash
 python tools/test_cpu.py
 python tools/test_experiments.py
 python tools/check_release.py
 ```
 
-Install from a checkout or source archive. Pass a dataset JSON file or a local
-dataset directory with [`--benchmark`](docs/benchmark.md), or prepare a single
-ViDAR image with `--config`. Preview combinations with `python run.py vidar plan`.
+## Citation
 
-See the [method](docs/method.md), [optimizer and budget table](docs/configuration.md), and
-[code map](docs/code-map.md).
+The arXiv link will be added when the paper is available. In the meantime, the
+software can be cited as:
 
-Original code uses [Apache-2.0](LICENSE); upstream code and assets retain their
-[own terms](THIRD_PARTY_NOTICES.md). [CITATION.cff](CITATION.cff) records authorship.
-Development instructions are in [CONTRIBUTING.md](CONTRIBUTING.md).
+```bibtex
+@software{spica2026,
+  author = {Zhang, Shaoyang and Dai, Haoran and Liu, Zhixin and
+            Zhang, Boming and Wang, Binghui and Vasconcelos, Nuno and
+            Luo, Haozheng and Yang, Xingyi and Li, Yijiang},
+  title = {SPiCA: Behavioral Hijacking of World Models},
+  year = {2026},
+  url = {https://github.com/OnionGreen123/SPiCA-prerelease}
+}
+```
+
+Machine-readable metadata is available in [CITATION.cff](CITATION.cff).
+
+## Acknowledgments & License
+
+This project builds on ViDAR, ForgeWM, and the native robot simulation and inverse
+dynamics components listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original code is released under [Apache-2.0](LICENSE); upstream components retain
+their respective licenses.

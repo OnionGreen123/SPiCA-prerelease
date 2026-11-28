@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this software and identify the exact commit and protocol used."
 type: software
-title: "SPiCA: Behavioral Hijacking of World Models — reproduction code"
+title: "SPiCA: Behavioral Hijacking of World Models"
 authors:
   - family-names: Zhang
     given-names: Shaoyang
@@ -26,7 +26,7 @@ date-released: 2026-11-25
 repository-code: "https://github.com/OnionGreen123/SPiCA-prerelease"
 license: Apache-2.0
 abstract: >-
-  Source reproduction of SPiCA input-image attacks against ViDAR and ForgeWM,
-  main ViDAR IDM replay.
-  Third-party components retain their own terms. See the release coverage table
-  for experiments and assets not distributed with this source candidate.
+  Implementation of SPiCA input-image attacks against ViDAR and ForgeWM,
+  with ViDAR inverse dynamics and native simulated robot replay.
+  Sample collections, task conditions, fitting settings, and evaluation
+  combinations are configurable.
