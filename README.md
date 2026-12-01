@@ -1,7 +1,6 @@
 <div align="center">
 
-# SPiCA
-### Behavioral Hijacking of World Models
+# SPiCA: Behavioral Hijacking of World Models
 
 **Semantic–Pixel Cascaded Attack**
 
