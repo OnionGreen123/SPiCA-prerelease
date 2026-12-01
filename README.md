@@ -5,8 +5,8 @@
 Shaoyang Zhang · Haoran Dai · Zhixin Liu · Boming Zhang · Binghui Wang<br>
 Nuno Vasconcelos · Haozheng Luo · Xingyi Yang · Yijiang Li
 
-[![Project Page](https://img.shields.io/badge/Project_Page-SPiCA-265cda?style=flat-square)](https://spica-world-models.forwardsolar0112.chatgpt.site)
-[![Project film](https://img.shields.io/badge/Video-64_s-265cda?style=flat-square)](https://spica-world-models.forwardsolar0112.chatgpt.site/#film)
+[![Project Page](https://img.shields.io/badge/Project_Page-SPiCA-265cda?style=flat-square)](https://oniongreen123.github.io/SPiCA-project-page/)
+[![Project film](https://img.shields.io/badge/Video-64_s-265cda?style=flat-square)](https://oniongreen123.github.io/SPiCA-project-page/#film)
 ![arXiv: Coming soon](https://img.shields.io/badge/arXiv-Coming_soon-647083?style=flat-square)
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-18202d?style=flat-square)](LICENSE)
 
@@ -25,7 +25,7 @@ Frozen world-model weights. Unchanged legitimate instructions and action control
 </p>
 
 <p align="center"><em>Same source instruction, different behavior.</em> Only the middle rollout uses an optimized image.<br>
-<a href="https://spica-world-models.forwardsolar0112.chatgpt.site/#examples">Explore the original videos and robot replay →</a></p>
+<a href="https://oniongreen123.github.io/SPiCA-project-page/#examples">Explore the original videos and robot replay →</a></p>
 
 ## Overview
 
