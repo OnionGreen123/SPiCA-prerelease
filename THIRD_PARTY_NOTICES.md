@@ -31,3 +31,6 @@ origins for subsequently modified files.
 - **Native robotics runtime:** the registered `thu-ml/vidar-robotwin` subset
   retains its [MIT license](experiments/idm/runtime/LICENSE). External meshes,
   textures, robot assets and model weights are not included or relicensed.
+- **Institutional marks:** the author-affiliation artwork in
+  `docs/assets/affiliations/` belongs to the respective institutions. Original
+  sources are recorded in `sources.json`; Apache-2.0 does not license these marks.

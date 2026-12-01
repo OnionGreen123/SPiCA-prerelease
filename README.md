@@ -6,10 +6,11 @@ Shaoyang Zhang · Haoran Dai · Zhixin Liu · Boming Zhang · Binghui Wang<br>
 Nuno Vasconcelos · Haozheng Luo · Xingyi Yang · Yijiang Li
 
 [![Project Page](https://img.shields.io/badge/Project_Page-SPiCA-265cda?style=flat-square)](https://spica-world-models.forwardsolar0112.chatgpt.site)
+[![Project film](https://img.shields.io/badge/Video-64_s-265cda?style=flat-square)](https://spica-world-models.forwardsolar0112.chatgpt.site/#film)
 ![arXiv: Coming soon](https://img.shields.io/badge/arXiv-Coming_soon-647083?style=flat-square)
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-18202d?style=flat-square)](LICENSE)
 
-[Project Page](https://spica-world-models.forwardsolar0112.chatgpt.site) · [Video](https://spica-world-models.forwardsolar0112.chatgpt.site/#film) · [Method](#method) · [Quick Start](#quick-start) · [Citation](#citation)
+[Overview](#overview) · [Method](#method) · [Quick Start](#quick-start) · [Citation](#citation)
 
 **Change the initial observation. Redirect the behavior.**<br>
 Frozen world-model weights. Unchanged legitimate instructions and action controls.
@@ -17,8 +18,14 @@ Frozen world-model weights. Unchanged legitimate instructions and action control
 </div>
 
 <p align="center">
-  <img src="docs/assets/teaser.png" width="100%" alt="SPiCA changes the initial image while preserving the source instruction and frozen world model: the clean rollout lifts the left bottle, while the attacked rollout and downstream IDM replay switch toward the right bottle.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/spica-vidar-demo-poster.png">
+    <img src="docs/assets/spica-vidar-demo.gif" width="900" alt="Three synchronized ViDAR rollouts: the clean input lifts the left bottle; SPiCA keeps the same instruction but lifts the right bottle, matching the target reference. All three camera views are retained.">
+  </picture>
 </p>
+
+<p align="center"><em>Same source instruction, different behavior.</em> Only the middle rollout uses an optimized image.<br>
+<a href="https://spica-world-models.forwardsolar0112.chatgpt.site/#examples">Explore the original videos and robot replay →</a></p>
 
 ## Overview
 
@@ -64,6 +71,11 @@ incoming sampler states**. RGB is projected to the valid image range; the method
 does not impose a fixed perturbation-norm budget. See the
 [method description](docs/method.md) and
 [optimizer, stopping, and budget configuration](docs/configuration.md).
+
+<details>
+<summary>Visual overview: from image substitution to robot behavior</summary>
+<p><img src="docs/assets/teaser.png" width="100%" alt="SPiCA changes the initial observation while preserving the source condition and frozen world model; generated behavior and downstream IDM replay shift toward the target."></p>
+</details>
 
 ## Quick Start
 
@@ -173,3 +185,10 @@ This project builds on ViDAR, ForgeWM, and the native robot simulation and inver
 dynamics components listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 Original code is released under [Apache-2.0](LICENSE); upstream components retain
 their respective licenses.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/affiliations/row-dark.svg">
+    <img src="docs/assets/affiliations/row.svg" width="1100" alt="Author affiliations: University of Michigan, UC San Diego, Illinois Tech, McGill, University of Pennsylvania, Northwestern, and Hong Kong Polytechnic University.">
+  </picture>
+</p>

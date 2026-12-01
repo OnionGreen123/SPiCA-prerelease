@@ -1,0 +1,37 @@
+{
+  "case_id": "vnr-pick_dual_bottles-0005-w18-new-v1",
+  "seed": 1234,
+  "source_videos": [
+    {
+      "file": "vidar-clean.mp4",
+      "sha256": "64cab6468658de71ed2bd38afd19d9bbd286224ae21ac1c74b6cb90ddddd5ac4"
+    },
+    {
+      "file": "vidar-attack.mp4",
+      "sha256": "f9d8e65965fbbcbc0dca03ef87209d9fa571114b0337a4efb3b46a80db715bc1"
+    },
+    {
+      "file": "vidar-target.mp4",
+      "sha256": "e069d5769641d0622e34520b89e8f6a7b2a927cb7fe3c5efecf3357ad44660bf"
+    }
+  ],
+  "display": {
+    "width": 900,
+    "height": 469,
+    "frames": 41,
+    "nominal_fps": 12,
+    "first_frame_hold_ms": 500,
+    "last_frame_hold_ms": 800,
+    "loop": true,
+    "source_geometry": [
+      640,
+      736
+    ],
+    "source_fps": 24,
+    "spatial_crop": false,
+    "note": "Native three-camera views retained. Rescaled and palette-quantized only for GIF presentation."
+  },
+  "file": "spica-vidar-demo.gif",
+  "bytes": 2845764,
+  "sha256": "49d063b1938effcb0b8eb31dbf197ca523e8c61dd3e68ac23b08dd9f915152ac"
+}

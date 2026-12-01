@@ -1,0 +1,56 @@
+{
+  "purpose": "Author affiliations; original institutional artwork and colors.",
+  "source_retrieved": "2026-11-26",
+  "presentation": "Original paper logo artwork with transparent exterior backgrounds and original shield interiors. UC San Diego second. Night presentation retains McGill and Penn shield colors; Penn lettering is lightened for contrast.",
+  "logos": [
+    {
+      "file": "umich.png",
+      "institution": "University of Michigan",
+      "source_url": "https://rna.umich.edu/wp-content/uploads/2024/07/220021-U-M-Style-Guide-June2022.pdf",
+      "source_detail": "Page 5, horizontal full-name logo",
+      "sha256": "591bd2a76c2f313e9386f1bacdc356f18888cca21ead3f3d43c630ab75403d00"
+    },
+    {
+      "file": "ucsd.png",
+      "institution": "University of California San Diego",
+      "source_url": "https://brand.ucsd.edu/_files/brand-downloads/uc-san-diego-logo-kit-042425.zip",
+      "source_detail": "UC San Diego Logo Kit 2024/SVG for Canva/UCSanDiegoLogo-BlueGold.svg",
+      "sha256": "bca925f9ab9640b4fc8479a6f59fc6e7273bf0f3f9b110e4ed892ba5499dce1c"
+    },
+    {
+      "file": "iit.png",
+      "institution": "Illinois Institute of Technology",
+      "source_url": "https://www.iit.edu/themes/iit/assets/img/ILTCH_WM_red.svg",
+      "source_detail": "",
+      "sha256": "fc05fcb9688ecdda1d7c4e9e0a9467c2ac6d976079e4691f04ec517c99423b67"
+    },
+    {
+      "file": "mcgill.png",
+      "institution": "McGill University",
+      "source_url": "https://www.mcgill.ca/visual-identity/sites/all/themes/moriarty/images/logo-red.svg",
+      "source_detail": "",
+      "sha256": "6254e63cee2006cf770b4dc922e0b79190ae6fe08c231d0aab2cb99ccc43f2c2"
+    },
+    {
+      "file": "penn.png",
+      "institution": "University of Pennsylvania",
+      "source_url": "https://branding.web-resources.upenn.edu/sites/default/files/2022-03/UniversityofPennsylvania_FullLogo_RGB-4_0.png",
+      "source_detail": "",
+      "sha256": "1660cb3066b890629de9cab9bb392d8c929a1f96a1b92052f14b76b5980ab8a1"
+    },
+    {
+      "file": "northwestern.png",
+      "institution": "Northwestern University",
+      "source_url": "https://common.northwestern.edu/v9/css/images/northwestern.svg",
+      "source_detail": "",
+      "sha256": "3e73b9275262ee5a9cb95dc0c86869b927578d30aeabee5bde60e07e1cb87f46"
+    },
+    {
+      "file": "polyu.png",
+      "institution": "The Hong Kong Polytechnic University",
+      "source_url": "https://www.polyu.edu.hk/assets/img/main-logo-3x.png",
+      "source_detail": "",
+      "sha256": "b93820a6af9a5ceb3a61e0c550cba3f469ef9b1c0e4c88dede4134a4d1968fb6"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.gif binary
 *.npy binary
 # Unified-diff context lines contain a significant leading space on blank lines.
 *.patch whitespace=-blank-at-eol
