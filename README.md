@@ -2,8 +2,6 @@
 
 # SPiCA: Behavioral Hijacking of World Models
 
-**Semantic–Pixel Cascaded Attack**
-
 Shaoyang Zhang · Haoran Dai · Zhixin Liu · Boming Zhang · Binghui Wang<br>
 Nuno Vasconcelos · Haozheng Luo · Xingyi Yang · Yijiang Li
 
