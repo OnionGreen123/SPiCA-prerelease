@@ -6,8 +6,8 @@ Shaoyang Zhang · Haoran Dai · Zhixin Liu · Boming Zhang · Binghui Wang<br>
 Nuno Vasconcelos · Haozheng Luo · Xingyi Yang · Yijiang Li
 
 [![Project Page](https://img.shields.io/badge/Project_Page-SPiCA-265cda?style=flat-square)](https://oniongreen123.github.io/SPiCA-project-page/)
-[![Project film](https://img.shields.io/badge/Video-64_s-265cda?style=flat-square)](https://oniongreen123.github.io/SPiCA-project-page/#film)
-![arXiv: Coming soon](https://img.shields.io/badge/arXiv-Coming_soon-647083?style=flat-square)
+[![Project film](https://img.shields.io/badge/Video-76_s-265cda?style=flat-square)](https://oniongreen123.github.io/SPiCA-project-page/#film)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.04135-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.04135)
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-18202d?style=flat-square)](LICENSE)
 
 [Overview](#overview) · [Method](#method) · [Quick Start](#quick-start) · [Citation](#citation)
@@ -43,7 +43,7 @@ This repository implements the method for **ViDAR** manipulation and **ForgeWM**
 gaming, together with **ViDAR inverse dynamics and native robot replay**.
 Use your own observations, task conditions, sample lists, and evaluation settings.
 
-For the benchmark, see [SPiCA on Hugging Face](https://huggingface.co/datasets/SPiCA-Project/SPiCA-benchmark).
+For the benchmark, see [BHBench on Hugging Face](https://huggingface.co/datasets/SPiCA-Project/SPiCA-benchmark).
 
 ## Method
 
@@ -163,17 +163,19 @@ python tools/check_release.py
 
 ## Citation
 
-The arXiv link will be added when the paper is available. In the meantime, the
-software can be cited as:
+If you use SPiCA or BHBench, please cite our [paper](https://arxiv.org/abs/2612.04135):
 
 ```bibtex
-@software{spica2026,
+@misc{zhang2026behavioralhijackingworldmodels,
   author = {Zhang, Shaoyang and Dai, Haoran and Liu, Zhixin and
             Zhang, Boming and Wang, Binghui and Vasconcelos, Nuno and
             Luo, Haozheng and Yang, Xingyi and Li, Yijiang},
-  title = {SPiCA: Behavioral Hijacking of World Models},
+  title = {Behavioral Hijacking of World Models},
   year = {2026},
-  url = {https://github.com/OnionGreen123/SPiCA-prerelease}
+  eprint = {2612.04135},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.04135}
 }
 ```
 

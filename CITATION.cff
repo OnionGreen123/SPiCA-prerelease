@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this software and identify the exact commit and protocol used."
+message: "If you use SPiCA or BHBench, please cite the paper below."
 type: software
 title: "SPiCA: Behavioral Hijacking of World Models"
 authors:
@@ -25,6 +25,32 @@ version: 0.4.0rc1
 date-released: 2026-11-25
 repository-code: "https://github.com/OnionGreen123/SPiCA-prerelease"
 license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Behavioral Hijacking of World Models"
+  authors:
+    - family-names: Zhang
+      given-names: Shaoyang
+    - family-names: Dai
+      given-names: Haoran
+    - family-names: Liu
+      given-names: Zhixin
+    - family-names: Zhang
+      given-names: Boming
+    - family-names: Wang
+      given-names: Binghui
+    - family-names: Vasconcelos
+      given-names: Nuno
+    - family-names: Luo
+      given-names: Haozheng
+    - family-names: Yang
+      given-names: Xingyi
+    - family-names: Li
+      given-names: Yijiang
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.04135"
+  doi: "10.48550/arXiv.2612.04135"
+  url: "https://arxiv.org/abs/2612.04135"
 abstract: >-
   Implementation of SPiCA input-image attacks against ViDAR and ForgeWM,
   with ViDAR inverse dynamics and native simulated robot replay.
