@@ -8,6 +8,7 @@ Nuno Vasconcelos · Haozheng Luo · Xingyi Yang · Yijiang Li
 [![Project Page](https://img.shields.io/badge/Project_Page-SPiCA-265cda?style=flat-square)](https://oniongreen123.github.io/SPiCA-project-page/)
 [![Project film](https://img.shields.io/badge/Video-76_s-265cda?style=flat-square)](https://oniongreen123.github.io/SPiCA-project-page/#film)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.04135-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.04135)
+[![Download BHBench](https://img.shields.io/badge/BHBench-Download-ffd21e?style=flat-square)](https://huggingface.co/datasets/SPiCA-Project/SPiCA-benchmark)
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-18202d?style=flat-square)](LICENSE)
 
 [Overview](#overview) · [Method](#method) · [Quick Start](#quick-start) · [Citation](#citation)
@@ -43,7 +44,7 @@ This repository implements the method for **ViDAR** manipulation and **ForgeWM**
 gaming, together with **ViDAR inverse dynamics and native robot replay**.
 Use your own observations, task conditions, sample lists, and evaluation settings.
 
-For the benchmark, see [BHBench on Hugging Face](https://huggingface.co/datasets/SPiCA-Project/SPiCA-benchmark).
+**BHBench is now publicly available.** [Download the benchmark on Hugging Face](https://huggingface.co/datasets/SPiCA-Project/SPiCA-benchmark)—no login or access request required.
 
 ## Method
 
