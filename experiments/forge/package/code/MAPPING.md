@@ -1,7 +1,0 @@
-Full ForgeWM migration, current ViDAR reference
-
-The controller, noise-pool sampler, Adam implementation, per-site objective and checkpoint selection helpers are copied unchanged from the pinned reference. Native dimensions/actions/sampler and visual-query hook use the already qualified Forge adapter. Stage1 uses the registered 300-update initializer, not the pilot cap. Teacher normalizes each seed/timestep by its own native source-target prediction gap. Pixel normalizes each seed/timestep/site by its own source-teacher H gap, with equal site and timestep weights. Target and candidate trajectories evolve independently; sampler states are detached locally. Pixel LR .001 is in [0,1] RGB units; both CLIP/VAE chain-rule paths are active.
-
-The pixel relative tolerance is explicitly corrected from 1.0 to .01; the .01 absolute floor remains. The original first-plateau controller and signed unit-gradient probes are retained. Practical plateau is not convergence or behavioral success. No update/time cap is substituted for that rule. The report will show native videos and perturbation diagnostics, with no automatic behavioral verdict. .05 Linf is evaluation-only.
-
-Fresh three-stage fit: no pilot-fitted parameter or optimizer is reused. Immutable backbone assets, supported attention implementation and passed numerical gates are adopted. New objective equivalence is tested before dispatch; native baseline and first-gradient gates run automatically before each changed objective is optimized. Target banks are cached and pinned for reuse.

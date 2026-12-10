@@ -35,11 +35,12 @@ Model revisions and hashes are in `provenance/models.json`. The six weight files
 
 ## CPU checks
 
-An environment with PyTorch, matching TorchVision, NumPy, Pillow, imageio and einops can run the core tests without model assets. The complete CPU installation commands are in [CONTRIBUTING.md](../CONTRIBUTING.md):
+The core tests run on CPU. In a separate Python 3.11 or 3.12 environment, install the CPU dependencies and run:
 
 ```bash
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements/cpu-test.txt
 python tools/test_cpu.py
-python tools/check_release.py
 ```
 
 After preparing the upstream checkout and installing native dependencies, these additional CPU-only checks exercise the actual UniPC implementation and a small randomly initialized native VAE:

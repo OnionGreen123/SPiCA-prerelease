@@ -6,10 +6,8 @@ License, Version 2.0 (LICENSE). Existing third-party copyright notices and terms
 are retained and are not replaced by that license grant.
 
 Third-party snapshots, model weights and benchmark assets have separate origins
-and terms. See THIRD_PARTY_NOTICES.md and docs/licensing.md. In particular, the
+and terms. See THIRD_PARTY_NOTICES.md. In particular, the
 pinned ViDAR repository supplies no root license; this project's license does
 not resolve permissions for ViDAR-specific additions.
 
 Scientific source snapshots have been adapted for local, file-bound execution.
-Extraction hashes and modification records are in provenance/. Publication
-maintenance changes are tracked in Git and docs/release-status.md.

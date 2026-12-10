@@ -12,4 +12,4 @@
 | Main Forge finite-pool fitting and model pins | `experiments/forge/` |
 | Main MIDM and native replay | `experiments/idm/` |
 | Benchmark loader | `src/vidar_release/benchmark.py` |
-| Source integrity and publication | `tools/`, `provenance/` |
+| Upstream revisions and model checksums | [ViDAR source](../provenance/upstream.json), [ViDAR weights](../provenance/models.json), [ForgeWM weights](../experiments/forge/weights.json) |

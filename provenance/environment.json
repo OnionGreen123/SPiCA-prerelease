@@ -1,5 +1,5 @@
 {
-  "scope": "Recorded production environment; not a new release-install validation",
+  "scope": "ViDAR reference environment",
   "python": "3.11.17",
   "direct_packages": {
     "numpy": "1.26.4",
